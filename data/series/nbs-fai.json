@@ -149,9 +149,10 @@
     {"period": "2026-07", "ytd_yoy": -6.7},
     {"period": "2026-08", "ytd_yoy": -7.2},
     {"period": "2026-09", "ytd_yoy": -7.2},
-    {"period": "2026-10", "ytd_yoy": -8.1}
+    {"period": "2026-10", "ytd_yoy": -8.1},
+    {"period": "2026-11", "ytd_yoy": -8.9}
   ],
   "revisions": [],
   "breaks": [],
-  "generated_at": "2026-11-18T06:41:14.751193+00:00"
+  "generated_at": "2026-12-17T10:57:24.488080+00:00"
 }
