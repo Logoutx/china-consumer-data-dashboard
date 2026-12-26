@@ -125,9 +125,9 @@
     {"period": "2026-02", "span": 2, "flags": ["jan_feb"], "m": 20812.0, "m_yoy": 10.3, "ytd": 20812.0, "ytd_yoy": 10.3, "src": "rel:20260316"},
     {"period": "2026-03", "m": 10802.1, "m_yoy": -4.5, "ytd": 31614.0, "ytd_yoy": 7.5, "src": "rel:20260416"},
     {"period": "2026-04", "m": 9570.8, "m_yoy": 2.7, "ytd": 41185.0, "ytd_yoy": 5.7, "src": "rel:20260518"},
-    {"period": "2026-05", "m": 11533, "m_yoy": 8.7, "ytd": 52718, "ytd_yoy": 5, "src": "rel:20260616"},
-    {"period": "2026-06", "ytd": 64296.0, "ytd_yoy": 4.8, "m": 11578.0, "src": "rel:20260715"},
-    {"period": "2026-07", "ytd": 73965.0, "ytd_yoy": 4.6, "m": 9669.0, "src": "rel:20260817"},
+    {"period": "2026-05", "m": 11533, "m_yoy": 8.7, "ytd": 52718, "ytd_yoy": 5, "src": "derived:single_from_ytd"},
+    {"period": "2026-06", "ytd": 64296.0, "ytd_yoy": 4.8, "m": 11578.0, "src": "derived:single_from_ytd"},
+    {"period": "2026-07", "ytd": 73965.0, "ytd_yoy": 4.6, "m": 9669.0, "src": "derived:single_from_ytd"},
     {"period": "2026-08", "ytd": 84195.0, "ytd_yoy": 4.3, "m": 10230.0, "src": "derived:single_from_ytd"},
     {"period": "2026-09", "ytd": 95060.0, "ytd_yoy": 3.8, "m": 10865.0, "src": "derived:single_from_ytd"},
     {"period": "2026-10", "ytd": 107274.0, "ytd_yoy": 2.9, "m": 12214.0, "src": "derived:single_from_ytd"},
@@ -204,5 +204,5 @@
     {"period": "2019-02", "measure": "ytd_yoy", "old": 20.1, "new": 19.5, "revised_on": null, "source": "rel:20190314"}
   ],
   "breaks": [],
-  "generated_at": "2026-12-15T04:15:11.150328+00:00"
+  "generated_at": "2026-12-26T10:56:14.672514+00:00"
 }

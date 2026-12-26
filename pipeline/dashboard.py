@@ -2,6 +2,7 @@
 import argparse
 import base64
 import json
+from copy import deepcopy
 import math
 import re
 from pathlib import Path
@@ -185,10 +186,10 @@ def dataset():
         if s['id'] != sid:
             raise ValueError(f'wrong file for {sid}')
     retail = {k:s for k,s in series.items() if k.startswith('nbs-retail-')}
-    before = {k:json.dumps(s['observations'], sort_keys=True) for k,s in retail.items()}
+    before = {k:deepcopy(s['observations']) for k,s in retail.items()}
     reconcile(retail)
     for k,s in retail.items():
-        if before[k] != json.dumps(s['observations'], sort_keys=True):
+        if before[k] != s['observations']:
             raise ValueError(f'{k}: reconcile retail inputs before publishing')
     metrics = [prepare(e,series[e['id']]) for e in cat if not e.get('panel')]
     panel = read(DATA/'panels/nbs-70city-price.json')

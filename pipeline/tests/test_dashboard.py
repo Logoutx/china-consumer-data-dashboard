@@ -104,3 +104,12 @@ def test_duplicate_early_cpi_field_is_excluded_only_for_monthly_change(metrics):
     assert next(r['p'] for r in rows if 'mom' in r)=='2001-01'
     assert next(r['p'] for r in rows if 'm_yoy' in r)=='1998-01'
     assert next(r['m_yoy'] for r in rows if r['p']=='1999-12')==-1
+
+
+def test_midyear_revision_recomputes_months_with_cumulative_only_releases():
+    series = {p.stem: read(p) for p in (DATA/'series').glob('nbs-retail-*.json')}
+    goods = {r['period']: r for r in series[dashboard.ONLINE]['observations']}
+    goods['2026-06']['ytd'] += 100
+    dashboard.reconcile(series)
+    assert [goods[f'2026-0{m}']['m'] for m in (5, 6, 7)] == [11533, 11678, 9569]
+    assert all(goods[f'2026-0{m}']['src'] == 'derived:single_from_ytd' for m in (5, 6, 7))
