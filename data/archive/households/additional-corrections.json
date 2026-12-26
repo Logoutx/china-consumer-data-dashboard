@@ -1,0 +1,374 @@
+{
+  "corrections": [
+    {
+      "series": "nbs-income-disposable-urban",
+      "period": "2019-Q3",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900477.html",
+      "before": {
+        "period": "2019-Q3",
+        "ytd": 29304.0,
+        "ytd_yoy": 7.6,
+        "real_yoy": null,
+        "src": "legacy:2019-09"
+      },
+      "after": {
+        "period": "2019-Q3",
+        "ytd": 31939.0,
+        "ytd_yoy": 7.9,
+        "real_yoy": 5.4,
+        "src": "rel:20191018"
+      }
+    },
+    {
+      "series": "nbs-income-disposable-rural",
+      "period": "2019-Q3",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900477.html",
+      "before": {
+        "period": "2019-Q3",
+        "ytd": 10172.0,
+        "ytd_yoy": 10.0,
+        "real_yoy": null,
+        "src": "legacy:2019-09"
+      },
+      "after": {
+        "period": "2019-Q3",
+        "ytd": 11622.0,
+        "ytd_yoy": 9.2,
+        "real_yoy": 6.4,
+        "src": "rel:20191018"
+      }
+    },
+    {
+      "series": "nbs-income-median",
+      "period": "2019-Q3",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900477.html",
+      "before": null,
+      "after": {
+        "period": "2019-Q3",
+        "ytd": 19882.0,
+        "ytd_yoy": 9.0,
+        "src": "rel:20191018"
+      }
+    },
+    {
+      "series": "nbs-income-median-urban",
+      "period": "2019-Q3",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900477.html",
+      "before": null,
+      "after": {
+        "period": "2019-Q3",
+        "ytd": 29304.0,
+        "ytd_yoy": 7.6,
+        "src": "rel:20191018"
+      }
+    },
+    {
+      "series": "nbs-income-median-rural",
+      "period": "2019-Q3",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900477.html",
+      "before": null,
+      "after": {
+        "period": "2019-Q3",
+        "ytd": 10172.0,
+        "ytd_yoy": 10.0,
+        "src": "rel:20191018"
+      }
+    },
+    {
+      "series": "nbs-income-disposable-urban",
+      "period": "2020-Q2",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900786.html",
+      "before": {
+        "period": "2020-Q2",
+        "ytd": 19617.0,
+        "ytd_yoy": 0.4,
+        "real_yoy": null,
+        "src": "legacy:2020-06"
+      },
+      "after": {
+        "period": "2020-Q2",
+        "ytd": 21655.0,
+        "ytd_yoy": 1.5,
+        "real_yoy": -2.0,
+        "src": "rel:20200716"
+      }
+    },
+    {
+      "series": "nbs-income-disposable-rural",
+      "period": "2020-Q2",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900786.html",
+      "before": {
+        "period": "2020-Q2",
+        "ytd": 6682.0,
+        "ytd_yoy": 1.2,
+        "real_yoy": null,
+        "src": "legacy:2020-06"
+      },
+      "after": {
+        "period": "2020-Q2",
+        "ytd": 8069.0,
+        "ytd_yoy": 3.7,
+        "real_yoy": -1.0,
+        "src": "rel:20200716"
+      }
+    },
+    {
+      "series": "nbs-income-median",
+      "period": "2020-Q2",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900786.html",
+      "before": null,
+      "after": {
+        "period": "2020-Q2",
+        "ytd": 13347.0,
+        "ytd_yoy": 0.5,
+        "src": "rel:20200716"
+      }
+    },
+    {
+      "series": "nbs-income-median-urban",
+      "period": "2020-Q2",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900786.html",
+      "before": null,
+      "after": {
+        "period": "2020-Q2",
+        "ytd": 19617.0,
+        "ytd_yoy": 0.4,
+        "src": "rel:20200716"
+      }
+    },
+    {
+      "series": "nbs-income-median-rural",
+      "period": "2020-Q2",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900786.html",
+      "before": null,
+      "after": {
+        "period": "2020-Q2",
+        "ytd": 6682.0,
+        "ytd_yoy": 1.2,
+        "src": "rel:20200716"
+      }
+    },
+    {
+      "series": "nbs-income-disposable-urban",
+      "period": "2020-Q3",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900876.html",
+      "before": {
+        "period": "2020-Q3",
+        "ytd": 30015.0,
+        "ytd_yoy": 2.4,
+        "real_yoy": null,
+        "src": "legacy:2020-09"
+      },
+      "after": {
+        "period": "2020-Q3",
+        "ytd": 32821.0,
+        "ytd_yoy": 2.8,
+        "real_yoy": -0.3,
+        "src": "rel:20201019"
+      }
+    },
+    {
+      "series": "nbs-income-disposable-rural",
+      "period": "2020-Q3",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900876.html",
+      "before": {
+        "period": "2020-Q3",
+        "ytd": 10650.0,
+        "ytd_yoy": 4.7,
+        "real_yoy": null,
+        "src": "legacy:2020-09"
+      },
+      "after": {
+        "period": "2020-Q3",
+        "ytd": 12297.0,
+        "ytd_yoy": 5.8,
+        "real_yoy": 1.6,
+        "src": "rel:20201019"
+      }
+    },
+    {
+      "series": "nbs-income-median",
+      "period": "2020-Q3",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900876.html",
+      "before": null,
+      "after": {
+        "period": "2020-Q3",
+        "ytd": 20512.0,
+        "ytd_yoy": 3.2,
+        "src": "rel:20201019"
+      }
+    },
+    {
+      "series": "nbs-income-median-urban",
+      "period": "2020-Q3",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900876.html",
+      "before": null,
+      "after": {
+        "period": "2020-Q3",
+        "ytd": 30015.0,
+        "ytd_yoy": 2.4,
+        "src": "rel:20201019"
+      }
+    },
+    {
+      "series": "nbs-income-median-rural",
+      "period": "2020-Q3",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900876.html",
+      "before": null,
+      "after": {
+        "period": "2020-Q3",
+        "ytd": 10650.0,
+        "ytd_yoy": 4.7,
+        "src": "rel:20201019"
+      }
+    },
+    {
+      "series": "nbs-income-disposable-urban",
+      "period": "2021-Q4",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901342.html",
+      "before": {
+        "period": "2021-Q4",
+        "ytd": 43504.0,
+        "ytd_yoy": 7.7,
+        "real_yoy": null,
+        "src": "legacy:2021-12"
+      },
+      "after": {
+        "period": "2021-Q4",
+        "ytd": 47412.0,
+        "ytd_yoy": 8.2,
+        "real_yoy": 7.1,
+        "src": "rel:20220117"
+      }
+    },
+    {
+      "series": "nbs-income-disposable-rural",
+      "period": "2021-Q4",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901342.html",
+      "before": {
+        "period": "2021-Q4",
+        "ytd": 16902.0,
+        "ytd_yoy": 11.2,
+        "real_yoy": null,
+        "src": "legacy:2021-12"
+      },
+      "after": {
+        "period": "2021-Q4",
+        "ytd": 18931.0,
+        "ytd_yoy": 10.5,
+        "real_yoy": 9.7,
+        "src": "rel:20220117"
+      }
+    },
+    {
+      "series": "nbs-income-median",
+      "period": "2021-Q4",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901342.html",
+      "before": null,
+      "after": {
+        "period": "2021-Q4",
+        "ytd": 29975.0,
+        "ytd_yoy": 8.8,
+        "src": "rel:20220117"
+      }
+    },
+    {
+      "series": "nbs-income-median-urban",
+      "period": "2021-Q4",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901342.html",
+      "before": null,
+      "after": {
+        "period": "2021-Q4",
+        "ytd": 43504.0,
+        "ytd_yoy": 7.7,
+        "src": "rel:20220117"
+      }
+    },
+    {
+      "series": "nbs-income-median-rural",
+      "period": "2021-Q4",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901342.html",
+      "before": null,
+      "after": {
+        "period": "2021-Q4",
+        "ytd": 16902.0,
+        "ytd_yoy": 11.2,
+        "src": "rel:20220117"
+      }
+    },
+    {
+      "series": "nbs-income-disposable-urban",
+      "period": "2023-Q3",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202310/t20231018_1943659.html",
+      "before": {
+        "period": "2023-Q3",
+        "ytd": 35242.0,
+        "ytd_yoy": 4.3,
+        "real_yoy": null,
+        "src": "legacy:2023-09"
+      },
+      "after": {
+        "period": "2023-Q3",
+        "ytd": 39428.0,
+        "ytd_yoy": 5.2,
+        "real_yoy": 4.7,
+        "src": "rel:20231018"
+      }
+    },
+    {
+      "series": "nbs-income-disposable-rural",
+      "period": "2023-Q3",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202310/t20231018_1943659.html",
+      "before": {
+        "period": "2023-Q3",
+        "ytd": 13396.0,
+        "ytd_yoy": 5.7,
+        "real_yoy": null,
+        "src": "legacy:2023-09"
+      },
+      "after": {
+        "period": "2023-Q3",
+        "ytd": 15705.0,
+        "ytd_yoy": 7.6,
+        "real_yoy": 7.3,
+        "src": "rel:20231018"
+      }
+    },
+    {
+      "series": "nbs-income-median",
+      "period": "2023-Q3",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202310/t20231018_1943659.html",
+      "before": null,
+      "after": {
+        "period": "2023-Q3",
+        "ytd": 24528.0,
+        "ytd_yoy": 5.4,
+        "src": "rel:20231018"
+      }
+    },
+    {
+      "series": "nbs-income-median-urban",
+      "period": "2023-Q3",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202310/t20231018_1943659.html",
+      "before": null,
+      "after": {
+        "period": "2023-Q3",
+        "ytd": 35242.0,
+        "ytd_yoy": 4.3,
+        "src": "rel:20231018"
+      }
+    },
+    {
+      "series": "nbs-income-median-rural",
+      "period": "2023-Q3",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202310/t20231018_1943659.html",
+      "before": null,
+      "after": {
+        "period": "2023-Q3",
+        "ytd": 13396.0,
+        "ytd_yoy": 5.7,
+        "src": "rel:20231018"
+      }
+    }
+  ]
+}

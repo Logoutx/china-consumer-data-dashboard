@@ -131,34 +131,11 @@ jobs:
         if: steps.audit.outputs.code == '2'
         run: exit 1
 
-      - name: Assemble _site
+      - name: Compile and exercise the actual publication
         run: |
-          set -e
-          mkdir -p _site
-          cp -R site/. _site/
-          mkdir -p _site/site-data
-          cp -R site-data/. _site/site-data/
-
-          # config.mjs's default DATA_BASE resolves relative to site/index.html
-          # on disk, where site-data/ is a sibling of site/ ("../site-data").
-          # Inside _site/, site/* has been flattened to the root and
-          # site-data/ copied alongside it, so the same relative constant
-          # must become "./site-data" or every fetch 404s once deployed.
-          #
-          # Fixed 2026-07-08 (adversarial review, LOW bug 6): both the sed
-          # and the verifying grep used to be quote-style-specific (assumed
-          # single quotes: '../site-data') and the sed ran unscoped across
-          # the WHOLE file -- a harmless-looking quote-style change in
-          # config.mjs (or an unrelated line elsewhere mentioning the same
-          # path, e.g. a comment) would either silently rewrite something it
-          # shouldn't, or make this guard falsely abort a good deploy.
-          # Scoped to the line actually defining DATA_BASE; the check now
-          # accepts either quote style via a character class.
-          sed -i '/DATA_BASE/ s#\.\./site-data#./site-data#' _site/assets/js/config.mjs
-          if ! grep -Eq "DATA_BASE.*[\"']\./site-data[\"']" _site/assets/js/config.mjs; then
-            echo "::error::config.mjs rewrite failed -- DATA_BASE does not resolve to ./site-data in _site/"
-            exit 1
-          fi
+          python -m pipeline.dashboard --out _site
+          pip install playwright
+          python tools/check_tracker.py
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

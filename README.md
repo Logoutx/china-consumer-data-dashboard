@@ -1,106 +1,27 @@
-# 中国消费数据看板
+# 中国消费追踪
 
-一个跟踪中国官方消费和经济数据的看板：数据自动更新，上线前有 2 道独立校验，页面照《纽约时报》图表部门的规范呈现。目前收录 89 个数据序列，外加一个 70 城房价面板，分成 8 个板块，最早的序列能追溯到 1985 年。
+[打开看板](https://www.techdrafts.com/china-consumer-data-dashboard/) · [指标库](https://www.techdrafts.com/china-consumer-data-dashboard/#library) · [70 城房价](https://www.techdrafts.com/china-consumer-data-dashboard/#cities) · [数据说明](https://www.techdrafts.com/china-consumer-data-dashboard/#methods)
 
-## 架构
+看板按报告期追踪中国消费。首页并列显示社零总额与除汽车以外的零售增速，提供城乡、商品、餐饮和 16 类限额以上商品的明细。指标库还可查居民收支、物价、就业、房地产、货币、宏观经济与快递。每个指标可选有数据的口径、查看原值并下载 CSV。网址保留选择。
 
-```
-数据源（统计局 / 央行 / 财政部 / 海关）
-  → fetch/archive   抓取，原始页面和接口存进 data/archive/，此后不再改动
-  → parse           解析成统一字段
-  → stage           临时副本里试合并，不碰真正的 data/series/
-  → Gate A          入库前 22 项校验
-  → data/series     校验通过后落盘，人工维护的真实数据
-  → build           生成 site-data/ 里各板块的数据包
-  → site-data       构建产物，网页实际读取的目录
-  → Gate B          发布前 9 项独立复核
-  → deploy          发布到 GitHub Pages
-```
+## 构建和验证
 
-data/ 是人读、人管的真实来源，site-data/ 是构建出来给网页用的产物，从不手改。stage 这一步只在临时副本里试合并，从不直接碰 data/series/，Gate A 通过才真正落盘。Gate A 管进不进 data/，Gate B 管上不上线，任何一步失败，上一份能用的数据都不会被替换掉。
+在仓库根目录使用 Python 3.12。构建后的 `_site/index.html` 含字体、数据和脚本，双击即可离线使用。原有 8 个主题页面地址跳转到相应的指标库分类。
 
-## 数据来源与口径
-
-| 机构 | 提供什么 | 抓取方式 |
-|---|---|---|
-| 国家统计局 | 物价、消费、收入与信心、就业、楼市 70 城、宏观大盘 | 发布稿 HTML 抓当月，国家数据 DG 接口补历史（最早到 1985 年） |
-| 中国人民银行 | 货币、信贷、社会融资规模 | 官网报告页正文解析 |
-| 财政部 | 房产相关税收、土地出让收入 | 官网发布数据 |
-| 海关总署 | 进出口 | 英文页是个 JS 壳，中文页有反爬，目前经第三方数据库转取美元计价序列 |
-
-PMI 由统计局和中国物流与采购联合会联合发布，算官方数据。高频脉搏板块规划收录快递、旅游、票房、汽车协会这类行业协会和第三方数据，但还没接进来，暂时是空的。完整信源清单和可靠度评级见 docs/ACQUISITION.md。
-
-官方数据本身有一堆口径细节，流水线照单全收，不替官方做判断。1-2 月的数据经常合并成一期发布。当月值和累计值是两个字段，不会相互换算。同比是官方发布时给出的数字，从不用现值反推。CPI、PPI 基期轮换、M1 统计口径扩大、青年失业率统计对象变化，断点两侧都标清楚，断点两边的同比不会被硬接成一条线。历史数据每一次修订，都留一条改前改后的记录。完整规则见 docs/DATA-CONTRACT.md。
-
-## 准确性
-
-数据从抓到上线要过 2 道独立关卡。Gate A 在入库前跑，一共 22 项检查：格式对不对、当月和累计能不能相互印证、同比有没有跨断点硬接、发布窗口对不对得上，任何一项没过，数字就进不了 data/。Gate B 在部署前跑，一共 9 项检查，拿构建出来的 site-data/ 反查 data/archive/ 里的原始发布稿：抽查原文数字、重算累计差分、重算 70 城均值和上涨城市数；每一项检查都配了变异测试，先故意改错一个数字，再确认检查真的能抓出来。Gate B 拦下时部署不会发生，线上网站保持上一版。完整机制见 docs/OPERATIONS.md。
-
-## 本地运行
-
-```bash
-pip install -r requirements.txt
-python3 -m pipeline.build --out site-data/
-python3 -m http.server 8123
+```sh
+python -m pip install -r requirements.txt playwright
+python -m pytest -q
+python -m pipeline.build --out site-data
+python -m pipeline.audit --site-data site-data --offline --report-dir audit_reports
+python -m pipeline.dashboard
+python tools/check_tracker.py
 ```
 
-打开：
+浏览器测试使用本机安装的 Chrome。发布流程先核查源数据和中间结果，再对实际发布的 HTML 做交互测试。只有 `_site/` 进入 Pages。数据文件、抓取程序和测试留在仓库。
 
-```text
-http://localhost:8123/site/
-```
+## 数据维护
 
-跑测试用 `pytest`，覆盖抓取、解析、入库校验、构建、审计 5 个阶段，一共 26 个测试文件。
-
-## 自动更新
-
-`.github/workflows/update-data.yml` 每天从北京时间 8 点到 18 点，每 2 小时跑一次，一共 6 次。是否真的去抓，要看当时在不在下面这些窗口里，不落在窗口里就跳过。
-
-| 数据 | 抓取窗口（北京时间，每月） |
-|---|---|
-| CPI、PPI | 9-13 号 |
-| PMI | 25 号到月末，顺延到下月 1 号 |
-| 进出口 | 7-14 号 |
-| 人民银行货币信贷 | 10-15 号 |
-| 统计局月度批量（社零、工业、固定资产投资、70 城等） | 14-18 号 |
-| 季度 GDP 和收入支出 | 1、4、7、10 月的 14-18 号 |
-
-Gate 拦下时：Gate A 拦下，数字进不了 data/，系统开一个标 data-audit 标签的 issue，附上校验报告；Gate B 拦下，部署不会发生，线上网站保持上一版，同样开一个 issue。两种情况都不会让坏数据静默上线。
-
-## 设计
-
-页面照 docs/VIZ-GUIDE.md 定的《纽约时报》图表规范做，能靠滚动读完的就不做交互，全局只留时间范围和当月/累计 2 个控件。最新值、同比、来源直接印在图上，不靠悬浮提示，颜色只认一条铁律：红涨绿跌。完整的 15 条规则和配色见 docs/VIZ-GUIDE.md。
-
-## 目录结构
-
-```
-data/                人工维护的真实数据
-  catalog.json         序列和板块清单
-  series/*.json        每个序列一个文件
-  panels/*.json        70 城这类面板数据
-  archive/             官方原始页面和接口返回，只读不改
-docs/                数据契约、抓取策略、可视化规范、运维手册
-pipeline/            fetch → parse → stage → validate → build → audit 6 个阶段
-  validate/            Gate A
-  audit/               Gate B
-site/                前端页面，零依赖 ES 模块
-site-data/           构建产物，网页实际读取的目录
-.github/workflows/   ci.yml、update-data.yml、deploy.yml
-```
-
-## 旧版说明
-
-仓库根目录下的 index.html、app.js、data.js、styles.css 是切换前的旧版静态站点。当时是手工跑脚本刷新数据，再打包进 data.js，现在的自动化流水线不会碰它们。新版页面在 site/ 目录下，数据从 site-data/ 读取。
-
-仓库目前是私有的，GitHub Pages 还没开通。docs/OPERATIONS.md 写了切换步骤：把 Pages 指到 Actions 构建产物，把仓库变量 PAGES_LIVE 设成 1，部署才会真正发布。开通以后，网站地址会是 https://logoutx.github.io/china-consumer-data-dashboard/，旧文件届时可以删掉。
-
-## 备用数据渠道：Kimi Datasource（2026-07-09 记录）
-
-本机的 Kimi Code 命令行工具有一个官方插件 Kimi Datasource，可以用自然语言查询 同花顺（行情、财务数据）和世界银行经济数据库。安装还差一步交互式操作（真实终端里 `kimi` → `/plugins` → Official 标签页 → 选 Kimi Datasource → `/new`）；装好后可脚本化调用 `kimi -p "<查询>"`。
-
-**它在本项目里的定位是交叉核对，不是数据源。** 本看板的数据契约是：只收官方来源（统计局/央行/财政部/海关），原始页面存档进 data/archive/ 且入库前过 Gate A 校验——同花顺是二手转发渠道，不满足这个契约，不能替代任何一条现有抓取管线。合理用法有两种：
-
-1. **数据异常时的旁证**：某序列过不了 Gate A（比如环比跳变超阈值），可以用同花顺快速核对同一指标的第三方转载值，帮助判断是官方修订还是抓取错误。
-2. **世界银行数据做国际对比**：如果将来加"中国 vs 其他经济体"的对比板块，世界银行接口是现成的，不用自建抓取。
-
-每次查询消耗 Kimi 账号共享配额（免费档每月 200 次），当旁证工具用，别进定时任务。
+- `data/archive/` 保存来源，`data/series/` 和 `data/panels/` 保存观测值，`data/catalog.json` 登记指标。根目录早期迁移档案用于查找历史链接，不再从旧工作簿生成图表。
+- 已有定时更新继续抓取统计局、央行和快递数据。最后一次每日轮询另查居民收支、70 城房价、财政、贷款及 1-2 月合并零售发布稿。运行 `python -m pipeline.supplement --check` 只试读，去掉 `--check` 后导入新增期间。该任务不自动改写往期发布值。
+- 更新后运行 `python -m pipeline.reconcile` 同步零售表格、网上商品差分与占比、目录起止期。再按上述流程验证。若补充来源不可用，独立来源仍可更新，任务会报告失败。
+- 查看 [重建记录与参考项目](docs/REBUILD.md) 了解口径、补录、未纳入的数据及核验边界。旧文档中关于界面、数据覆盖和发布状态的描述仅适用于旧版。

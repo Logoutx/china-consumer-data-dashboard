@@ -1,0 +1,67 @@
+{
+  "2012-02": {
+    "archive_format": "table_excerpt",
+    "published_on": "2012-03-09",
+    "url": "https://www.stats.gov.cn/sj/zxfb/202303/t20230301_1919346.html"
+  },
+  "2013-02": {
+    "archive_format": "table_excerpt",
+    "published_on": "2013-03-09",
+    "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1898273.html"
+  },
+  "2014-02": {
+    "archive_format": "table_excerpt",
+    "published_on": "2014-03-13",
+    "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1898470.html"
+  },
+  "2015-02": {
+    "archive_format": "table_excerpt",
+    "published_on": "2015-03-11",
+    "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1898731.html"
+  },
+  "2016-02": {
+    "published_on": "2016-03-12",
+    "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899069.html"
+  },
+  "2017-02": {
+    "published_on": "2017-03-14",
+    "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899446.html"
+  },
+  "2018-02": {
+    "published_on": "2018-03-14",
+    "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899866.html"
+  },
+  "2019-02": {
+    "archive_format": "table_excerpt",
+    "published_on": "2019-03-14",
+    "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900252.html"
+  },
+  "2020-02": {
+    "published_on": "2020-03-16",
+    "url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202003/t20200316_1767770.html"
+  },
+  "2021-02": {
+    "published_on": "2021-03-15",
+    "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901028.html"
+  },
+  "2022-02": {
+    "published_on": "2022-03-15",
+    "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901406.html"
+  },
+  "2023-02": {
+    "published_on": "2023-03-15",
+    "url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202303/t20230315_1937197.html"
+  },
+  "2024-02": {
+    "published_on": "2024-03-18",
+    "url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202403/t20240327_1948175.html"
+  },
+  "2025-02": {
+    "published_on": "2025-03-17",
+    "url": "https://www.stats.gov.cn/sj/zxfb/202503/t20250317_1959014.html"
+  },
+  "2026-02": {
+    "published_on": "2026-03-16",
+    "url": "https://www.stats.gov.cn/sj/zxfb/202603/t20260316_1962786.html"
+  }
+}

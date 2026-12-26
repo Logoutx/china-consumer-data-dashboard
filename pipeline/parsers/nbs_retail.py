@@ -57,7 +57,7 @@ _BODY_XPATHS = [
     '//div[contains(@class,"TRS_Editor")]',
 ]
 
-_HEADLINE_TITLE_RE = re.compile(r"社会消费品零售总额(增长|下降)([\d.]+)%")
+_HEADLINE_TITLE_RE = re.compile(r"社会消费品零售总额(?:同比)?(增长|下降)([\d.]+)%")
 _ONLINE_TOTAL_RE = re.compile(r"全国网上商品和服务零售额([\d.]+)亿元[，,]\s*(?:同比)?(增长|下降)([\d.]+)%")
 _ONLINE_SERVICES_RE = re.compile(r"网上服务零售额([\d.]+)亿元[，,]\s*(?:同比)?(增长|下降)([\d.]+)%")
 
@@ -128,7 +128,14 @@ def parse(html_text: str, *, url: str = "", release_id: str = "") -> ParsedRelea
         )
     table = tables[0]
     rows = table.xpath(".//tr")
-    header_row_index = _find_header_row_index(rows)
+    combined = month == 2 and bool(period_match.group(2))
+    if combined:
+        header_row_index = next((i for i, row in enumerate(rows)
+                                 if [_classify_header_cell(node_text(c)) for c in row.xpath("./td|./th")][-2:] == ["value", "yoy"]), None)
+        if header_row_index is None:
+            raise ParseError("missing combined retail columns")
+    else:
+        header_row_index = _find_header_row_index(rows)
 
     found_labels: set[str] = set()
     parsed_rows: list[ParsedRow] = []
@@ -137,7 +144,7 @@ def parse(html_text: str, *, url: str = "", release_id: str = "") -> ParsedRelea
         if row_index <= header_row_index:
             continue
         cells = row.xpath("./td|./th")
-        if len(cells) < 5:
+        if len(cells) < (3 if combined else 5):
             continue
         texts = [node_text(cell) for cell in cells]
         raw_label = texts[0]
@@ -145,7 +152,7 @@ def parse(html_text: str, *, url: str = "", release_id: str = "") -> ParsedRelea
             continue
         label = strip_row_label(raw_label)
 
-        measure_texts = texts[-4:]  # [m, m_yoy, ytd, ytd_yoy] -- always the last 4 cells
+        measure_texts = texts[-2:] * 2 if combined else texts[-4:]  # [m, m_yoy, ytd, ytd_yoy] -- always the last 4 cells
         values = {
             "m": to_number(measure_texts[0]),
             "m_yoy": to_number(measure_texts[1]),
@@ -240,22 +247,27 @@ def parse(html_text: str, *, url: str = "", release_id: str = "") -> ParsedRelea
             )
         )
 
-    # Cross-check: the title's headline growth figure must agree with the table's
-    # headline ytd_yoy.
+    # A standalone month in the title describes the monthly column, including December.
+    headline_field = 'm_yoy' if period_match.group(3) else 'ytd_yoy'
     title_match = _HEADLINE_TITLE_RE.search(title)
     if title_match:
         sign = 1 if title_match.group(1) == "增长" else -1
         title_value = sign * to_number(title_match.group(2))
         table_value = next(
-            (row.value for row in parsed_rows if row.source_field == "社会消费品零售总额" and row.caliber_hint == "ytd_yoy"),
+            (row.value for row in parsed_rows if row.source_field == "社会消费品零售总额" and row.caliber_hint == headline_field),
             None,
         )
         if title_value is not None and table_value is not None and abs(title_value - table_value) > 0.05:
             raise ParseError(
                 "retail headline YoY in the title does not match the table -- possible parse error",
-                expected=f"table ytd_yoy={table_value}",
+                expected=f"table {headline_field}={table_value}",
                 found=f"title headline yoy={title_value}",
             )
+
+    if combined:
+        for row in parsed_rows:
+            row.span = 2
+            row.flags = ["jan_feb"]
 
     return ParsedRelease(
         source=SOURCE,

@@ -1,0 +1,207 @@
+{
+  "releases": [
+    {
+      "period": "2017-Q3",
+      "published": "2017-10-19",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899690.html",
+      "file": "2017-q3.html",
+      "sha256": "29a2a56ee4fb068e1b38aa92c3db0737a1a84db07fc9a118e0057ca3f10770f9"
+    },
+    {
+      "period": "2017-Q4",
+      "published": "2018-01-18",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899820.html",
+      "file": "2017-q4.html",
+      "sha256": "cf073f85ce520d1a6639314f6aec711e11e3a4f82d93a65b0d5472477a0a0a43"
+    },
+    {
+      "period": "2018-Q1",
+      "published": "2018-04-17",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899903.html",
+      "file": "2018-q1.html",
+      "sha256": "08a9acbd97c9c131ff2ed19b3d14acb4551f81a5bb6eeb1de963cb070dfdd928"
+    },
+    {
+      "period": "2018-Q2",
+      "published": "2018-07-16",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899994.html",
+      "file": "2018-q2.html",
+      "sha256": "3ede4be3a29fec681308212579c4df61a5dfa46988cd1e98e801bc522fc6d53b"
+    },
+    {
+      "period": "2018-Q3",
+      "published": "2018-10-19",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900109.html",
+      "file": "2018-q3.html",
+      "sha256": "2f3d21b5af4f094c2fff1b880ae5631b9853070109e2472ef382875eb87e2bcd"
+    },
+    {
+      "period": "2018-Q4",
+      "published": "2019-01-21",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900203.html",
+      "file": "2018-q4.html",
+      "sha256": "f1c303f24eda6511ef0215d56e0057f30518daa23095b14bbebe2eda6a92bd44"
+    },
+    {
+      "period": "2019-Q1",
+      "published": "2019-04-17",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900283.html",
+      "file": "2019-q1.html",
+      "sha256": "d96d785cacf1cf63e35c439f8bda6e4f25a966e5c75758663f33ac91a317cb5e"
+    },
+    {
+      "period": "2019-Q2",
+      "published": "2019-07-15",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900368.html",
+      "file": "2019-q2.html",
+      "sha256": "b55488ef7629e48b20e9da50fa0bf8da6604fc2fb8017909e2669135d090ad31"
+    },
+    {
+      "period": "2019-Q4",
+      "published": "2020-01-17",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900600.html",
+      "file": "2019-q4.html",
+      "sha256": "0bffec1e267331d900e94265dcaaec6255059300d58408a822e23aafdb39614d"
+    },
+    {
+      "period": "2020-Q1",
+      "published": "2020-04-17",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900686.html",
+      "file": "2020-q1.html",
+      "sha256": "c21e2821e0d35675ba9c2e80c07046adfe70aed314719b1aa2a30f3dfaa66afd"
+    },
+    {
+      "period": "2020-Q4",
+      "published": "2021-01-18",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900970.html",
+      "file": "2020-q4.html",
+      "sha256": "636f0db92ce4d6a23ac6a39078dd5ce7ed2a55c840812681c9986adbd73af670"
+    },
+    {
+      "period": "2021-Q1",
+      "published": "2021-04-16",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901052.html",
+      "file": "2021-q1.html",
+      "sha256": "69dd6499a48890451e64e2cd4a8be770f8587080ee6b1cdfe199c02ee053a010"
+    },
+    {
+      "period": "2021-Q2",
+      "published": "2021-07-15",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901160.html",
+      "file": "2021-q2.html",
+      "sha256": "e9c2b9d1c3c7ecd6b57cf42c89839a0c2fddba3f7f0a29fd72491d2c142fbb40"
+    },
+    {
+      "period": "2021-Q3",
+      "published": "2021-10-18",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901246.html",
+      "file": "2021-q3.html",
+      "sha256": "ec6022a40beba3dd7c835219020b9bf12df8c956db16eea9b6267378825d20b0"
+    },
+    {
+      "period": "2022-Q3",
+      "published": "2022-10-24",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901621.html",
+      "file": "2022-q3.html",
+      "sha256": "5276ee0e61336f594461835706143dcabd2a3617787a5373d2355c0032f73294"
+    },
+    {
+      "period": "2023-Q1",
+      "published": "2023-04-18",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202304/t20230418_1938712.html",
+      "file": "2023-q1.html",
+      "sha256": "e69d31a5110c2cc6c87ef59213f9d1c5dbfdde4a868bdf0a43de2ee837d25bee"
+    },
+    {
+      "period": "2023-Q2",
+      "published": "2023-07-17",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202307/t20230715_1941274.html",
+      "file": "2023-q2.html",
+      "sha256": "870df03ada327661f3e2c7487539320336f53dd9eb1212129f2566e63f5a3452"
+    },
+    {
+      "period": "2023-Q4",
+      "published": "2024-01-17",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202401/t20240116_1946622.html",
+      "file": "2023-q4.html",
+      "sha256": "66d54928cc7b5e3c55c23a232d57cff5af5788777a7d23d325d0a018f4972763"
+    },
+    {
+      "period": "2024-Q1",
+      "published": "2024-04-16",
+      "url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202404/t20240416_1948580.html",
+      "file": "2024-q1.html",
+      "sha256": "2e2bbc6a3fa5107f9c7fabae10925a205f8075e3b3823c93f5920c549b898048"
+    },
+    {
+      "period": "2024-Q2",
+      "published": "2024-07-15",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202407/t20240715_1955615.html",
+      "file": "2024-q2.html",
+      "sha256": "60b9bdba4af1b96592c6bf0f7f70b0da02ad4bc3a875496e181e423be95c9d06"
+    },
+    {
+      "period": "2024-Q3",
+      "published": "2024-10-18",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202410/t20241018_1957037.html",
+      "file": "2024-q3.html",
+      "sha256": "2511dbda6dbb40b64b9786a4b96d518d8b085d14ddca8b789e394570035edfe8"
+    },
+    {
+      "period": "2024-Q4",
+      "published": "2025-01-17",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202501/t20250117_1958325.html",
+      "file": "2024-q4.html",
+      "sha256": "f0d52fc5d9a52fd8e1bcfafb316cc0b16eeb8264eb52f22f27e23c7b7c207b55"
+    },
+    {
+      "period": "2025-Q1",
+      "published": "2025-04-16",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202504/t20250416_1959322.html",
+      "file": "2025-q1.html",
+      "sha256": "8d559b3033ebf0931d0f3453b501a6638f084a33812f5d2fd183cc77e2a8ab58"
+    },
+    {
+      "period": "2025-Q2",
+      "published": "2025-07-15",
+      "url": "https://www.stats.gov.cn/zwfwck/sjfb/202507/t20250715_1960406.html",
+      "file": "2025-q2.html",
+      "sha256": "eb2c82b2708211c02e0be92117dea635a517f56155dc59fc4d33710b9c33457e"
+    },
+    {
+      "period": "2025-Q3",
+      "published": "2025-10-20",
+      "url": "https://www.stats.gov.cn/sj/zxfbhjd/202510/t20251020_1961604.html",
+      "file": "2025-q3.html",
+      "sha256": "e622c46f58c25157972cb8ae490f96f8297bd9ebf64199969c760f074d3c6ba2"
+    },
+    {
+      "period": "2025-Q4",
+      "published": "2026-01-19",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962321.html",
+      "file": "2025-q4.html",
+      "sha256": "e3c70c809c5c5672e30fbd7bbb084423c584397fa30dd8d09de0691644430b4a"
+    },
+    {
+      "period": "2026-Q1",
+      "published": "2026-04-16",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202604/t20260416_1963323.html",
+      "file": "2026-q1.html",
+      "sha256": "509df1fd4ec7ceeb6d43afc49fac4e3fbc6aba0e826ccfb11f8431b5cf73a4b7"
+    },
+    {
+      "period": "2026-Q2",
+      "published": "2026-07-15",
+      "url": "https://www.stats.gov.cn/sj/zxfbhjd/202607/t20260715_1964129.html",
+      "file": "2026-q2.html",
+      "sha256": "04ff31c146e6d8cf59152afccb12478741ce260c0a12e8a86f6dadcb3f09e192"
+    },
+    {
+      "period": "2026-Q3",
+      "published": "2026-10-19",
+      "url": "https://www.stats.gov.cn/sj/zxfbhjd/202610/t20261019_1965612.html",
+      "file": "2026-q3.html",
+      "sha256": "390ea0712da4a6e50f38f70ae8977fa855ba8e0631293d7f3a00dada8c6963a2"
+    }
+  ]
+}

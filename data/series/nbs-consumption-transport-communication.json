@@ -17,6 +17,7 @@
   "derived": null,
   "coverage_note_zh": "2017年一季度起为完整居民收入和消费支出发布稿口径；2013-2016年为历史补充层，仅补入官方页面可核验的指标，缺项留空。",
   "observations": [
+    {"period": "2017-Q1", "ytd": 645.0, "ytd_yoy": 12.3, "src": "rel:20170417"},
     {"period": "2017-Q2", "ytd": 1211.0, "ytd_yoy": 9.6, "src": "legacy:2017-06"},
     {"period": "2017-Q3", "ytd": 1795.0, "ytd_yoy": 7.5, "src": "legacy:2017-09"},
     {"period": "2017-Q4", "ytd": 2499.0, "ytd_yoy": 6.9, "src": "legacy:2017-12"},
@@ -52,7 +53,9 @@
     {"period": "2025-Q2", "ytd": 1972.0, "ytd_yoy": 8.4, "src": "legacy:2025-06"},
     {"period": "2025-Q3", "ytd": 3103.0, "ytd_yoy": 8.3, "src": "rel:20251020"},
     {"period": "2025-Q4", "ytd": 4306.0, "ytd_yoy": 8.3, "src": "rel:20260119"},
-    {"period": "2026-Q1", "ytd": 1079.0, "ytd_yoy": 3.4, "src": "rel:20260416"}
+    {"period": "2026-Q1", "ytd": 1079.0, "ytd_yoy": 3.4, "src": "rel:20260416"},
+    {"period": "2026-Q2", "ytd": 2065.0, "ytd_yoy": 4.7, "src": "rel:20260715"},
+    {"period": "2026-Q3", "ytd": 3190.0, "ytd_yoy": 2.8, "src": "rel:20261019"}
   ],
   "revisions": [],
   "breaks": [],

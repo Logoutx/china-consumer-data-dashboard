@@ -1,3 +1,5 @@
+> 旧版记录（2026-07）。现行构建、核验和发布流程见 [项目说明](../README.md)。
+
 # VIZ-GUIDE — the design constitution
 
 Binding rules for every chart and page in this dashboard. Derived from documented NYT graphics-desk practice (provenance in the published field guide, artifact "NYT Graphics Rules — Field Guide", 2026-07-08). When a rendering decision isn't covered here, ask "is it Timesian?" — restraint wins.

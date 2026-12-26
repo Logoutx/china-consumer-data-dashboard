@@ -58,7 +58,9 @@
     {"period": "2025-Q2", "ytd": 1825.0, "ytd_yoy": 2.5, "src": "legacy:2025-06"},
     {"period": "2025-Q3", "ytd": 2628.0, "ytd_yoy": 1.7, "src": "rel:20251020"},
     {"period": "2025-Q4", "ytd": 3490.0, "ytd_yoy": 1.6, "src": "rel:20260119"},
-    {"period": "2026-Q1", "ytd": 1031.0, "ytd_yoy": 1.6, "src": "rel:20260416"}
+    {"period": "2026-Q1", "ytd": 1031.0, "ytd_yoy": 1.6, "src": "rel:20260416"},
+    {"period": "2026-Q2", "ytd": 1845.0, "ytd_yoy": 1.1, "src": "rel:20260715"},
+    {"period": "2026-Q3", "ytd": 2671.0, "ytd_yoy": 1.6, "src": "rel:20261019"}
   ],
   "revisions": [],
   "breaks": [],

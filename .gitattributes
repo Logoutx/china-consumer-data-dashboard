@@ -1,0 +1,2 @@
+# Raw releases retain original whitespace and line endings for checksum verification.
+data/archive/**/*.html -text -diff

@@ -12,7 +12,9 @@ on:
     branches: [main]
     paths:
       - 'pipeline/**'
-      - 'data/schemas/**'
+      - 'data/**'
+      - 'site/**'
+      - 'tools/check_tracker.py'
 
 jobs:
   test:
@@ -36,3 +38,9 @@ jobs:
 
       - name: Build smoke test (against committed data/)
         run: python -m pipeline.build --out /tmp/sd-ci
+
+      - name: Render the tracker and check every chart
+        run: |
+          python -m pipeline.dashboard
+          pip install playwright
+          python tools/check_tracker.py

@@ -1,0 +1,18 @@
+{
+  "releases": [
+    {
+      "period": "2017-Q1",
+      "published": "2017-04-17",
+      "url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/201708/t20170821_1767979.html",
+      "file": "2017-q1.html",
+      "sha256": "36327601bbd0368b26db911bed7cb5ff80a37b56fa9af929087d03b34c56ad15"
+    },
+    {
+      "period": "2017-Q2",
+      "published": "2017-07-17",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899582.html",
+      "file": "2017-q2.html",
+      "sha256": "70257f2cc432e9a0a5f05924bae3e2ce754268c0fd18a371f95cd21923ba18a8"
+    }
+  ]
+}

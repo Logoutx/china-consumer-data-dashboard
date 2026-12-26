@@ -1,3 +1,5 @@
+> 旧版记录（2026-07）。现行构建、核验和发布流程见 [项目说明](../README.md)。
+
 # Operations runbook — automated data pipeline
 
 How the dashboard's data stays current without a human running scripts by

@@ -1,0 +1,38 @@
+[
+  {
+    "period": "2026-06",
+    "url": "https://www.stats.gov.cn/sj/zxfb/202607/t20260715_1964115.html",
+    "file": "2026-06.html",
+    "sha256": "ae3133347db50be6449fd7e2db2a517d959f03a54538137186a80a34ff3c1f1a"
+  },
+  {
+    "period": "2026-07",
+    "url": "https://www.stats.gov.cn/sj/zxfb/202608/t20260817_1965050.html",
+    "file": "2026-07.html",
+    "sha256": "e809bb80b569d1445bad7d69e23348c1f26b24627225845ab76affb9bd487bcc"
+  },
+  {
+    "period": "2026-08",
+    "url": "https://www.stats.gov.cn/sj/zxfb/202609/t20260915_1965304.html",
+    "file": "2026-08.html",
+    "sha256": "cbb5949b850a33eed1d604170ca8212e9e21c20394eddef9c7fe63f139d9a5fd"
+  },
+  {
+    "period": "2026-09",
+    "url": "https://www.stats.gov.cn/sj/zxfb/202610/t20261019_1965609.html",
+    "file": "2026-09.html",
+    "sha256": "b22e6f41ce64db46f45c3c06b54e930210a520909cef3fbacddd7e058c4fb011"
+  },
+  {
+    "period": "2026-10",
+    "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965836.html",
+    "file": "2026-10.html",
+    "sha256": "60f54350863d84051d561c9ca2ff9f53ca7bf1681bc60ca00e8c7229309d0e64"
+  },
+  {
+    "period": "2026-11",
+    "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966077.html",
+    "file": "2026-11.html",
+    "sha256": "c8390ae95023476a27c4903d9b70e430deb72da1c00264858bcfc446f1145c87"
+  }
+]

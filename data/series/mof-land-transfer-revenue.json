@@ -12,7 +12,7 @@
     "agency": "mof",
     "dataset_zh": "财政部《财政收支情况》",
     "dataset_en": "MOF — Fiscal Revenue and Expenditure Report",
-    "url": "http://gks.mof.gov.cn/tongjishuju/202605/t20260515_3989956.htm"
+    "url": "https://gks.mof.gov.cn/tongjishuju/202612/t20261218_4006919.htm"
   },
   "derived": null,
   "coverage_note_zh": "地产相关税收和土地出让收入为财政部累计报告期数据，非单月值。",
@@ -102,7 +102,14 @@
     {"period": "2025-12", "ytd": 41518.0, "ytd_yoy": -14.7, "src": "legacy:2025-12"},
     {"period": "2026-02", "ytd": 3547.0, "ytd_yoy": -25.2, "src": "legacy:2026-02"},
     {"period": "2026-03", "ytd": 5176.0, "ytd_yoy": -24.4, "src": "legacy:2026-03"},
-    {"period": "2026-04", "ytd": 6801.0, "ytd_yoy": -27.2, "src": "legacy:2026-04"}
+    {"period": "2026-04", "ytd": 6801.0, "ytd_yoy": -27.2, "src": "legacy:2026-04"},
+    {"period": "2026-05", "ytd": 8048.0, "ytd_yoy": -28.7, "src": "mof:fiscal:2026-05"},
+    {"period": "2026-06", "ytd": 9778.0, "ytd_yoy": -31.5, "src": "mof:fiscal:2026-06"},
+    {"period": "2026-07", "ytd": 11731.0, "ytd_yoy": -30.8, "src": "mof:fiscal:2026-07"},
+    {"period": "2026-08", "ytd": 13753.0, "ytd_yoy": -28.6, "src": "mof:fiscal:2026-08"},
+    {"period": "2026-09", "ytd": 16087.0, "ytd_yoy": -27.9, "src": "mof:fiscal:2026-09"},
+    {"period": "2026-10", "ytd": 18526.0, "ytd_yoy": -25.8, "src": "mof:fiscal:2026-10"},
+    {"period": "2026-11", "ytd": 22557.0, "ytd_yoy": -22.5, "src": "mof:fiscal:2026-11"}
   ],
   "revisions": [],
   "breaks": [],

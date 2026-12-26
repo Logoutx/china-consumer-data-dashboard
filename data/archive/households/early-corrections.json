@@ -1,0 +1,252 @@
+{
+  "corrections": [
+    {
+      "series": "nbs-income-disposable-urban",
+      "period": "2017-Q1",
+      "source": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/201708/t20170821_1767979.html",
+      "before": {
+        "period": "2017-Q1",
+        "ytd": 8700.0,
+        "ytd_yoy": 6.7,
+        "real_yoy": null,
+        "src": "legacy:2017-03"
+      },
+      "after": {
+        "period": "2017-Q1",
+        "ytd": 9986.0,
+        "ytd_yoy": 7.9,
+        "real_yoy": null,
+        "src": "rel:20170417"
+      }
+    },
+    {
+      "series": "nbs-income-disposable-rural",
+      "period": "2017-Q1",
+      "source": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/201708/t20170821_1767979.html",
+      "before": {
+        "period": "2017-Q1",
+        "ytd": 3060.0,
+        "ytd_yoy": 7.1,
+        "real_yoy": null,
+        "src": "legacy:2017-03"
+      },
+      "after": {
+        "period": "2017-Q1",
+        "ytd": 3880.0,
+        "ytd_yoy": 8.4,
+        "real_yoy": null,
+        "src": "rel:20170417"
+      }
+    },
+    {
+      "series": "nbs-income-median",
+      "period": "2017-Q1",
+      "source": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/201708/t20170821_1767979.html",
+      "before": null,
+      "after": {
+        "period": "2017-Q1",
+        "ytd": 6067.0,
+        "ytd_yoy": 6.7,
+        "src": "rel:20170417"
+      }
+    },
+    {
+      "series": "nbs-income-median-urban",
+      "period": "2017-Q1",
+      "source": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/201708/t20170821_1767979.html",
+      "before": null,
+      "after": {
+        "period": "2017-Q1",
+        "ytd": 8700.0,
+        "ytd_yoy": 6.7,
+        "src": "rel:20170417"
+      }
+    },
+    {
+      "series": "nbs-income-median-rural",
+      "period": "2017-Q1",
+      "source": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/201708/t20170821_1767979.html",
+      "before": null,
+      "after": {
+        "period": "2017-Q1",
+        "ytd": 3060.0,
+        "ytd_yoy": 7.1,
+        "src": "rel:20170417"
+      }
+    },
+    {
+      "series": "nbs-consumption-transport-communication",
+      "period": "2017-Q1",
+      "source": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/201708/t20170821_1767979.html",
+      "before": null,
+      "after": {
+        "period": "2017-Q1",
+        "ytd": 645.0,
+        "ytd_yoy": 12.3,
+        "src": "rel:20170417"
+      }
+    },
+    {
+      "series": "nbs-consumption-education-culture",
+      "period": "2017-Q1",
+      "source": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/201708/t20170821_1767979.html",
+      "before": null,
+      "after": {
+        "period": "2017-Q1",
+        "ytd": 480.0,
+        "ytd_yoy": 13.5,
+        "src": "rel:20170417"
+      }
+    },
+    {
+      "series": "nbs-income-disposable",
+      "period": "2017-Q2",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899582.html",
+      "before": {
+        "period": "2017-Q2",
+        "ytd": 12932.0,
+        "ytd_yoy": 8.8,
+        "real_yoy": null,
+        "src": "legacy:2017-06"
+      },
+      "after": {
+        "period": "2017-Q2",
+        "ytd": 12932.0,
+        "ytd_yoy": 8.8,
+        "real_yoy": 7.3,
+        "src": "rel:20170717"
+      }
+    },
+    {
+      "series": "nbs-income-disposable-urban",
+      "period": "2017-Q2",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899582.html",
+      "before": {
+        "period": "2017-Q2",
+        "ytd": 16803.0,
+        "ytd_yoy": 7.3,
+        "real_yoy": null,
+        "src": "legacy:2017-06"
+      },
+      "after": {
+        "period": "2017-Q2",
+        "ytd": 18322.0,
+        "ytd_yoy": 8.1,
+        "real_yoy": 6.5,
+        "src": "rel:20170717"
+      }
+    },
+    {
+      "series": "nbs-income-disposable-rural",
+      "period": "2017-Q2",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899582.html",
+      "before": {
+        "period": "2017-Q2",
+        "ytd": 5559.0,
+        "ytd_yoy": 7.0,
+        "real_yoy": null,
+        "src": "legacy:2017-06"
+      },
+      "after": {
+        "period": "2017-Q2",
+        "ytd": 6562.0,
+        "ytd_yoy": 8.5,
+        "real_yoy": 7.4,
+        "src": "rel:20170717"
+      }
+    },
+    {
+      "series": "nbs-income-median",
+      "period": "2017-Q2",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899582.html",
+      "before": null,
+      "after": {
+        "period": "2017-Q2",
+        "ytd": 11238.0,
+        "ytd_yoy": 7.0,
+        "src": "rel:20170717"
+      }
+    },
+    {
+      "series": "nbs-income-median-urban",
+      "period": "2017-Q2",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899582.html",
+      "before": null,
+      "after": {
+        "period": "2017-Q2",
+        "ytd": 16803.0,
+        "ytd_yoy": 7.3,
+        "src": "rel:20170717"
+      }
+    },
+    {
+      "series": "nbs-income-median-rural",
+      "period": "2017-Q2",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899582.html",
+      "before": null,
+      "after": {
+        "period": "2017-Q2",
+        "ytd": 5559.0,
+        "ytd_yoy": 7.0,
+        "src": "rel:20170717"
+      }
+    },
+    {
+      "series": "nbs-consumption-expenditure",
+      "period": "2017-Q2",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899582.html",
+      "before": {
+        "period": "2017-Q2",
+        "ytd": 8834.0,
+        "ytd_yoy": 7.6,
+        "real_yoy": null,
+        "src": "legacy:2017-06"
+      },
+      "after": {
+        "period": "2017-Q2",
+        "ytd": 8834.0,
+        "ytd_yoy": 7.6,
+        "real_yoy": 6.1,
+        "src": "rel:20170717"
+      }
+    },
+    {
+      "series": "nbs-consumption-expenditure-urban",
+      "period": "2017-Q2",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899582.html",
+      "before": {
+        "period": "2017-Q2",
+        "ytd": 11931.0,
+        "ytd_yoy": 6.7,
+        "real_yoy": null,
+        "src": "legacy:2017-06"
+      },
+      "after": {
+        "period": "2017-Q2",
+        "ytd": 11931.0,
+        "ytd_yoy": 6.7,
+        "real_yoy": 5.1,
+        "src": "rel:20170717"
+      }
+    },
+    {
+      "series": "nbs-consumption-expenditure-rural",
+      "period": "2017-Q2",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899582.html",
+      "before": {
+        "period": "2017-Q2",
+        "ytd": 5174.0,
+        "ytd_yoy": 8.1,
+        "real_yoy": null,
+        "src": "legacy:2017-06"
+      },
+      "after": {
+        "period": "2017-Q2",
+        "ytd": 5174.0,
+        "ytd_yoy": 8.1,
+        "real_yoy": 7.0,
+        "src": "rel:20170717"
+      }
+    }
+  ]
+}

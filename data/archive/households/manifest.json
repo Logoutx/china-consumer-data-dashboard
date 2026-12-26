@@ -1,0 +1,18 @@
+{
+  "releases": [
+    {
+      "period": "2026-Q2",
+      "published": "2026-07-15",
+      "url": "https://www.stats.gov.cn/sj/zxfbhjd/202607/t20260715_1964129.html",
+      "file": "2026-q2.html",
+      "sha256": "04ff31c146e6d8cf59152afccb12478741ce260c0a12e8a86f6dadcb3f09e192"
+    },
+    {
+      "period": "2026-Q3",
+      "published": "2026-10-19",
+      "url": "https://www.stats.gov.cn/sj/zxfbhjd/202610/t20261019_1965612.html",
+      "file": "2026-q3.html",
+      "sha256": "390ea0712da4a6e50f38f70ae8977fa855ba8e0631293d7f3a00dada8c6963a2"
+    }
+  ]
+}

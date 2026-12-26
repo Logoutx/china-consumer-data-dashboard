@@ -25,9 +25,9 @@
     {"period": "2016-Q2", "ytd": 11886.0, "ytd_yoy": 8.7, "real_yoy": null, "src": "legacy-annual-bulletin"},
     {"period": "2016-Q3", "ytd": 17735.0, "ytd_yoy": 8.4, "real_yoy": null, "src": "legacy-annual-bulletin"},
     {"period": "2017-Q1", "ytd": 7184.0, "ytd_yoy": 8.5, "real_yoy": null, "src": "legacy:2017-03"},
-    {"period": "2017-Q2", "ytd": 12932.0, "ytd_yoy": 8.8, "real_yoy": null, "src": "legacy:2017-06"},
-    {"period": "2017-Q3", "ytd": 19342.0, "ytd_yoy": 9.1, "real_yoy": null, "src": "legacy:2017-09"},
-    {"period": "2017-Q4", "ytd": 25974.0, "ytd_yoy": 9.0, "real_yoy": null, "src": "legacy:2017-12"},
+    {"period": "2017-Q2", "ytd": 12932.0, "ytd_yoy": 8.8, "real_yoy": 7.3, "src": "rel:20170717"},
+    {"period": "2017-Q3", "ytd": 19342.0, "ytd_yoy": 9.1, "real_yoy": 7.5, "src": "rel:20171019"},
+    {"period": "2017-Q4", "ytd": 25974.0, "ytd_yoy": 9.0, "real_yoy": 7.3, "src": "rel:20180118"},
     {"period": "2018-Q1", "ytd": 7815.0, "ytd_yoy": 8.8, "real_yoy": 6.6, "src": "legacy:2018-03"},
     {"period": "2018-Q2", "ytd": 14063.0, "ytd_yoy": 8.7, "real_yoy": 6.6, "src": "legacy:2018-06"},
     {"period": "2018-Q3", "ytd": 21035.0, "ytd_yoy": 8.8, "real_yoy": 6.6, "src": "legacy:2018-09"},
@@ -60,7 +60,9 @@
     {"period": "2025-Q2", "ytd": 21840.0, "ytd_yoy": 5.3, "real_yoy": 5.4, "src": "legacy:2025-06"},
     {"period": "2025-Q3", "ytd": 32509.0, "ytd_yoy": 5.1, "real_yoy": 5.2, "src": "rel:20251020"},
     {"period": "2025-Q4", "ytd": 43377.0, "ytd_yoy": 5.0, "real_yoy": 5.0, "src": "rel:20260119"},
-    {"period": "2026-Q1", "ytd": 12782.0, "ytd_yoy": 4.9, "real_yoy": 4.0, "src": "rel:20260416"}
+    {"period": "2026-Q1", "ytd": 12782.0, "ytd_yoy": 4.9, "real_yoy": 4.0, "src": "rel:20260416"},
+    {"period": "2026-Q2", "ytd": 22981.0, "ytd_yoy": 5.2, "real_yoy": 4.2, "src": "rel:20260715"},
+    {"period": "2026-Q3", "ytd": 34230.0, "ytd_yoy": 5.3, "real_yoy": 4.4, "src": "rel:20261019"}
   ],
   "revisions": [],
   "breaks": [],

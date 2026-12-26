@@ -1,0 +1,60 @@
+{
+  "releases": [
+    {
+      "period": "2019-Q3",
+      "published": "2019-10-18",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900477.html",
+      "file": "2019-q3.html",
+      "sha256": "c0634615f3929a4d2f05bd9b1284007e7e3cad44dbe6e4d1b9ae885419c24354"
+    },
+    {
+      "period": "2020-Q2",
+      "published": "2020-07-16",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900786.html",
+      "file": "2020-q2.html",
+      "sha256": "6b29bf27ea9945ea36926dbd2d4cff0ea0692f5483002c6bdfe2f92414aaf4dd"
+    },
+    {
+      "period": "2020-Q3",
+      "published": "2020-10-19",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900876.html",
+      "file": "2020-q3.html",
+      "sha256": "c877705c91a5076f774bafd3739f10bdc4c8ee12672f4d33c83ea9f5222d1f54"
+    },
+    {
+      "period": "2021-Q4",
+      "published": "2022-01-17",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901342.html",
+      "file": "2021-q4.html",
+      "sha256": "d8a60f8fb662b36492e193a5c6fe83316cdfd7dfa358c1605aca512d2b855112"
+    },
+    {
+      "period": "2022-Q1",
+      "published": "2022-04-18",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901433.html",
+      "file": "2022-q1.html",
+      "sha256": "ec7c8e47154a45a7c9a38c49eb7e90f2f8243a2e7dcc131c7606f4047564b886"
+    },
+    {
+      "period": "2022-Q2",
+      "published": "2022-07-15",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901519.html",
+      "file": "2022-q2.html",
+      "sha256": "ffcd53a187d8e4ad9bdfa0a9a3bf5036b43f16bd8bccfc5c803d33a1d414ccdf"
+    },
+    {
+      "period": "2022-Q4",
+      "published": "2023-01-17",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901715.html",
+      "file": "2022-q4.html",
+      "sha256": "c0d4fd6118f9bae2d5022ceb67fd51d72f755fd6b0bbd1d7aa17016c89d9efd1"
+    },
+    {
+      "period": "2023-Q3",
+      "published": "2023-10-18",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202310/t20231018_1943659.html",
+      "file": "2023-q3.html",
+      "sha256": "604b6102cbe47d54024979e9d52107f176be5e0da8f36a22f686df8ff92c9e9b"
+    }
+  ]
+}

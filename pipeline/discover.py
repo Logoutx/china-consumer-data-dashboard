@@ -57,6 +57,8 @@ class Candidate:
 
 
 def _period_hint(title: str) -> str | None:
+    if half := re.search(r"(\d{4})年上半年社会消费品零售总额", title):
+        return half[1] + "-06"
     match = _PERIOD_PATTERN.search(title)
     if not match:
         return None

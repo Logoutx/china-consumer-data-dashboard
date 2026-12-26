@@ -8,3 +8,5 @@ __pycache__/
 site-data-fixtures/
 pipeline/backfill/tree_cache.json
 validate_reports/
+/.venv/
+/_site/

@@ -205,7 +205,13 @@
     {"period": "2026-02", "m": 2, "src": "derived:count:2026-02"},
     {"period": "2026-03", "m": 13, "src": "derived:count:2026-03"},
     {"period": "2026-04", "m": 12, "src": "derived:count:2026-04"},
-    {"period": "2026-05", "m": 10, "src": "derived:count:2026-05"}
+    {"period": "2026-05", "m": 10, "src": "derived:count:2026-05"},
+    {"period": "2026-06", "m": 9, "src": "derived:count:2026-06"},
+    {"period": "2026-07", "m": 5, "src": "derived:count:2026-07"},
+    {"period": "2026-08", "m": 3, "src": "derived:count:2026-08"},
+    {"period": "2026-09", "m": 9, "src": "derived:count:2026-09"},
+    {"period": "2026-10", "m": 7, "src": "derived:count:2026-10"},
+    {"period": "2026-11", "m": 4, "src": "derived:count:2026-11"}
   ],
   "revisions": [],
   "breaks": [],

@@ -205,7 +205,13 @@
     {"period": "2026-02", "m": -0.42, "m_yoy": -6.34, "src": "derived:mean:2026-02"},
     {"period": "2026-03", "m": -0.24, "m_yoy": -6.36, "src": "derived:mean:2026-03"},
     {"period": "2026-04", "m": -0.24, "m_yoy": -6.19, "src": "derived:mean:2026-04"},
-    {"period": "2026-05", "m": -0.26, "m_yoy": -5.93, "src": "derived:mean:2026-05"}
+    {"period": "2026-05", "m": -0.26, "m_yoy": -5.93, "src": "derived:mean:2026-05"},
+    {"period": "2026-06", "m": -0.32, "m_yoy": -5.64, "src": "derived:mean:2026-06"},
+    {"period": "2026-07", "m": -0.29, "m_yoy": -5.39, "src": "derived:mean:2026-07"},
+    {"period": "2026-08", "m": -0.31, "m_yoy": -5.13, "src": "derived:mean:2026-08"},
+    {"period": "2026-09", "m": -0.26, "m_yoy": -4.75, "src": "derived:mean:2026-09"},
+    {"period": "2026-10", "m": -0.24, "m_yoy": -4.36, "src": "derived:mean:2026-10"},
+    {"period": "2026-11", "m": -0.29, "m_yoy": -4.0, "src": "derived:mean:2026-11"}
   ],
   "revisions": [],
   "breaks": [],

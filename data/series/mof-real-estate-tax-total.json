@@ -12,7 +12,7 @@
     "agency": "mof",
     "dataset_zh": "财政部《财政收支情况》",
     "dataset_en": "MOF — Fiscal Revenue and Expenditure Report",
-    "url": "http://gks.mof.gov.cn/tongjishuju/202605/t20260515_3989956.htm"
+    "url": "https://gks.mof.gov.cn/tongjishuju/202612/t20261218_4006919.htm"
   },
   "derived": {
     "rule": "sum",
@@ -117,7 +117,14 @@
     {"period": "2025-12", "ytd": 17726.0, "src": "derived:sum:2025-12"},
     {"period": "2026-02", "ytd": 2863.0, "src": "derived:sum:2026-02"},
     {"period": "2026-03", "ytd": 4794.0, "src": "derived:sum:2026-03"},
-    {"period": "2026-04", "ytd": 6672.0, "src": "derived:sum:2026-04"}
+    {"period": "2026-04", "ytd": 6672.0, "src": "derived:sum:2026-04"},
+    {"period": "2026-05", "ytd": 7750.0, "src": "derived:sum:2026-05"},
+    {"period": "2026-06", "ytd": 9185.0, "src": "derived:sum:2026-06"},
+    {"period": "2026-07", "ytd": 10668.0, "src": "derived:sum:2026-07"},
+    {"period": "2026-08", "ytd": 11393.0, "src": "derived:sum:2026-08"},
+    {"period": "2026-09", "ytd": 12328.0, "src": "derived:sum:2026-09"},
+    {"period": "2026-10", "ytd": 14112.0, "src": "derived:sum:2026-10"},
+    {"period": "2026-11", "ytd": 15171.0, "src": "derived:sum:2026-11"}
   ],
   "revisions": [],
   "breaks": [],

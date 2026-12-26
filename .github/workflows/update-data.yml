@@ -74,6 +74,16 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Check supplemental releases on the last scheduled poll
+        id: extra
+        if: github.event.schedule == '0 10 * * *' || (github.event_name == 'workflow_dispatch' && !inputs.source)
+        continue-on-error: true
+        run: |
+          python -m pipeline.supplement
+          if ! git diff --quiet -- data/series data/panels; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Determine due sources
         id: due
         env:
@@ -121,6 +131,7 @@ jobs:
             echo "::warning::--no-gate requested -- Gate A (pipeline.validate) will be bypassed for this run."
           fi
 
+          failed=""
           blocked=""
           changed=""
           title_parts=""
@@ -157,12 +168,14 @@ jobs:
                 fi
                 ;;
               *)
+                failed="$failed $s"
                 echo "::error::pipeline.runner --source $s exited $code (fetch/parse error, not a Gate A block)"
                 ;;
             esac
           done
 
           {
+            echo "failed=${failed# }"
             echo "blocked=${blocked# }"
             echo "changed=${changed# }"
             echo "title_parts=${title_parts# }"
@@ -215,10 +228,19 @@ jobs:
 
       - name: Commit data changes
         id: commit
-        if: steps.run_sources.outputs.changed != ''
+        if: steps.run_sources.outputs.changed != '' || steps.extra.outputs.changed == 'true'
         env:
           TITLE_PARTS: ${{ steps.run_sources.outputs.title_parts }}
         run: |
+          python -m pipeline.reconcile
+          python -m pipeline.dashboard
+          python -m pipeline.build --out site-data
+          python -m pipeline.audit --site-data site-data --offline --report-dir "$RUNNER_TEMP/precommit-audit"
+          mkdir -p /tmp/run-artifacts
+          if [ "${{ steps.extra.outputs.changed }}" = "true" ]; then
+            TITLE_PARTS="$TITLE_PARTS supplemental releases"
+            echo "- Synchronized official supplemental tables and derived indicators" >> /tmp/run-artifacts/commit_summary.txt
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/
@@ -275,4 +297,16 @@ jobs:
           BLOCKED: ${{ steps.run_sources.outputs.blocked }}
         run: |
           echo "::error::Gate A blocked: ${BLOCKED}"
+          exit 1
+
+      - name: Report supplemental source failures after independent updates
+        if: steps.extra.outcome == 'failure'
+        run: exit 1
+
+      - name: Report source errors after independent updates
+        if: always() && steps.run_sources.outputs.failed != ''
+        env:
+          FAILED: ${{ steps.run_sources.outputs.failed }}
+        run: |
+          echo "::error::Failed sources $FAILED"
           exit 1

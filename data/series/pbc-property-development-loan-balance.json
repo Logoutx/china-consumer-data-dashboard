@@ -7,7 +7,9 @@
   "unit_en": "100M CNY",
   "value_type": "level",
   "freq": "Q",
-  "calibers": ["single"],
+  "calibers": [
+    "single"
+  ],
   "source": {
     "agency": "pbc",
     "dataset_zh": "中国人民银行《金融机构贷款投向统计报告》",
@@ -34,7 +36,9 @@
     {"period": "2025-06", "m": 138100.0, "m_yoy": 0.3, "src": "legacy:2025-06"},
     {"period": "2025-09", "m": 136100.0, "m_yoy": -1.3, "src": "legacy:2025-09"},
     {"period": "2025-12", "m": 131600.0, "m_yoy": -3.0, "src": "legacy:2025-12"},
-    {"period": "2026-03", "m": 131700.0, "m_yoy": -5.1, "src": "legacy:2026-03"}
+    {"period": "2026-03", "m": 131700.0, "m_yoy": -5.1, "src": "legacy:2026-03"},
+    {"period": "2026-06", "m": 126500.0, "m_yoy": -8.5, "src": "rel:20260727"},
+    {"period": "2026-09", "m": 123700.0, "m_yoy": -9.1, "src": "rel:20261028"}
   ],
   "revisions": [],
   "breaks": [],
