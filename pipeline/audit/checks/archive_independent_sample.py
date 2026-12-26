@@ -28,6 +28,9 @@ percentage rather than hidden.
 from __future__ import annotations
 
 import time
+from decimal import Decimal
+
+from lxml import html
 
 from pipeline.audit.dg_archive import load_dg_archive, verify_observation
 from pipeline.audit.html_archive import any_page_mentions_label, find_value_in_pages, load_archived_pages, pages_for_src
@@ -44,6 +47,20 @@ _CALIBER_FIELDS = {"single": ("m", "m_yoy"), "ytd": ("ytd", "ytd_yoy")}
 
 def _is_dg_sourced(catalog_entry: dict) -> bool:
     return "data.stats.gov.cn/dg" in (catalog_entry.get("source", {}).get("url") or "")
+
+
+def _historical_row(page, series_id):
+    """Use actual columns for the archived NBS retail tables, including whole-unit rounding."""
+    label = {"nbs-retail-total": "社会消费品零售总额", "nbs-retail-urban": "城镇",
+             "nbs-retail-rural": "乡村", "nbs-retail-catering": "餐饮收入",
+             "nbs-retail-ex-auto": "除汽车以外的消费品零售额"}.get(series_id)
+    if page.source != "historical-checks" or not label:
+        return None
+    for tr in html.fromstring(page.path.read_text(encoding="utf-8")).xpath("//tr"):
+        cells = ["".join(td.text_content().split()) for td in tr.xpath("./td")]
+        if len(cells) == 5 and cells[0].removeprefix("其中：") == label:
+            return dict(zip(("m", "m_yoy", "ytd", "ytd_yoy"), cells[1:]))
+    return None
 
 
 def _verify_html(html_pages, catalog_entry: dict, label_entry: dict | None, obs: dict, caliber: str, check_id: str) -> list[Finding]:
@@ -75,7 +92,7 @@ def _verify_html(html_pages, catalog_entry: dict, label_entry: dict | None, obs:
             for field_name in fields_present
         ]
 
-    candidate_pages = pages_for_src(html_pages, obs.get("src"), period=period)
+    candidate_pages = pages_for_src(html_pages, obs.get("src"), period=period, series_id=series_id)
     if not candidate_pages or not any_page_mentions_label(candidate_pages, labels):
         # Either no page was even plausibly archived for this observation's
         # release (pages_for_src's date-narrowed empty result), or none of the
@@ -97,10 +114,21 @@ def _verify_html(html_pages, catalog_entry: dict, label_entry: dict | None, obs:
             for field_name in fields_present
         ]
 
+    table = _historical_row(candidate_pages[0], series_id) if len(candidate_pages) == 1 else None
     findings = []
     for field_name in fields_present:
         value = obs[field_name]
-        matched, page, evidence, scale = find_value_in_pages(candidate_pages, labels, value)
+        if table is not None:
+            page = candidate_pages[0]
+            cell = table[field_name]
+            expected = Decimal(str(value))
+            # The underlying value is itself rounded to tenths. A reported
+            # x.5 can straddle either whole-unit release amount.
+            tolerance = Decimal("0.5") if field_name in ("m", "ytd") and cell.isdigit() else 0
+            matched = cell not in ("", "-", "—") and abs(expected - Decimal(cell)) <= tolerance
+            evidence, scale = f"{series_id} {field_name} = {cell}", "table_column"
+        else:
+            matched, page, evidence, scale = find_value_in_pages(candidate_pages, labels, value)
         if matched:
             findings.append(
                 Finding(

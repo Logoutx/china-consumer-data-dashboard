@@ -113,3 +113,58 @@ def test_midyear_revision_recomputes_months_with_cumulative_only_releases():
     dashboard.reconcile(series)
     assert [goods[f'2026-0{m}']['m'] for m in (5, 6, 7)] == [11533, 11678, 9569]
     assert all(goods[f'2026-0{m}']['src'] == 'derived:single_from_ytd' for m in (5, 6, 7))
+
+
+def test_historical_archive_checks_against_exact_period_columns():
+    from lxml import html
+    from pipeline.audit.html_archive import load_archived_pages, pages_for_src
+    from pipeline.reconcile import load_field_map, FIELDS
+    root = ARCHIVE/'historical-checks'
+    pages = load_archived_pages(ARCHIVE)
+    mapping = load_field_map()['nbs-retail']
+    series = {p.stem:{o['period']:o for o in read(p)['observations']}
+              for p in (DATA/'series').glob('*.json')}
+    checked = 0
+    for p, url in read(root/'sources.json').items():
+        path = root/(p+'.html')
+        key = 'mof-land-transfer-revenue' if 'gks.mof.gov.cn' in url else 'nbs-retail-total'
+        assert [a.path for a in pages_for_src(pages, 'natdata:monthly', p, series_id=key)] == [path]
+        assert path not in [a.path for a in pages_for_src(pages, None, p, series_id='nbs-cpi-yoy')]
+        doc = html.fromstring(path.read_text())
+        if 'gks.mof.gov.cn' in url:
+            text = ''.join(doc.text_content().split())
+            assert f'{p[:4]}年{int(p[5:])}月财政收支情况' in text
+            amount, rate = re.search(r'国有土地使用权出让收入(\d+)亿元，同比下降([\d.]+)%',text).groups()
+            row = series['mof-land-transfer-revenue'][p]
+            assert (row['ytd'],row['ytd_yoy']) == (float(amount),-float(rate))
+            checked += 2
+            continue
+        assert 'www.stats.gov.cn' in url
+        assert p[:4]+'年' in doc.text_content()
+        for tr in doc.xpath('//tr'):
+            cells = [''.join(td.text_content().split()) for td in tr.xpath('./td')]
+            if len(cells) != 5:
+                continue
+            sid = mapping.get(cells[0].removeprefix('其中：'))
+            if sid not in {'nbs-retail-'+name for name in ('total','ex-auto','urban','rural','catering')}:
+                continue
+            obs = series[sid].get(p, {})
+            for key, value in zip(FIELDS, cells[1:]):
+                if obs.get(key) is not None:
+                    tolerance = .5 if key in ('m','ytd') else 0
+                    assert abs(obs[key]-float(value)) <= tolerance, (sid,p,key)
+                    checked += 1
+    assert checked >= 100
+
+
+def test_historical_retail_gate_rounds_only_amounts_and_checks_the_right_column():
+    from pipeline.audit.checks.archive_independent_sample import _verify_html
+    from pipeline.audit.html_archive import load_archived_pages
+    pages = load_archived_pages(ARCHIVE)
+    entry = {'id':'nbs-retail-rural', 'tier':2}
+    obs = {'period':'2021-07', 'src':'legacy:2021-07', 'm':4546.5, 'm_yoy':8.8}
+    def check():
+        return [r.status for r in _verify_html(pages, entry, {'label_zh':'乡村消费品零售额'}, obs, 'single', 'test')]
+    assert check() == ['pass','pass']
+    obs.update(m=4546.4, m_yoy=19.4)  # wrong rounding and the cumulative rate
+    assert check() == ['block','block']

@@ -132,7 +132,7 @@ def _drop_implausible_years(pages: list[ArchivedPage], period: str | None) -> li
     return [p for p in pages if (page_year := _page_year(p)) is None or abs(page_year - period_year) <= _FALLBACK_YEAR_TOLERANCE]
 
 
-def pages_for_src(pages: list[ArchivedPage], src: str | None, period: str | None = None) -> list[ArchivedPage]:
+def pages_for_src(pages: list[ArchivedPage], src: str | None, period: str | None = None, *, series_id: str = "") -> list[ArchivedPage]:
     """Narrow the full page pool to the ones plausibly archiving a given
     observation's `src`, mirroring the legacy auditor's own targeted
     filename-based lookup (`find_cached_page`) rather than blindly scanning
@@ -167,6 +167,17 @@ def pages_for_src(pages: list[ArchivedPage], src: str | None, period: str | None
     its docstring) for whatever residual imprecision remains in this
     fallback pool.
     """
+    # Historical rechecks are filed by observation month, never by capture
+    # date. Their recurring row labels must not verify other months or turn
+    # an unrelated missing month into a mismatch. Each period has one source.
+    if period:
+        exact = [p for p in pages if p.source == "historical-checks" and p.path.stem == period]
+        pages = [p for p in pages if p.source != "historical-checks"]
+        if exact and not _REL_SRC_RE.match((src or "").strip()):
+            if series_id.startswith("nbs-retail-") and "社会消费品零售总额" in compact_text(exact[0].text):
+                return exact
+            if series_id.startswith("mof-") and "财政收支情况" in compact_text(exact[0].text):
+                return exact
     if not src:
         return _drop_implausible_years(pages, period)
     match = _REL_SRC_RE.match(src.strip())
