@@ -24,7 +24,7 @@ def test_versions_repeat_and_original_bytes(tmp_path, monkeypatch):
     session = FakeSession([BytesResponse(b"\xfffirst", "first"),
                            BytesResponse(b"\xfffirst", "first"),
                            BytesResponse(b"\xfesecond", "second")])
-    results = [fetch_and_archive("https://user:pass@example.cn/page?token=secret", source="test", slug="same", session=session) for _ in range(3)]
+    results = [fetch_and_archive("https://example.cn/page?token=secret", source="test", slug="same", session=session) for _ in range(3)]
     assert results[0].archive_path == results[1].archive_path
     assert results[2].archive_path != results[0].archive_path
     assert results[0].archive_path.read_text() == "first"

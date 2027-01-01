@@ -72,17 +72,18 @@ function arRetail(a,cutoff){
 
 function arEvents(a,cutoff){
   const visible=a.events.filter(e=>!cutoff||e.date<=cutoff)
-  const kinds=[...new Set(a.events.map(r=>r.kind))], kind=val('kind')||'key'
+  const kinds=[...new Set(visible.map(r=>r.kind))], kind=val('kind')||'key'
+  if(!['all','key',...kinds].includes(kind))kinds.push(kind)
   const rows=visible.filter(e=>kind==='key'?e.kind!=='社零发布':kind==='all'||kind===e.kind)
-  if(rows.length)download=()=>save('发布记录',[['记录日期','类型','标题','原文摘录','编辑说明','来源定位','网址','另见','段落 XPath','段落 SHA-256'],
-    ...rows.map(e=>[e.date,e.kind,e.title,e.quote,e.note,e.locator,e.url,e.prior_url,e.xpath,e.paragraph_sha256])])
+  if(rows.length)download=()=>save('发布记录',[['记录日期','类型','标题','原文摘录','编辑说明','来源定位','网址','另见','段落 XPath','段落 SHA-256','当前状态'],
+    ...rows.map(e=>[e.date,e.kind,e.title,e.quote,e.note,e.locator,e.url,e.prior_url,e.xpath,e.paragraph_sha256,!cutoff&&e.now_present?'已补录':''])])
   return `<div class="ar-heading"><div><h2>停发、缺期与更新</h2>
-    <p>发布稿按发布日期排列，档案补录与待核记录按核查日期排列。未找到原文不等于停发。</p></div>
+    <p>发布稿按发布日期排列，档案补录与待核记录按核查日期排列。未找到原文不等于停发。原文链接需联网打开。</p></div>
     <label>类型 ${select('kind','事件类型',{key:'重点记录',all:'全部',...Object.fromEntries(kinds.map(k=>[k,k]))},kind)}</label></div>
     <div class="ar-cards">${rows.map(e=>`<article><small>${e.date} · ${arEscape(e.kind)}</small>
       <h3>${arEscape(e.title)}</h3>
       ${e.quote?'<blockquote>“'+arEscape(e.quote)+'”</blockquote>':''}
-      <p>${arEscape(e.note)}</p>${arCite(e)}
+      <p>${arEscape(e.note)}</p>${!cutoff&&e.now_present?'<p>以上为核查当日记录，当前版本已收录该期。</p>':''}${arCite(e)}
       ${e.prior_url?external(e.prior_url,'上年原稿'):''}
       ${e.kind==='社零发布'?'<a class="external" href="'+url('archive',{ref:e.period,release:e.date,asof:e.date})+'">查看当时数据 →</a>':''}
     </article>`).join('')||'<p>没有符合条件的记录。</p>'}</div>`
@@ -95,7 +96,7 @@ function arAuto(a,cutoff){
   download=()=>save('汽车对照-2025-02',[['统计期','发布日期','名称','来源组','数值','单位','同比（%）','来源定位','网址'],
     ...rows.map(r=>['2025 年 1-2 月',r.date,r.label,r.origin,r.amount,r.unit,r.yoy,r.locator,r.url])])
   return `<div class="ar-heading"><div><h2>2025 年 1-2 月 · 汽车零售、销量与交付</h2>
-    <p>${rows.length} 份文件，${groups.length} 组来源。同一发行人在两地披露的数字只计一次。</p>
+    <p>${rows.length} 份文件，${groups.length} 组来源。同一发行人在两地披露的数字只计一次。来源链接需联网打开。</p>
     <p>零售额衡量金额，销量与交付量衡量数量。北京仅列新能源汽车，上海与全国的统计范围也不同。增速方向相反可以同时成立。</p>
     ${!cutoff||cutoff>='2025-03-17'?'<p><a class="external" href="'+url('archive',{tab:'events',kind:'发布解读',asof:cutoff})+'">对照国家统计局同期解读 →</a></p>':''}</div></div>
     <div class="ar-cards">${groups.map(origin=>{
@@ -113,16 +114,16 @@ function arAuto(a,cutoff){
 function arFilings(a){
   const labels={'002594':'002594 / 01211 · 新能源汽车销量，年初至季末累计','09866':'09866 / CIK 1736541 · 汽车交付量，单季'}
   const venue={HKEX:'港交所',SEC:'美国证交会',SZSE:'深交所披露平台'}
-  download=()=>save('发行人两地披露',[['发行人及口径','季度','来源','数值（辆）','定位','网址','状态'],
-    ...a.filings.map(r=>[labels[r.issuer],r.quarter,venue[r.venue],r.amount,r.locator,r.url,r.status])])
-  return '<div class="ar-heading"><div><h2>同一发行人，两地披露</h2><p>按报告期核对同一指标，单位为辆。每行只计一次。经营快报可能调整，不能代替审计报告。此处不按发布日期回溯。</p></div></div>'+
+  download=()=>save('发行人两地披露',[['发行人及口径','季度','来源','数值（辆）','定位','网址','状态','核查说明'],
+    ...a.filings.map(r=>[labels[r.issuer],r.quarter,venue[r.venue],r.amount,r.locator,r.url,r.status,r.review_note])])
+  return '<div class="ar-heading"><div><h2>同一发行人，两地披露</h2><p>按报告期核对同一指标，单位为辆。每行只计一次。原件由披露平台提供，查看需联网。经营快报可能调整，不能代替审计报告。此处不按发布日期回溯。</p></div></div>'+
     Object.entries(labels).map(([id,label])=>{
       const rows=a.filings.filter(r=>r.issuer===id), venues=[...new Set(rows.map(r=>r.venue))]
       return '<h3 class="ar-table-title">'+label+'</h3>'+table(['季度',...venues.map(v=>venue[v]),'核对'],
         [...new Set(rows.map(r=>r.quarter))].sort().reverse().map(q=>{
           const pair=venues.map(v=>rows.find(r=>r.quarter===q&&r.venue===v))
           return [period(q),...pair.map(r=>r.amount==null?'待核':external(r.url,number(r.amount,0))),
-            pair.every(r=>r.amount!=null)&&pair[0].amount===pair[1].amount?'一致':'待核']
+            pair[0].status==='unresolved'?'<details><summary>数值不一致</summary>'+pair.map(r=>arEscape(r.review_note)).join(' · ')+'</details>':pair.every(r=>r.amount!=null)?'一致':'待核']
         }))
     }).join('')
 }

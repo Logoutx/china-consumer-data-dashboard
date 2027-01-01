@@ -65,7 +65,7 @@ def load_archived_pages(archive_dir: Path, *, exclude_dirs: tuple[str, ...] = ("
     if not archive_dir.is_dir():
         return pages
     for source_dir in sorted(p for p in archive_dir.iterdir() if p.is_dir()):
-        if source_dir.name in exclude_dirs:
+        if source_dir.name in exclude_dirs or source_dir.name in {'captures', 'statements'}:
             continue
         for path in sorted(source_dir.glob("**/*")):
             if not path.is_file() or path.suffix not in (".html", ".htm", ".json"):
@@ -171,6 +171,13 @@ def pages_for_src(pages: list[ArchivedPage], src: str | None, period: str | None
     # date. Their recurring row labels must not verify other months or turn
     # an unrelated missing month into a mismatch. Each period has one source.
     if period:
+        # The fiscal manifest names each page by its reporting month. A
+        # September tax table cannot verify an August row, even in the same
+        # year. Neither the index nor the manifest is a publication.
+        fiscal = [p for p in pages if p.source == "fiscal" and p.path.name == f"{period}.html"]
+        pages = [p for p in pages if p.source != "fiscal"]
+        if fiscal and series_id.startswith("mof-") and not _REL_SRC_RE.match((src or "").strip()):
+            return fiscal
         exact = [p for p in pages if p.source == "historical-checks" and p.path.stem == period]
         pages = [p for p in pages if p.source != "historical-checks"]
         if exact and not _REL_SRC_RE.match((src or "").strip()):

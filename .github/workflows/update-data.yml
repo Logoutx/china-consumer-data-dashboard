@@ -74,62 +74,12 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Prepare per-source rollback
-        run: |
-          cat > "$RUNNER_TEMP/run-transaction.py" <<'PYCODE'
-          import os
-          from pathlib import Path
-          import shutil
-          import subprocess
-          import sys
-          import tempfile
-
-          root = Path('data')
-          marker = Path(os.environ['RUNNER_TEMP']) / 'rollback-failed'
-          captures = Path('archive/captures')
-
-          def files(base):
-              result = {}
-              for directory, dirs, names in os.walk(base, followlinks=False):
-                  parent = Path(directory)
-                  dirs[:] = [d for d in dirs if (parent / d).relative_to(base) != captures]
-                  for name in dirs + names:
-                      if (parent / name).is_symlink():
-                          raise ValueError(f'unexpected symlink: {parent / name}')
-                  for name in names:
-                      path = parent / name
-                      result[path.relative_to(base)] = path
-              return result
-
-          try:
-              with tempfile.TemporaryDirectory(dir=os.environ['RUNNER_TEMP']) as tmp:
-                  before = files(root)
-                  backup = Path(tmp)
-                  for rel, path in before.items():
-                      dest = backup / rel
-                      dest.parent.mkdir(parents=True, exist_ok=True)
-                      shutil.copy2(path, dest)
-                  result = subprocess.run(sys.argv[1:]).returncode
-                  if result:
-                      after = files(root)
-                      for rel in after.keys() - before.keys():
-                          after[rel].unlink()
-                      for rel in before:
-                          dest = root / rel
-                          dest.parent.mkdir(parents=True, exist_ok=True)
-                          shutil.copy2(backup / rel, dest)
-                  sys.exit(result if result >= 0 else 1)
-          except Exception:
-              marker.touch()
-              raise
-          PYCODE
-
       - name: Check supplemental releases on the last scheduled poll
         id: extra
         if: github.event.schedule == '0 10 * * *' || (github.event_name == 'workflow_dispatch' && !inputs.source)
         continue-on-error: true
         run: |
-          python "$RUNNER_TEMP/run-transaction.py" python -m pipeline.supplement
+          python -m pipeline.transaction supplement
           if ! git diff --quiet -- data/series data/panels; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
@@ -188,7 +138,7 @@ jobs:
 
           for s in $SOURCES; do
             echo "::group::pipeline.runner --source $s"
-            out="$(python "$RUNNER_TEMP/run-transaction.py" python -m pipeline.runner --source "$s" $gate_flag 2>&1)"
+            out="$(python -m pipeline.transaction runner --source "$s" $gate_flag 2>&1)"
             code=$?
             echo "$out"
             echo "::endgroup::"
@@ -209,7 +159,7 @@ jobs:
                 if [ -n "$change_line" ]; then
                   n_new="$(printf '%s\n' "$change_line" | grep -oP 'changed: \K[0-9]+' || echo 0)"
                   n_rev="$(printf '%s\n' "$change_line" | grep -oP '[0-9]+(?= revision)' || echo 0)"
-                  if [ "${n_new:-0}" -gt 0 ] || [ "${n_rev:-0}" -gt 0 ]; then
+                  if [ "${n_new:-0}" -gt 0 ] || [ "${n_rev:-0}" -gt 0 ] || [ -f "$RUNNER_TEMP/retail-appendix-$s" ]; then
                     changed="$changed $s"
                     period="$(printf '%s\n' "$out" | grep -oP 'period: \K\S+' | head -1 || echo unknown)"
                     title_parts="$title_parts $s@${period:-unknown}"
@@ -256,7 +206,7 @@ jobs:
               record = json.loads(p.read_bytes())
               for key in ('requested_url', 'final_url'):
                   u = urlsplit(record[key])
-                  if u.scheme not in ('http', 'https') or not u.hostname or u.username or u.password or u.query or u.fragment:
+                  if u.scheme not in ('http', 'https') or u.hostname not in {'www.stats.gov.cn', 'www.mot.gov.cn', 'www.pbc.gov.cn', 'gks.mof.gov.cn'} or u.username or u.password or u.query or u.fragment:
                       raise SystemExit(f'unsafe URL in {p}')
           PYCODE
           mkdir -p "$RUNNER_TEMP/capture-recovery"

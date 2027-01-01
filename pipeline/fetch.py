@@ -24,7 +24,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin
 
 import requests
 
@@ -86,7 +86,8 @@ def _sleep_backoff(attempt: int) -> None:
     time.sleep(delay)
 
 
-def fetch(url: str, *, session: requests.Session | None = None, extra_headers: dict | None = None) -> FetchResult:
+def fetch(url: str, *, session: requests.Session | None = None, extra_headers: dict | None = None,
+          approved_host: str | None = None) -> FetchResult:
     """GET url with retry/backoff. Forces utf-8 decoding for .cn hosts.
 
     Raises FetchError if every attempt fails, or immediately on a 4xx response
@@ -98,7 +99,26 @@ def fetch(url: str, *, session: requests.Session | None = None, extra_headers: d
 
     for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
-            response = client.get(url, headers=headers, timeout=TIMEOUT_SECONDS)
+            current = url
+            if approved_host:
+                for _ in range(6):
+                    parts = urlparse(current)
+                    if (parts.scheme not in {"http", "https"} or parts.netloc != approved_host
+                            or parts.username is not None or parts.password is not None
+                            or parts.query or parts.fragment):
+                        raise FetchError("unapproved release URL or redirect")
+                    response = client.get(current, headers=headers, timeout=TIMEOUT_SECONDS, allow_redirects=False)
+                    if response.status_code in {301, 302, 303, 307, 308}:
+                        location = response.headers.get("Location")
+                        if not location:
+                            raise FetchError("redirect missing Location")
+                        current = urljoin(current, location)
+                        continue
+                    break
+                else:
+                    raise FetchError("too many redirects")
+            else:
+                response = client.get(url, headers=headers, timeout=TIMEOUT_SECONDS)
             status = response.status_code
             if 400 <= status < 500:
                 raise FetchError(f"failed to fetch {url}: HTTP {status} (not retrying a client error)")
@@ -112,7 +132,7 @@ def fetch(url: str, *, session: requests.Session | None = None, extra_headers: d
                 encoding=response.encoding or "utf-8",
                 fetched_at=datetime.now(timezone.utc).isoformat(),
                 body=getattr(response, "content", None),
-                final_url=getattr(response, "url", None) or url,
+                final_url=current if approved_host else (getattr(response, "url", None) or url),
             )
         except FetchError:
             raise
@@ -145,7 +165,12 @@ def fetch_and_archive(
     """
     if not source or source in {".", ".."} or Path(source).name != source or "\\" in source:
         raise ValueError("unsafe archive source")
-    result = fetch(url, session=session)
+    hosts = {"nbs-retail": "www.stats.gov.cn", "nbs-cpi": "www.stats.gov.cn",
+             "spb-express": "www.mot.gov.cn", "pbc-money": "www.pbc.gov.cn"}
+    parsed = urlparse(url)
+    if parsed.username is not None or parsed.password is not None:
+        raise FetchError("credentials are not allowed in release URLs")
+    result = fetch(url, session=session, approved_host=hosts.get(source))
     # Real requests responses always supply bytes; the fallback keeps lightweight
     # existing test doubles and callers compatible.
     body = result.body if result.body is not None else result.text.encode("utf-8")

@@ -9,6 +9,8 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from lxml import html
+
 from pipeline.evidence import classify, gap
 from pipeline.vintages import retail_vintages
 
@@ -74,7 +76,7 @@ def issuer_reports(directory):
             if key not in slots or not r['locator']:
                 raise ValueError('duplicate or invalid filing slot')
             slots.remove(key)
-            if r['status'] == 'verified':
+            if r['status'] in ('verified', 'unresolved'):
                 _source(r['url'])
                 allowed = {'HKEX': ('www1.hkexnews.hk', 'www.hkexnews.hk'),
                            'SZSE': ('static.cninfo.com.cn',),
@@ -83,10 +85,17 @@ def issuer_reports(directory):
                     raise ValueError('filing host mismatch')
                 if type(r['amount']) is not int or r['amount'] < 0:
                     raise ValueError('unknown filing amount')
-                if seen.setdefault(r['quarter'], r['amount']) != r['amount']:
-                    raise ValueError(f"review required: {issuer} {r['quarter']}")
+                if r['status'] == 'unresolved' and not r.get('review_note', '').strip():
+                    raise ValueError('unresolved filing requires a review note')
             elif r['status'] != 'unconfirmed' or r['amount'] is not None:
                 raise ValueError('invalid filing status')
+            prior = seen.setdefault(r['quarter'], r)
+            if prior is not r:
+                disputed = (prior['amount'] is not None and r['amount'] is not None
+                            and prior['amount'] != r['amount'])
+                statuses = {prior['status'], r['status']}
+                if (disputed and statuses != {'unresolved'}) or (not disputed and 'unresolved' in statuses):
+                    raise ValueError(f"review required: {issuer} {r['quarter']}")
             reports.append(dict(**r, issuer=issuer, basis=basis, unit='辆'))
         if slots:
             raise ValueError('missing filing status')
@@ -135,12 +144,21 @@ def compile_archive(root: Path, metrics, links, series):
             raise ValueError('unknown event series')
         if event['kind'] == '确认停发' and not (event.get('quote') and event.get('paragraph_sha256')):
             raise ValueError('suspension needs cited evidence')
-    # The website can label a gap only while the underlying source rows are absent.
-    for event in list(events):
+        if event.get('quote'):
+            if not event['id'].isidentifier() or not event.get('xpath'):
+                raise ValueError('missing statement anchor')
+            raw = (directory / 'statements' / (event['id'] + '.html')).read_bytes()
+            if hashlib.sha256(raw).hexdigest() != event['sha256']:
+                raise ValueError('statement file checksum mismatch')
+            nodes = html.fromstring(raw).xpath(event['xpath'])
+            if len(nodes) != 1 or paragraph_hash(nodes[0].text_content()) != event['paragraph_sha256']:
+                raise ValueError('statement paragraph mismatch')
+            if event['quote'] not in nodes[0].text_content():
+                raise ValueError('statement quote mismatch')
+        # A later backfill changes the current annotation, never the dated event.
         if event['kind'] == '待核缺期':
             observed = any(o['period'] == event['period'] for o in series[event['series']]['observations'])
-            if gap(True, observed) == 'present':
-                events.remove(event)
+            event['now_present'] = gap(True, observed) == 'present'
     vintages = retail_vintages(root)
     events.extend(release_events(vintages))
     events.sort(key=lambda e: (e['date'], e['id']), reverse=True)

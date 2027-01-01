@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -108,7 +109,11 @@ def test_confirmed_suspension_requires_cited_paragraph(tmp_path, monkeypatch, mi
     directory = tmp_path / 'data/archive'
     directory.mkdir(parents=True)
     quote = 'The agency suspended the indicator.'
+    body = f'<html><body><p>{quote}</p></body></html>'.encode()
+    (directory / 'statements').mkdir()
+    (directory / 'statements/paused.html').write_bytes(body)
     event = dict(id='paused', date='2026-03-15', kind='确认停发',
+                 sha256=hashlib.sha256(body).hexdigest(), xpath='/html/body/p',
                  url='https://stats.example/notice', quote=quote, paragraph_sha256=paragraph_hash(quote))
     if missing_field:
         event.pop(missing_field)
@@ -124,3 +129,32 @@ def test_confirmed_suspension_requires_cited_paragraph(tmp_path, monkeypatch, mi
             compile_archive(tmp_path, [], {}, {})
     else:
         assert compile_archive(tmp_path, [], {}, {})['events'] == [event]
+        (directory / 'statements/paused.html').write_bytes(body + b' ')
+        with pytest.raises(ValueError, match='checksum mismatch'):
+            compile_archive(tmp_path, [], {}, {})
+
+
+def test_disagreement_requires_explicit_review_of_both_documents(issuer_directory):
+    path = issuer_directory / 'issuer-quarters.json'
+    rows = json.loads(path.read_text())
+    rows[0]['amount'] += 1
+    for row in rows:
+        if row['quarter'] == rows[0]['quarter']:
+            row.update(status='unresolved', review_note='Two source amounts differ.')
+    path.write_text(json.dumps(rows))
+    open_items = [r for r in issuer_reports(issuer_directory) if r['status'] == 'unresolved']
+    assert len({r['amount'] for r in open_items}) == 2
+
+
+def test_backfill_retains_the_dated_gap_event(monkeypatch):
+    catalog = json.loads((ARCHIVE / 'reader.json').read_text())
+    series = {e['series']: {'observations': []} for e in catalog['events'] if e.get('series')}
+    monkeypatch.setattr('pipeline.archive.retail_vintages', lambda _: [])
+
+    def event():
+        return next(e for e in compile_archive(ROOT, [], {}, series)['events'] if e['id'] == 'express')
+
+    before = event()
+    assert not before['now_present']
+    series[before['series']]['observations'].append({'period': before['period']})
+    assert event() == dict(before, now_present=True)

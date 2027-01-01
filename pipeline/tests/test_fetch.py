@@ -30,7 +30,7 @@ class FakeSession:
         self._scripted = list(scripted)
         self.calls: list[str] = []
 
-    def get(self, url, headers=None, timeout=None):
+    def get(self, url, headers=None, timeout=None, allow_redirects=True):
         self.calls.append(url)
         item = self._scripted.pop(0)
         if isinstance(item, Exception):
@@ -103,3 +103,40 @@ def test_fetch_and_archive_writes_verbatim_content(tmp_path, monkeypatch):
     assert result.archive_path.exists()
     assert result.archive_path.read_text(encoding="utf-8") == "<html>archived body</html>"
     assert result.archive_path.parent == tmp_path / "nbs-cpi"
+
+
+def test_release_rejects_foreign_redirect_before_request(tmp_path, monkeypatch):
+    monkeypatch.setattr(fetch_module, "ARCHIVE_ROOT", tmp_path)
+    response = FakeResponse(status_code=302)
+    response.headers = {"Location": "https://evil.example/steal"}
+    session = FakeSession([response])
+    with pytest.raises(FetchError, match="unapproved"):
+        fetch_and_archive("http://www.stats.gov.cn/a", source="nbs-cpi", slug="a", session=session)
+    assert session.calls == ["http://www.stats.gov.cn/a"]
+    assert not list(tmp_path.iterdir())
+
+
+def test_release_allows_same_host_https_redirect(tmp_path, monkeypatch):
+    monkeypatch.setattr(fetch_module, "ARCHIVE_ROOT", tmp_path)
+    response = FakeResponse(status_code=301)
+    response.headers = {"Location": "https://www.stats.gov.cn/b"}
+    session = FakeSession([response, FakeResponse(text="body")])
+    result = fetch_and_archive("http://www.stats.gov.cn/a", source="nbs-retail", slug="a", session=session)
+    assert result.final_url == "https://www.stats.gov.cn/b"
+    assert session.calls == ["http://www.stats.gov.cn/a", "https://www.stats.gov.cn/b"]
+
+
+def test_release_rejects_wrong_initial_origin(tmp_path, monkeypatch):
+    monkeypatch.setattr(fetch_module, "ARCHIVE_ROOT", tmp_path)
+    session = FakeSession([])
+    with pytest.raises(FetchError):
+        fetch_and_archive("https://www.stats.gov.cn/a", source="pbc-money", slug="a", session=session)
+    assert session.calls == []
+
+
+def test_release_rejects_url_credentials(tmp_path, monkeypatch):
+    monkeypatch.setattr(fetch_module, "ARCHIVE_ROOT", tmp_path)
+    session = FakeSession([])
+    with pytest.raises(FetchError):
+        fetch_and_archive("https://user:password@www.stats.gov.cn/a", source="nbs-cpi", slug="a", session=session)
+    assert session.calls == []

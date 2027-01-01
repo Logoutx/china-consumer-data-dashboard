@@ -18,7 +18,10 @@ remains available in the other navigation tabs.
   A documented pause, a change of definition, a repaired omission and a
   missing release under review have different labels. A missing page alone
   cannot establish suspension. Fingerprints of selected statement paragraphs
-  remove layout whitespace. Text changes still require human assessment.
+  remove layout whitespace. The two quoted statements are checked against
+  the original HTML in `data/archive/statements`, the cited paragraph and
+  its exact excerpt. Text changes still require human assessment. A backfill
+  preserves the dated gap event and adds an annotation to the current view.
 - [Auto comparisons](https://www.techdrafts.com/china-consumer-data-dashboard/#archive?tab=auto)
   cover January–February 2025. Nine documents represent seven origins.
   Compare scope, geography, unit and period before interpreting direction.
@@ -27,7 +30,12 @@ remains available in the other navigation tabs.
 - [Quarterly filings](https://www.techdrafts.com/china-consumer-data-dashboard/#archive?tab=filings)
   cover 2024–25. The first issuer reports cumulative sales, the second
   single-quarter deliveries. Each pair must agree or receive review.
+  A discrepancy blocks publication unless both records carry the explicit
+  status `unresolved` and review notes. In that case both amounts are shown.
   Source locators are in the CSV. Amounts are provisional operational figures.
+  Filing and survey originals remain with their publishers. External links
+  need a network connection. Digests where available allow later comparison
+  but do not make the linked files part of the offline edition.
 - [Coverage](https://www.techdrafts.com/china-consumer-data-dashboard/#archive?tab=coverage)
   counts displayed rows, topic-level period links and withheld periods.
   Links do not certify individual cells. Legacy change records include
