@@ -32,6 +32,7 @@ import time
 from decimal import Decimal
 
 from pipeline.audit.retail import compare, exact_cell
+from pipeline.audit.recovery import load_evidence, verify_fields
 
 from pipeline.audit.dg_archive import load_dg_archive, verify_observation
 from pipeline.audit.html_archive import any_page_mentions_label, find_value_in_pages, load_archived_pages, pages_for_src
@@ -258,6 +259,7 @@ def run(ctx: AuditContext) -> CheckReport:
 
     dg_index = load_dg_archive(ctx.data_dir / "archive" / "dg")
     html_pages = load_archived_pages(ctx.data_dir / "archive")
+    evidence = load_evidence(ctx.data_dir / "archive")
     series_cache: dict[str, dict | None] = {}
 
     def _series(series_id: str) -> dict | None:
@@ -343,7 +345,15 @@ def run(ctx: AuditContext) -> CheckReport:
             coverage["derived_skip"] += 1
             continue
 
-        if _is_dg_sourced(catalog_entry):
+        direct = verify_fields(evidence, catalog_entry, obs, item.caliber, CHECK_ID)
+        if item.series_id == 'nbs-industrial-va' and item.caliber == 'single' and obs.get('m') is None and item.period.endswith('-02') and direct == []:
+            findings.append(Finding(check=CHECK_ID, series=item.series_id, period=item.period, status='skip',
+                field='m', note='NBS publishes January–February together. No standalone February rate.'))
+            coverage['no_observation'] += 1
+            continue
+        if direct is not None and (not _is_dg_sourced(catalog_entry) or item.series_id == 'nbs-industrial-va'):
+            item_findings = direct
+        elif _is_dg_sourced(catalog_entry):
             item_findings = [verify_observation(dg_index, catalog_entry, label_entry, obs, check_id=CHECK_ID)]
         else:
             # One Finding per present measure field (m/m_yoy or ytd/ytd_yoy),

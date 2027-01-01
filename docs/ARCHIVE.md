@@ -42,6 +42,56 @@ remains available in the other navigation tabs.
   corrections and migrations with unknown dates. A missing year can mean
   that the archive has no observations.
 
+## Evidence replay against c858e58
+
+[Review 3,207 checks](https://www.techdrafts.com/china-consumer-data-dashboard/#archive?tab=coverage&proof=1)
+or [inspect the 66 monthly tax records](https://www.techdrafts.com/china-consumer-data-dashboard/#archive?tab=coverage&proof=tax).
+The two lists overlap. SQLite tables `evidence_review` and `fiscal_monthly`
+retain the same results and sources as the CSV downloads.
+
+The previous independent warning queue is frozen in `data/archive/evidence-c858e58.csv`.
+For national database checks that originally omitted field names, the stored
+index or rate is checked in its own period. For industrial production, the
+audit previously checked the same observation twice. Retain both requested
+scopes, using the respective monthly and cumulative indicator IDs.
+
+| Decision | Checks | Interpretation |
+| --- | ---: | --- |
+| Exact | 3,081 | Same period, field and numeric value |
+| Published precision | 4 | October 2013 cumulative retail amounts agree to whole CNY 100 million |
+| Scope corrected | 110 | 55 tax amounts and 55 growth rates are monthly |
+| No standalone release | 12 | NBS publishes January and February industrial data together |
+
+The 11 monthly totals sum five verified taxes per month. Cumulative values
+remain blank for those tax rows. The land-transfer section reports its own
+period. The first caliber in the catalog drives headlines, so historical monthly
+entries cannot replace the latest cumulative release. Earlier rows and source
+tags are preserved in `data/archive/scope-history.json`.
+
+The 2026 food index includes dining out in the category name. Before 2026
+the archived index was labelled food, tobacco and liquor. The year-specific
+identifiers verify the observations without projecting the current label back.
+The May 2013 rural database value of 2502.6 was independently recovered. The
+release still says 2502. Neither document establishes why they differ.
+
+The loan reader verifies balances and signed rates for 23 quarters. Eight
+missing rows now contain 15 fields. The March 2022 development-loan report
+describes a change in percentage points, so that YoY rate stays blank.
+The year-end 2021 release links to a PDF. Its three balances and rates
+were transcribed from section VI on page 4 and bound to the attachment hash.
+
+### RSI replay
+
+Run the exhaustive commands below and `python -m pytest -q`. The frozen
+cohort is also checked during the publication build. Challenges change
+geography, units, reporting dates, release IDs, period scope, table sections,
+signed rates, evidence hashes and individual tax amounts. The initial run
+exposed stale fiscal headlines after restoring historical monthly coverage.
+The revised build resolves headlines from the preferred scope. Browser
+tests verify that selecting a filter preserves the evidence panel and that
+CSV exports include every matching page. A clean audit covers the examined
+observations only. It cannot establish that every past release was preserved.
+
 ## Historical review against d1e8ee4
 
 [Read the 103 checks](https://www.techdrafts.com/china-consumer-data-dashboard/#archive?tab=coverage&review=1)
@@ -70,8 +120,8 @@ tables agree on all four daily-goods fields. Their above-quota and
 excluding-automobiles captions are reversed. The dashboard uses the Chinese
 table. The English comparison is preserved separately from importer inputs.
 A missing amount is never reconstructed from a published growth rate.
-Eleven months of ambiguous fiscal coverage remain withheld across six
-series. Missing evidence for a value does not imply a missing observation.
+At that edition, 11 months were withheld across six series. The later
+review above resolves their scope. Missing evidence for a value does not imply a missing observation.
 
 ### RSI checks
 

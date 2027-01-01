@@ -1,0 +1,165 @@
+[
+  {
+    "period": "2021-03",
+    "file": "loan-history/2021-03.html",
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212551566994/index.html",
+    "published": "2021-04-30",
+    "sha256": "e9ae59957045689de5487483063d611783ad68bd41eee657834297cebf1863cc"
+  },
+  {
+    "period": "2021-06",
+    "file": "loan-history/2021-06.html",
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212551763260/index.html",
+    "published": "2021-07-30",
+    "sha256": "6ac21469a7a573d71ad03b23f964744aad605e53258cde28e32ad46d2e7ae7e9"
+  },
+  {
+    "period": "2021-09",
+    "file": "loan-history/2021-09.html",
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212552084888/index.html",
+    "published": "2021-10-29",
+    "sha256": "a82c89f19a6c3c5174c1f02c7faf29e214c8c845ad0815c56d737d98b10e95c5"
+  },
+  {
+    "period": "2021-12",
+    "file": "loan-history/2021-12.html",
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212552317634/index.html",
+    "published": "2022-01-30",
+    "sha256": "0c51ea72a2ab1cc6a4091a20fef8ec38052b76fd57b59decaf1d505cbc5a3df6",
+    "attachment": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212552317634/2022013010434016509.pdf",
+    "attachment_sha256": "83a123585e01f8b571c031754ecfde909fd1e045e532380ab2030543f7646d16"
+  },
+  {
+    "period": "2022-03",
+    "file": "loan-history/2022-03.html",
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212552558338/index.html",
+    "published": "2022-05-06",
+    "sha256": "f1b8e396fc8b955516f5e05e8259db20d2eecffa5ad28e37e4440ac95175c74d"
+  },
+  {
+    "period": "2022-06",
+    "file": "loan-history/2022-06.html",
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212552693960/index.html",
+    "published": "2022-07-29",
+    "sha256": "63f2fb8b13afef388bb2f2a011fcb7065ef12e7a55b662a659343b24390f9c91"
+  },
+  {
+    "period": "2022-09",
+    "file": "loan-history/2022-09.html",
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212552885128/index.html",
+    "published": "2022-10-28",
+    "sha256": "b97e07398a5d5aa6f27d7865a6ecb6cba42231e95db2f9196b1b792fe3eb5664"
+  },
+  {
+    "period": "2022-12",
+    "file": "loan-history/2022-12.html",
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212553051963/index.html",
+    "published": "2023-02-03",
+    "sha256": "72b592e69094afada41d4e5178712a5c9a32d29ef96bcf9d22c508829d073d7d"
+  },
+  {
+    "period": "2023-03",
+    "file": "loan-history/2023-03.html",
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212553178153/index.html",
+    "published": "2023-04-28",
+    "sha256": "d978cb981e576d989b017cc96aaa64bf0ce4fda281ad41f4db07b37aaab0c5c7"
+  },
+  {
+    "period": "2023-06",
+    "file": "loan-history/2023-06.html",
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212553357603/index.html",
+    "published": "2023-07-28",
+    "sha256": "a03cd6275e07b7591446ca0a15d6bf7ca4d87dae00a11a401037139d8338ee9f"
+  },
+  {
+    "period": "2023-09",
+    "file": "loan-history/2023-09.html",
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212553543652/index.html",
+    "published": "2023-11-01",
+    "sha256": "bf5827642db0c36390051c61aeb23f1112a3afb32c64d79454aefdf0c9f825f5"
+  },
+  {
+    "period": "2023-12",
+    "file": "loan-history/2023-12.html",
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212553753602/index.html",
+    "published": "2024-01-26",
+    "sha256": "275ac0596b32a3ab783e3a134632153821b12d2ebf2732ef62a69b0bc1c85db2"
+  },
+  {
+    "period": "2024-03",
+    "file": "loan-history/2024-03.html",
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212554041098/index.html",
+    "published": "2024-04-30",
+    "sha256": "6692ba644da879b847dc1dede5aea65519b3ab922aff5d0a2920ec47ce89074e"
+  },
+  {
+    "period": "2024-06",
+    "file": "loan-history/2024-06.html",
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212554296225/index.html",
+    "published": "2024-08-30",
+    "sha256": "6a80d52181b6dd39bdac080696f1a400d947dea03005c20f26b713614326320f"
+  },
+  {
+    "period": "2024-09",
+    "file": "loan-history/2024-09.html",
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212554332450/index.html",
+    "published": "2024-11-08",
+    "sha256": "68db8482a59b435702d85bdfac263af5339ac2d9f81217b7e64e3dfd74d397b5"
+  },
+  {
+    "period": "2024-12",
+    "file": "loan-history/2024-12.html",
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212554556296/index.html",
+    "published": "2025-02-14",
+    "sha256": "c9f499e48c89be3eb1ef09e06a2d7e683100940a9af5d113bea3231c823e0d2e"
+  },
+  {
+    "period": "2025-03",
+    "file": "loan-history/2025-03.html",
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212554751302/index.html",
+    "published": "2025-05-30",
+    "sha256": "72f6e8c4d1b7f24e3633e32d47721de140bd9957c9892e33daaca317ce3fc3a3"
+  },
+  {
+    "period": "2025-06",
+    "file": "loan-history/2025-06.html",
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2025092212554883025/index.html",
+    "published": "2025-07-22",
+    "sha256": "722e44915ebcb74bcfab51c68ac62e1e22371e3196b5ae55179db7f620d7cda8"
+  },
+  {
+    "period": "2025-09",
+    "file": "loan-history/2025-09.html",
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/5877760/index.html",
+    "published": "2025-10-24",
+    "sha256": "22a8f9a411c7009fdd9718e9faece80599469dc332786d631cfca02368096d9d"
+  },
+  {
+    "period": "2025-12",
+    "file": "loan-history/2025-12.html",
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026012715000280533/index.html",
+    "published": "2026-01-27",
+    "sha256": "7947690dab4977cf2533417023083047f693f50c75828ffe4b808270bc9691e2"
+  },
+  {
+    "period": "2026-03",
+    "file": "loan-history/2026-03.html",
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026042910121416386/index.html",
+    "published": "2026-04-29",
+    "sha256": "0ee2a6464626c53e3fec8f4776307e830304bea07aa2152781b318dafb301d69"
+  },
+  {
+    "period": "2026-06",
+    "file": "loans/2026-06.html",
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026072719364116939/index.html",
+    "published": "2026-07-28",
+    "sha256": "4346ac293134703b81fe1df161b16af025b9dad40436b1585d00eb4e4b8cd6a8"
+  },
+  {
+    "period": "2026-09",
+    "file": "loans/2026-09.html",
+    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026102815121914211/index.html",
+    "published": "2026-10-28",
+    "sha256": "94680941eb2aff1ffceb2693ac28f20a5a79ec33d24251d84c02b2e7e021824e"
+  }
+]

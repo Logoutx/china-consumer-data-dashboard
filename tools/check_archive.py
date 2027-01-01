@@ -54,6 +54,31 @@ def check(page, width):
     assert page.locator('tbody a').count() == 32
     page.locator('button[value=coverage]').click()
     page.wait_for_selector('.ar-edits summary')
+    page.locator('.ar-proof > summary').click()
+    panel = page.locator('.ar-proof')
+    assert panel.locator('article').count() == 40
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    with page.expect_download() as export:
+        panel.locator('.ar-proof-export').click()
+    with open(export.value.path(), encoding='utf-8-sig') as f:
+        proof = list(csv.DictReader(f))
+    assert len(proof) == 3207
+    assert Counter(r['状态'] for r in proof) == {'一致':3081,'精度不同':4,'单月口径更正':110,'未单独发布':12}
+    assert all(len(r['SHA-256']) == 64 and r['来源网址'].startswith('https://') for r in proof)
+    panel.locator('.ar-proof-mode').select_option('tax')
+    panel.locator('.ar-proof-next').click()
+    assert panel.locator('article').count() == 26
+    with page.expect_download() as export:
+        panel.locator('.ar-proof-export').click()
+    with open(export.value.path(), encoding='utf-8-sig') as f:
+        tax = list(csv.DictReader(f))
+    assert len(tax) == 66 and sum(r['是否计算合计']=='是' for r in tax) == 11
+    panel.locator('.ar-proof-series').select_option('mof-deed-tax')
+    assert panel.locator('article').count() == 11
+    assert '315' in panel.locator('article').first.inner_text()
+    panel.locator('.ar-proof-mode').select_option('absent')
+    assert panel.locator('article').count() == 12
+    page.locator('.ar-proof > summary').click()
     page.locator('.ar-review summary').click()
     review = page.locator('.ar-review')
     assert review.locator('tbody a').count() == 103

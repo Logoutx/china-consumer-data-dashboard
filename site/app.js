@@ -203,7 +203,7 @@ function methods(){
    <article><h2>零售额和居民消费支出</h2><p>社零统计售给个人和社会集团的实物商品及餐饮收入。教育、医疗等服务支出可查住户调查。住户调查按人均统计，两组金额不能直接相加。</p></article>
    <article><h2>当期和累计</h2><p>当期同比与上年同一报告期相比，累计同比从年初算起。社零通常将 1-2 月合并，保留公布的增速。每年累计金额重新起算。年度数据保留全年标签，缺失值不补零。</p></article>
    <article><h2>如何读图</h2><p>折线按日历间隔绘制。合并期的零售金额单独标点。断线表示数据缺失、口径调整或累计金额跨年。热力图蓝色表示增长，橙色表示下降，颜色在 3%、6%、10% 处分档。点击单元格可查截至该期的历史。</p></article>
-   <article><h2>来源和修订</h2><p>来源链接优先指向所选期发布稿，无法定位时指向数据库或机构来源页。历史记录可能含后续修订。部分历史税收数据口径待核，涉及月份见下表。<a href="#archive?tab=coverage&review=1">查看社零原表复核与更正记录</a>。网上商品当期估算不展示未经核实的同比。</p></article>
+   <article><h2>来源和修订</h2><p>来源链接优先指向所选期发布稿，无法定位时指向数据库或机构来源页。历史记录可能含后续修订。<a href="#archive?tab=coverage&proof=1">查看历史证据核查</a>。财政部部分报告只列当月税额，<a href="#archive?tab=coverage&proof=tax">单独查看当月数据</a>。<a href="#archive?tab=coverage&review=1">查看社零原表复核与更正记录</a>。网上商品当期估算不展示未经核实的同比。</p></article>
    </div>${section('数据覆盖','<span>'+rows.length+' 项指标 · 另含 <a class="external" href="#cities">70 城房价</a></span>')}
    ${table(['指标','频率','起始期','末期','期数','状态','来源'],rows)}`
 }
@@ -228,7 +228,7 @@ function render(){
 main.addEventListener('change',event=>{
   const el=event.target
   if(el.matches('input[data-key=asof]'))change({asof:el.value||null,release:null,ref:main.querySelector('select[data-key=ref]')?.value||val('ref')})
-  if(el.tagName==='SELECT')change({[el.dataset.key]:el.value,...(el.dataset.key==='field'?{end:null}:{}),...(el.dataset.key==='ref'?{release:null}:{}),search:null})
+  if(el.matches('select[data-key]'))change({[el.dataset.key]:el.value,...(el.dataset.key==='field'?{end:null}:{}),...(el.dataset.key==='ref'?{release:null}:{}),search:null})
 })
 main.addEventListener('click',event=>{
   const b=event.target.closest('button')

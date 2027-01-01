@@ -24,10 +24,11 @@ def parse(path, period):
 
 
 if __name__ == '__main__':
+    publication = {r['period']:r['published'].replace('-', '') for r in read(ARCHIVE / 'loan-history/manifest.json')}
     for period, url in read(ARCHIVE / 'loans/urls.json').items():
         for sid, values in parse(ARCHIVE / 'loans' / (period + '.html'), period).items():
             file = DATA / 'series' / (sid + '.json')
             data = read(file)
-            update(data, period, values, 'rel:' + url.split('/')[-2][:8])
+            update(data, period, values, 'rel:' + (publication.get(period) or url.split('/')[-2][:8]))
             data['observations'].sort(key=lambda r: r['period'])
             file.write_text(dump_series(data))

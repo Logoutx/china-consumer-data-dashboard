@@ -42,6 +42,8 @@ from pathlib import Path
 from pipeline.audit.kernel import close_enough, compact_text, numeric, severity_for_mismatch
 from pipeline.audit.labels import label_candidates
 from pipeline.audit.models import Finding
+from pipeline.audit.national import BINDINGS
+from decimal import Decimal
 
 _SRC_RE = re.compile(r"^dg:([0-9a-f]{32})$")
 
@@ -173,6 +175,28 @@ def verify_observation(dg_index: DGArchiveIndex, catalog_entry: dict, label_entr
     IDENTICAL matching semantics -- they differ only in which observations
     they choose to sample, not in how a sampled point gets verified."""
     series_id, period = catalog_entry["id"], obs["period"]
+    if series_id in {b[0] for b in BINDINGS.values()} and period[:4].isdigit() and int(period[:4]) <= 2026:
+        # Prefer period-specific IDs and measure semantics over generic label
+        # matches. No January or February single-month value is inferred.
+        found = []
+        for iid, (sid, field, title, lo, hi) in BINDINGS.items():
+            if sid != series_id or not lo <= int(period[:4]) <= hi or obs.get(field) is None:
+                continue
+            info = dict(series=sid, period=period, check=check_id, field=field,
+                        source='dg:'+iid, tier=catalog_entry.get('tier'))
+            raw = lookup_value(dg_index, iid, period)
+            label = dg_index.indicator_rows.get(iid, {}).get('i_showname', '')
+            if raw is None or ''.join(label.split()) != title:
+                return Finding(**info, status='warn', note='coverage gap: missing scoped DG capture')
+            if (Decimal(str(raw)) != Decimal(str(obs[field])) or
+                (sid.startswith('nbs-cpi-') and obs.get('m_yoy') is not None
+                 and Decimal(str(raw)) - 100 != Decimal(str(obs['m_yoy'])))):
+                return Finding(**info, status='block', expected=raw, observed=obs[field],
+                               note='scoped DG value or index conversion disagrees')
+            found.append(info)
+        if found:
+            return Finding(**found[0], status='pass', rule='scoped_dg',
+                           evidence=', '.join(r['field']+' '+r['source'] for r in found))
     src_indicator_id = resolve_src_indicator_id(obs.get("src"))
     tried_ids: list[str] = [src_indicator_id] if src_indicator_id else []
     tried_ids += [c for c in find_candidate_indicator_ids(dg_index, label_candidates(label_entry)) if c not in tried_ids]

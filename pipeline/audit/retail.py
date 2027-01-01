@@ -38,6 +38,11 @@ def parse_table(path):
     """Validate title year/month and both header rows before indexing any cells."""
     doc = html.fromstring(path.read_text(encoding='utf-8'))
     title = ' '.join(_clean(e) for e in doc.xpath('//title|//h1|//h2'))
+    if path.parent.name == 'retail-recovery' and path.stem in ('2011-07', '2011-08'):
+        month = int(path.stem[-2:])
+        if (f'{month}月份消费品市场情况' in title and
+                f'2011年{month}月份' in _clean(doc)):
+            title = f'2011年{month}月份消费品市场情况'
     match = re.search(r'(\d{4})年(?:(?:1[-—－–])?(\d{1,2})月份?|(上半年|一季度|前三季度))?(?:社会消费品零售总额|消费品市场情况)', title)
     english = re.search(r'TotalRetailSalesofConsumerGoods(?:upby[0-9.]+percent)?in([A-Za-z]+)(\d{4})', title)
     if match:
@@ -81,6 +86,8 @@ def parse_table(path):
             for row, values in enumerate(rows[index+2:], index+3):
                 if english_edition:
                     values = _trim_padding(values, 1 + len(measures))
+                if path.parent.name == 'retail-recovery' and len(values) == 6 and not values[0]:
+                    values = values[1:]
                 if len(values) != 1 + len(measures):
                     continue
                 label = _normalize(values[0])

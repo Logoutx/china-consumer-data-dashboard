@@ -1,0 +1,30 @@
+{
+  "2011-07": {
+    "url": "https://www.stats.gov.cn/sj/zxfb/202303/t20230301_1919282.html",
+    "sha256": "b59bad0f779192eea56ff000ff1250554806ed397f16b7af44dba5593ddbcbf1",
+    "period_start": "2011-07",
+    "period_end": "2011-07",
+    "format": "original NBS HTML, monthly and year-to-date table"
+  },
+  "2011-08": {
+    "url": "https://www.stats.gov.cn/sj/zxfb/202303/t20230301_1919288.html",
+    "sha256": "b5f9f1cf6dd24c00eb7f74e678b4bab96f9a88cfecab46ac3009e92be56f5e7b",
+    "period_start": "2011-08",
+    "period_end": "2011-08",
+    "format": "original NBS HTML, monthly and year-to-date table"
+  },
+  "2011-12": {
+    "url": "https://www.stats.gov.cn/sj/zxfb/202303/t20230301_1919330.html",
+    "sha256": "3b7f15ecc757695b548fca790dd0d7d89f991ad6ed5e10a1f3f21df58f499176",
+    "period_start": "2011-12",
+    "period_end": "2011-12",
+    "format": "original NBS HTML, monthly and year-to-date table"
+  },
+  "2013-09": {
+    "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1898358.html",
+    "sha256": "eec783865c6987c75f85c3c86c188950282ce23cb66b5943d13b6c5df7bb2d45",
+    "period_start": "2013-09",
+    "period_end": "2013-09",
+    "format": "original NBS HTML, monthly and year-to-date table"
+  }
+}

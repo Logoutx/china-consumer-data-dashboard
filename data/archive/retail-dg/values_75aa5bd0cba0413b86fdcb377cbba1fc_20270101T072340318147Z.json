@@ -1,0 +1,152 @@
+{
+  "url": "https://data.stats.gov.cn/dg/website/publicrelease/web/external/getEsDataByIndicatorIdAndDa",
+  "request": {
+    "cid": "d9821f4ad1ec42ebbbd0554efb3e3772",
+    "id": "75aa5bd0cba0413b86fdcb377cbba1fc",
+    "da": "000000000000",
+    "dt": "",
+    "rootId": "3913ce1309d04eb1bdf7d7b622b1d07c",
+    "dts": [
+      "201405MM",
+      "201406MM",
+      "201407MM",
+      "201408MM",
+      "201410MM",
+      "201603MM",
+      "201605MM",
+      "201708MM",
+      "201804MM",
+      "201807MM",
+      "201903MM"
+    ]
+  },
+  "response": {
+    "data": [
+      {
+        "dt": "201405MM",
+        "du": "414774dee2bc47f392cf13abfa9de882",
+        "unit": "%",
+        "code": "000000000000",
+        "dt_name": "2014年5月",
+        "v": "10.1",
+        "i": "0a31c6ae3efc489299149069ea71749a",
+        "i_name": "社会消费品零售总额",
+        "du_name": "%"
+      },
+      {
+        "dt": "201406MM",
+        "du": "414774dee2bc47f392cf13abfa9de882",
+        "unit": "%",
+        "code": "000000000000",
+        "dt_name": "2014年6月",
+        "v": "10.7",
+        "i": "0a31c6ae3efc489299149069ea71749a",
+        "i_name": "社会消费品零售总额",
+        "du_name": "%"
+      },
+      {
+        "dt": "201407MM",
+        "du": "414774dee2bc47f392cf13abfa9de882",
+        "unit": "%",
+        "code": "000000000000",
+        "dt_name": "2014年7月",
+        "v": "10.3",
+        "i": "0a31c6ae3efc489299149069ea71749a",
+        "i_name": "社会消费品零售总额",
+        "du_name": "%"
+      },
+      {
+        "dt": "201408MM",
+        "du": "414774dee2bc47f392cf13abfa9de882",
+        "unit": "%",
+        "code": "000000000000",
+        "dt_name": "2014年8月",
+        "v": "9.8",
+        "i": "0a31c6ae3efc489299149069ea71749a",
+        "i_name": "社会消费品零售总额",
+        "du_name": "%"
+      },
+      {
+        "dt": "201410MM",
+        "du": "414774dee2bc47f392cf13abfa9de882",
+        "unit": "%",
+        "code": "000000000000",
+        "dt_name": "2014年10月",
+        "v": "8.7",
+        "i": "0a31c6ae3efc489299149069ea71749a",
+        "i_name": "社会消费品零售总额",
+        "du_name": "%"
+      },
+      {
+        "dt": "201603MM",
+        "du": "414774dee2bc47f392cf13abfa9de882",
+        "unit": "%",
+        "code": "000000000000",
+        "dt_name": "2016年3月",
+        "v": "8.7",
+        "i": "0a31c6ae3efc489299149069ea71749a",
+        "i_name": "社会消费品零售总额",
+        "du_name": "%"
+      },
+      {
+        "dt": "201605MM",
+        "du": "414774dee2bc47f392cf13abfa9de882",
+        "unit": "%",
+        "code": "000000000000",
+        "dt_name": "2016年5月",
+        "v": "6.5",
+        "i": "0a31c6ae3efc489299149069ea71749a",
+        "i_name": "社会消费品零售总额",
+        "du_name": "%"
+      },
+      {
+        "dt": "201708MM",
+        "du": "414774dee2bc47f392cf13abfa9de882",
+        "unit": "%",
+        "code": "000000000000",
+        "dt_name": "2017年8月",
+        "v": "7.5",
+        "i": "0a31c6ae3efc489299149069ea71749a",
+        "i_name": "社会消费品零售总额",
+        "du_name": "%"
+      },
+      {
+        "dt": "201804MM",
+        "du": "414774dee2bc47f392cf13abfa9de882",
+        "unit": "%",
+        "code": "000000000000",
+        "dt_name": "2018年4月",
+        "v": "7.8",
+        "i": "0a31c6ae3efc489299149069ea71749a",
+        "i_name": "社会消费品零售总额",
+        "du_name": "%"
+      },
+      {
+        "dt": "201807MM",
+        "du": "414774dee2bc47f392cf13abfa9de882",
+        "unit": "%",
+        "code": "000000000000",
+        "dt_name": "2018年7月",
+        "v": "5.7",
+        "i": "0a31c6ae3efc489299149069ea71749a",
+        "i_name": "社会消费品零售总额",
+        "du_name": "%"
+      },
+      {
+        "dt": "201903MM",
+        "du": "414774dee2bc47f392cf13abfa9de882",
+        "unit": "%",
+        "code": "000000000000",
+        "dt_name": "2019年3月",
+        "v": "5.0",
+        "i": "0a31c6ae3efc489299149069ea71749a",
+        "i_name": "社会消费品零售总额",
+        "du_name": "%"
+      }
+    ],
+    "success": true,
+    "state": 20000,
+    "message": "成功"
+  },
+  "fetched_at": "20270101T072340318147Z"
+}

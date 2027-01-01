@@ -1,0 +1,32 @@
+{
+  "url": "https://data.stats.gov.cn/dg/website/publicrelease/web/external/getEsDataByIndicatorIdAndDa",
+  "request": {
+    "cid": "d5c7d1062a5742c69a02c39650c7c327",
+    "id": "d05a22bb2f5f433cbd09a04dbda1f12e",
+    "da": "000000000000",
+    "dt": "",
+    "rootId": "3913ce1309d04eb1bdf7d7b622b1d07c",
+    "dts": [
+      "201310MM"
+    ]
+  },
+  "response": {
+    "data": [
+      {
+        "dt": "201310MM",
+        "du": "7dae305350e74cf793520af55bceffa4",
+        "unit": "亿元",
+        "code": "000000000000",
+        "dt_name": "2013年10月",
+        "v": "25875.6",
+        "i": "0a31c6ae3efc489299149069ea71749a",
+        "i_name": "社会消费品零售总额",
+        "du_name": "亿元"
+      }
+    ],
+    "success": true,
+    "state": 20000,
+    "message": "成功"
+  },
+  "fetched_at": "20270101T072437473832Z"
+}

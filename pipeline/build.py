@@ -192,7 +192,9 @@ def _resolve_file_path(data_dir: Path, file_field: str) -> Path:
 
 
 def _resolve_caliber(calibers: list[str]) -> str:
-    return "single" if "single" in calibers else "ytd"
+    # Catalog order sets the headline. Some fiscal series have monthly
+    # values only in historical releases and still report cumulative totals.
+    return calibers[0] if calibers else "ytd"
 
 
 _ANNUAL_PERIOD_RE = re.compile(r"^\d{4}$")
@@ -716,6 +718,7 @@ def _complete_single_from_ytd(entry: dict, observations: list[dict]) -> list[dic
 def _build_series_entry(entry: dict, series: dict, annotations: dict, as_of: date) -> dict:
     calibers = entry["calibers"]
     caliber = _resolve_caliber(calibers)
+    alternate = "ytd" if caliber == "single" else "single"
     value_field, yoy_field = _MEASURE_FIELDS[caliber]
 
     observations = _complete_single_from_ytd(entry, series.get("observations", []))
@@ -771,7 +774,7 @@ def _build_series_entry(entry: dict, series: dict, annotations: dict, as_of: dat
     # a quarterly nor an annual latest period has a month number to plug in.
     # They fall through to the plain sign-matrix template instead, which
     # takeaways.py picks a shape/freq-correct "previous period" word for.
-    is_ytd_only = latest_shape == "monthly" and "single" not in calibers and "ytd" in calibers
+    is_ytd_only = latest_shape == "monthly" and caliber == "ytd"
 
     prev = _resolve_prev(observations, index_by_period, latest, caliber=caliber, breaks=breaks)
     y = _safe_yoy(latest, yoy_field, breaks)
@@ -914,18 +917,13 @@ def _build_series_entry(entry: dict, series: dict, annotations: dict, as_of: dat
         "plot_kind": plot_kind,
         "yoy_series": _build_yoy_series(observations, yoy_field, breaks),
         "level_series": _build_level_series(observations, value_field),
-        # When a series carries BOTH calibers, also ship the ytd caliber's
-        # arrays so the client's 当月/累计 toggle can swap the plotted curve,
-        # not just the endpoint readout. Key names follow the `_ytd` suffix
-        # convention section.mjs's seriesForCaliber() already feature-detects
-        # (the resolved base arrays above are the "single" caliber whenever
-        # both exist -- see _resolve_caliber).
+        # The base arrays follow headline.caliber. Ship the other scope separately.
         **(
             {
-                "yoy_series_ytd": _build_yoy_series(observations, _MEASURE_FIELDS["ytd"][1], breaks),
-                "level_series_ytd": _build_level_series(observations, _MEASURE_FIELDS["ytd"][0]),
+                f"yoy_series_{alternate}": _build_yoy_series(observations, _MEASURE_FIELDS[alternate][1], breaks),
+                f"level_series_{alternate}": _build_level_series(observations, _MEASURE_FIELDS[alternate][0]),
             }
-            if "single" in calibers and "ytd" in calibers
+            if alternate in calibers
             else {}
         ),
         "spark": _build_spark(_build_level_series(observations, value_field)),

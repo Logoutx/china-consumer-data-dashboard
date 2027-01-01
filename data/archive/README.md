@@ -27,3 +27,16 @@ See [the archive guide](../../docs/ARCHIVE.md) for scope, checks and recovery.
 - `backfill.json` maps each original file to the fields added since d1e8ee4.
   Use this field-level attribution where a row has several sources.
   See [replay and challenge tests](../../docs/ARCHIVE.md#rsi-checks).
+
+## Scope recovery since c858e58
+
+- `national-sources.json` pins the exact request, response and metadata
+  envelopes in `dg/` and `retail-dg/`. The latter contains dated national
+  API observations going back to 1985. `retail-recovery/` holds four extra
+  releases used for a second check of 64 monthly values.
+- `fiscal-scope/` binds monthly and cumulative clauses to the MOF release
+  index. Seven existing historical files are reused by relative path.
+- `loan-history/` and `loans/` preserve central bank reports. Use the actual
+  publication metadata. A migrated URL can contain a different date.
+- [Scope decisions and replay](../../docs/ARCHIVE.md#evidence-replay-against-c858e58)
+  describe the frozen review, the prior records and the separate fiscal totals.

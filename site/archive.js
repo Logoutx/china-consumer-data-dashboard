@@ -138,17 +138,61 @@ function arReviewRows(a){
 function arReview(a){
   const rows=arReviewRows(a), counts=Object.keys(arReviewStatus).map(k=>arReviewStatus[k]+' '+rows.filter(r=>r.status===k).length+' 条').join(' · ')
   return `<details class="ar-review" ${val('review')==='1'?'open':''}><summary>发布表逐值复核 · ${rows.length} 条</summary>
-    <p>${counts}</p><p>原先待核的 88 条数据均与发布稿相符，其中 4 条只能核到整数位。另有 14 条汽车类数据已按原表更正。2013 年 5 月乡村零售额采用发布稿的 2502 亿元，原库为 2502.6 亿元，差异原因待查。</p>
+    <p>${counts}</p><p>原先待核的 88 条数据均与发布稿相符，其中 4 条只能核到整数位。另有 14 条汽车类数据已按原表更正。2013 年 5 月乡村零售额采用发布稿的 2502 亿元，国家数据为 2502.6 亿元，差异原因待查。</p>
     <button type="button" class="ar-review-export" ${rows.length?'':'disabled'}>导出复核 CSV</button>
     ${rows.length?table(['状态','指标','统计期','字段','复核前','发布稿','原稿'],rows.map(r=>[
       arEscape(arReviewStatus[r.status]||r.status),arEscape(metrics[r.series]?.name||r.series),arEscape(r.period.replace(/-02$/, ' 年 1-2 月')),arEscape(arReviewFields[r.field]||r.field),arEscape(r.observed),arEscape(r.printed),
       /^https?:\/\//i.test(r.url||'')?external(r.url,'表 '+arEscape(r.table)+' · 行 '+arEscape(r.row)+' · 列 '+arEscape(r.column)):'—'])):'<p>暂无复核记录。</p>'}</details>`
 }
+const arProofStatus={exact:'一致',precision:'精度不同',monthly:'单月口径更正',absent:'未单独发布',gap:'缺少证据',conflict:'数值有差异'}
+const arProofFields={m:'当期',m_yoy:'当期同比',ytd:'累计',ytd_yoy:'累计同比'}
+function arProof(a){
+  const proof=Array.isArray(a.proof)?a.proof:[], monthly=Array.isArray(a.monthly)?a.monthly:[]
+  const counts=Object.entries(arProofStatus).filter(([key])=>proof.some(r=>r.status===key)).map(([key,label])=>label+' '+proof.filter(r=>r.status===key).length+' 条').join(' · ')
+  return `<details class="ar-proof" ${['1','tax'].includes(val('proof'))?'open':''}><summary>历史证据核查 · ${proof.length} 项</summary>
+    <p>${counts}</p><p>国家统计局合并发布 1-2 月工业数据。2015-2026 年没有单列 2 月增速。财政部有 11 期按单月公布税额，已将 55 笔税额和 55 个同比增速移出累计栏。<a href="#archive?tab=coverage&proof=tax">查看 55 笔税额和 11 个合计</a>。</p>
+    <div class="ar-proof-ui"></div></details>`
+}
+function arInitProof(a){
+  const host=main.querySelector('.ar-proof-ui'); if(!host)return
+  const state={mode:val('proof')==='tax'?'tax':'all',series:'all',page:0}
+  const proof=Array.isArray(a.proof)?a.proof:[], monthly=Array.isArray(a.monthly)?a.monthly:[]
+  const data=()=>state.mode==='tax'?monthly:proof.filter(r=>state.mode==='all'||r.status===state.mode)
+  const filtered=()=>data().filter(r=>state.series==='all'||r.series===state.series)
+  const label=id=>id==='nbs-cpi-food-yoy'?'食品烟酒类居民消费价格指数（2016-2025 年）':metrics[id]?.name||id
+  const field=r=>{
+    const f=r.status==='monthly'?({ytd:'m',ytd_yoy:'m_yoy'}[r.field]||r.field):r.field
+    const spec=metrics[r.series]?.fields?.[f]
+    if(spec)return spec[0]+'（'+spec[1]+'）'
+    return arProofFields[f]||f
+  }
+  const source=r=>/^https?:\/\//i.test(r.url||'')?external(r.url,arEscape(r.locator||'查看原稿')):arEscape(r.locator||'无来源链接')
+  function render(){
+    const available=data(), ids=[...new Set(available.map(r=>r.series))].sort((x,y)=>label(x).localeCompare(label(y),'zh-CN'))
+    if(state.series!=='all'&&!ids.includes(state.series))state.series='all'
+    const rows=filtered(), pages=Math.max(1,Math.ceil(rows.length/40)); state.page=Math.min(state.page,pages-1)
+    const shown=rows.slice(state.page*40,state.page*40+40)
+    host.innerHTML=`<div class="ar-proof-controls"><label>记录类型 <select class="ar-proof-mode">${options({all:'全部核查',...arProofStatus,tax:'全部财政单月'},state.mode)}</select></label>
+      <label>指标 <select class="ar-proof-series">${options({all:'全部指标',...Object.fromEntries(ids.map(id=>[id,label(id)]))},state.series)}</select></label>
+      <button type="button" class="ar-proof-export" ${rows.length?'':'disabled'}>导出筛选结果 CSV</button></div>
+      <p class="ar-proof-count" aria-live="polite">符合条件 ${rows.length} 条 · 第 ${state.page+1} / ${pages} 页 · 每页最多 40 条</p>
+      <div class="ar-proof-list">${shown.map(r=>`<article><div class="ar-proof-row"><strong>${arEscape(label(r.series))}</strong><span>${arEscape(r.period)} · ${state.mode==='tax'?(r.derived?'计算合计':'财政单月'):arEscape(arProofStatus[r.status]||r.status)}</span></div>
+        <p>${state.mode==='tax'?'单月金额'+(metrics[r.series]?.fields?.m?.[1]?'（'+arEscape(metrics[r.series].fields.m[1])+'）':'')+'：'+arEscape(r.m??'—')+' · 单月同比：'+(r.m_yoy==null?'—':arEscape(r.m_yoy)+'%'):(r.status==='monthly'?'原字段 '+arEscape(arProofFields[r.field]||r.field)+' → ':'')+arEscape(field(r))+' · 原值：'+arEscape(r.observed??'—')+' · 核对值：'+arEscape(r.value??'—')}</p>
+        <p>${source(r)}</p><details><summary>归档文件与校验值</summary><p>${arEscape(r.path||'—')}</p><p>SHA-256 · ${arEscape(r.sha256||'—')}</p></details></article>`).join('')||'<p>没有符合条件的记录。</p>'}</div>
+      <div class="ar-proof-pages"><button type="button" class="ar-proof-prev" ${state.page===0?'disabled':''}>上一页</button><button type="button" class="ar-proof-next" ${state.page>=pages-1?'disabled':''}>下一页</button></div>`
+    host.querySelector('.ar-proof-mode').onchange=e=>{state.mode=e.target.value;state.series='all';state.page=0;render()}
+    host.querySelector('.ar-proof-series').onchange=e=>{state.series=e.target.value;state.page=0;render()}
+    host.querySelector('.ar-proof-prev').onclick=()=>{state.page--;render();host.scrollIntoView()}
+    host.querySelector('.ar-proof-next').onclick=()=>{state.page++;render();host.scrollIntoView()}
+    host.querySelector('.ar-proof-export').onclick=()=>state.mode==='tax'?save('财政单月证据',[['指标','指标 ID','统计期','单月金额（亿元）','单月同比（%）','是否计算合计','来源网址','来源定位','归档文件','SHA-256'],...rows.map(r=>[label(r.series),r.series,r.period,r.m,r.m_yoy,r.derived?'是':'否',r.url,r.locator,r.path,r.sha256])]):save('逐项核查证据',[['状态','指标','指标 ID','统计期','原字段','核对字段','原值','核对值','来源网址','来源定位','归档文件','SHA-256','国家数据指标 ID'],...rows.map(r=>[arProofStatus[r.status]||r.status,label(r.series),r.series,r.period,r.field,field(r),r.observed,r.value,r.url,r.locator,r.path,r.sha256,r.indicator||''])])
+  }
+  render()
+}
 function arCoverage(a){
   const m=Object.hasOwn(metrics,val('series'))?metrics[val('series')]:headline
   const rows=a.coverage.filter(r=>r.series===m.id).reverse(), edits=a.edits.filter(r=>r.series===m.id)
   download=()=>save(m.name+'-覆盖',[['年份','指标','收录期数','有分期链接','暂缓展示'],...rows.map(r=>[r.year,m.name,r.rows,r.linked,r.held])])
-  return `${arReview(a)}<div class="ar-heading"><div><h2>收录范围与库内改动</h2><p>覆盖当前版本的 ${db.metrics.length} 项指标。分期链接不代表已逐值核验，未列出的年份可能尚未采集。</p></div>
+  return `${arProof(a)}${arReview(a)}<div class="ar-heading"><div><h2>收录范围与库内改动</h2><p>覆盖当前版本的 ${db.metrics.length} 项指标。分期链接不代表已逐值核验，未列出的年份可能尚未采集。</p></div>
     ${select('series','指标',Object.fromEntries(db.metrics.map(m=>[m.id,m.name])),m.id)}</div>
     <p class="sub"><a class="external" href="${link(m)}">查看${m.name} →</a></p>
     <details class="ar-edits"><summary>库内改动 · ${edits.length} 条</summary>
@@ -167,11 +211,12 @@ function archive(){
     <div class="ar-tabs">${tabs('tab',arTabs,tab)}</div>
     <div class="ar-controls">${dated?`<label>截至日期 <input type="date" data-key="asof" value="${valid?cutoff:''}"></label>
       ${cutoff?'<button data-key="asof" value="">重置</button>':''}`:'<small>按当前收录范围展示</small>'}
-      <button data-action="export" ${download?'':'disabled'}>${csvIcon} 导出 CSV</button></div>${body}
+      <button data-action="export" ${download?'':'disabled'}>${csvIcon} ${tab==='coverage'?'导出年度覆盖 CSV':'导出 CSV'}</button></div>${body}
       <div class="ar-files"><span>下载本版全部数据（不受筛选影响）</span>
         <a href="edition.sqlite" download>SQLite 数据库</a>
         <a href="vintages.csv" download>社零修订 CSV</a>
         <a href="edition-manifest.json" download>文件校验清单</a></div>`
+  if(tab==='coverage')arInitProof(db.archive)
   main.querySelector('.ar-review-export')?.addEventListener('click',()=>save('发布表逐值复核',[
     ['状态','指标','指标 ID','统计期','字段','口径与单位','复核前','发布稿','来源网址','表','行','列','SHA-256'],
     ...arReviewRows(db.archive).map(r=>[arReviewStatus[r.status]||r.status,metrics[r.series]?.name||r.series,r.series,r.period,r.field,(r.period.endsWith('-02')?'1-2 月合计 · ':'')+arReviewFields[r.field],r.observed,r.printed,r.url,r.table,r.row,r.column,r.sha256])]))

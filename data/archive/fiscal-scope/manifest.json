@@ -1,0 +1,197 @@
+{
+  "indexes": [
+    {
+      "file": "index_12.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/index_12.htm",
+      "sha256": "4fa4f67e6e3d03f6dec7181c84190639d3a6103ca4badbad04190f73d4cb630d"
+    },
+    {
+      "file": "index_13.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/index_13.htm",
+      "sha256": "15ee98e902165447cb2c38ceeab3a70e99022a022bc803b7c2c9bb44573731eb"
+    },
+    {
+      "file": "index_14.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/index_14.htm",
+      "sha256": "a6fb111b9ff749cc9bfcf78c5014ce8748de162689c6b8a63fe566bb601adf09"
+    }
+  ],
+  "releases": [
+    {
+      "period": "2016-02",
+      "file": "../fiscal-history/2016-02.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/201603/t20160316_1911309.htm",
+      "sha256": "10b0ade9c0b58961a5cd812bd75fd8e0a740bb61ada73b8dfb468c24134c92f7",
+      "index_file": "index_14.html",
+      "index_url": "https://gks.mof.gov.cn/tongjishuju/index_14.htm"
+    },
+    {
+      "period": "2016-03",
+      "file": "../fiscal-history/2016-03.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/201604/t20160415_1951291.htm",
+      "sha256": "9f7c0faf42d5feb5667680a7042a79db81357e727e63dae2e48cc093ce2389c5",
+      "index_file": "index_14.html",
+      "index_url": "https://gks.mof.gov.cn/tongjishuju/index_14.htm"
+    },
+    {
+      "period": "2016-04",
+      "file": "2016-04.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/201605/t20160513_1989015.htm",
+      "sha256": "c54631427c029cb60d15d69de8de5dc00edc544a09343166cad80b67087ad634",
+      "index_file": "index_14.html",
+      "index_url": "https://gks.mof.gov.cn/tongjishuju/index_14.htm"
+    },
+    {
+      "period": "2016-05",
+      "file": "2016-05.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/201606/t20160613_2321911.htm",
+      "sha256": "c4af552511a6b3a6a2b42e0911581d943f108f78413ae9cfa7f70f1306e3e6f8",
+      "index_file": "index_13.html",
+      "index_url": "https://gks.mof.gov.cn/tongjishuju/index_13.htm"
+    },
+    {
+      "period": "2016-06",
+      "file": "../fiscal-history/2016-06.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/201607/t20160715_2358299.htm",
+      "sha256": "60b3ef95d90b2c29be21e05cadeb2ed20eab734f1a43489b33798f01aad62dfb",
+      "index_file": "index_13.html",
+      "index_url": "https://gks.mof.gov.cn/tongjishuju/index_13.htm"
+    },
+    {
+      "period": "2016-07",
+      "file": "2016-07.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/201608/t20160812_2386335.htm",
+      "sha256": "5d132b752bd3dd9ce4c0e5169113d8df4515c1c533a7ef9671329f9cf5b7c8ac",
+      "index_file": "index_13.html",
+      "index_url": "https://gks.mof.gov.cn/tongjishuju/index_13.htm"
+    },
+    {
+      "period": "2016-08",
+      "file": "2016-08.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/201609/t20160913_2416150.htm",
+      "sha256": "d71e4948e5a1a363a42d02d942496cb889bd5c17318fe56d143c4d56e9a1e75a",
+      "index_file": "index_13.html",
+      "index_url": "https://gks.mof.gov.cn/tongjishuju/index_13.htm"
+    },
+    {
+      "period": "2016-09",
+      "file": "../fiscal-history/2016-09.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/201610/t20161019_2438319.htm",
+      "sha256": "b4c0aea439aeb44e3f7d75f6847dd5f00f668d9da7a573619fd5641919a08f98",
+      "index_file": "index_13.html",
+      "index_url": "https://gks.mof.gov.cn/tongjishuju/index_13.htm"
+    },
+    {
+      "period": "2016-10",
+      "file": "2016-10.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/201611/t20161114_2457343.htm",
+      "sha256": "69f66ed504f929efa835a13250f8e6b53e685d213251255356fb012b9f083e47",
+      "index_file": "index_13.html",
+      "index_url": "https://gks.mof.gov.cn/tongjishuju/index_13.htm"
+    },
+    {
+      "period": "2016-11",
+      "file": "2016-11.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/201612/t20161213_2480335.htm",
+      "sha256": "0a98237a355ca6e4beadc10fb6deeabb223a80dd1877c17cc756108867cd8c4e",
+      "index_file": "index_13.html",
+      "index_url": "https://gks.mof.gov.cn/tongjishuju/index_13.htm"
+    },
+    {
+      "period": "2016-12",
+      "file": "../fiscal-history/2016-12.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/201701/t20170123_2526014.htm",
+      "sha256": "b45c1f04d4d16d3f02e682a3f020167cd5085c7b9da18e6382d7a6cd3be09968",
+      "index_file": "index_13.html",
+      "index_url": "https://gks.mof.gov.cn/tongjishuju/index_13.htm"
+    },
+    {
+      "period": "2017-02",
+      "file": "../fiscal-history/2017-02.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/201703/t20170315_2557696.htm",
+      "sha256": "67fc45747bfe3077d76b3ad72dbbe69f97796aeb28c20b7219a96e23016d3424",
+      "index_file": "index_13.html",
+      "index_url": "https://gks.mof.gov.cn/tongjishuju/index_13.htm"
+    },
+    {
+      "period": "2017-03",
+      "file": "2017-03.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/201704/t20170414_2580092.htm",
+      "sha256": "d7b4d3893d21bc0524ea4010f8f700a38be77f8b36f9b7daf9c92eb2546404d2",
+      "index_file": "index_12.html",
+      "index_url": "https://gks.mof.gov.cn/tongjishuju/index_12.htm"
+    },
+    {
+      "period": "2017-04",
+      "file": "2017-04.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/201705/t20170512_2599552.htm",
+      "sha256": "dc9c36601d2d5ab0ea92c088359f1d34457eb225ec54366440f6261fee8a2cc0",
+      "index_file": "index_12.html",
+      "index_url": "https://gks.mof.gov.cn/tongjishuju/index_12.htm"
+    },
+    {
+      "period": "2017-05",
+      "file": "2017-05.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/201706/t20170612_2620783.htm",
+      "sha256": "3fb952a998b447968e9f78517c5d5d84233d5e1c167627210255d3e19d596198",
+      "index_file": "index_12.html",
+      "index_url": "https://gks.mof.gov.cn/tongjishuju/index_12.htm"
+    },
+    {
+      "period": "2017-06",
+      "file": "2017-06.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/201707/t20170714_2649642.htm",
+      "sha256": "e8efc49a969e8cbb6f3194fa2f656e931564430de6200c6841d7bcaa6fa31020",
+      "index_file": "index_12.html",
+      "index_url": "https://gks.mof.gov.cn/tongjishuju/index_12.htm"
+    },
+    {
+      "period": "2017-07",
+      "file": "2017-07.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/201708/t20170811_2671049.htm",
+      "sha256": "9bfb41f67adc7a52155c83ed02ee372090166332cb6327d7cbd906f12adba9dd",
+      "index_file": "index_12.html",
+      "index_url": "https://gks.mof.gov.cn/tongjishuju/index_12.htm"
+    },
+    {
+      "period": "2017-08",
+      "file": "2017-08.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/201709/t20170911_2695830.htm",
+      "sha256": "048182e853042fcc05b54cfda5826ffdc5ce80015e23d2436e80ed4f7e838f0e",
+      "index_file": "index_12.html",
+      "index_url": "https://gks.mof.gov.cn/tongjishuju/index_12.htm"
+    },
+    {
+      "period": "2017-09",
+      "file": "2017-09.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/201710/t20171016_2721764.htm",
+      "sha256": "da8f85d16e91b127f5c4fdaae3a8b4542003a917b757ffdfad51559fc27cc062",
+      "index_file": "index_12.html",
+      "index_url": "https://gks.mof.gov.cn/tongjishuju/index_12.htm"
+    },
+    {
+      "period": "2017-10",
+      "file": "2017-10.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/201711/t20171110_2747635.htm",
+      "sha256": "32b5a4f46bd156b098993745a197056af12fcdfe28a249cc5c9ac6ee50fb920c",
+      "index_file": "index_12.html",
+      "index_url": "https://gks.mof.gov.cn/tongjishuju/index_12.htm"
+    },
+    {
+      "period": "2017-11",
+      "file": "2017-11.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/201712/t20171211_2771156.htm",
+      "sha256": "7bd35afaf70dd88506a064b73050793c8036afe1a3b166a1dd5017e45b6ce7b7",
+      "index_file": "index_12.html",
+      "index_url": "https://gks.mof.gov.cn/tongjishuju/index_12.htm"
+    },
+    {
+      "period": "2017-12",
+      "file": "../fiscal-history/2017-12.html",
+      "url": "https://gks.mof.gov.cn/tongjishuju/201801/t20180125_2800116.htm",
+      "sha256": "53924394b839220db593a774c418ed98258e79158cb670b6a977df5eaa8b0fa2",
+      "index_file": "index_12.html",
+      "index_url": "https://gks.mof.gov.cn/tongjishuju/index_12.htm"
+    }
+  ]
+}

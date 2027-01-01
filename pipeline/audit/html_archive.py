@@ -69,7 +69,7 @@ def load_archived_pages(archive_dir: Path, *, exclude_dirs: tuple[str, ...] = ("
     if not archive_dir.is_dir():
         return pages
     for source_dir in sorted(p for p in archive_dir.iterdir() if p.is_dir()):
-        if source_dir.name in exclude_dirs or source_dir.name in {'captures', 'statements'}:
+        if source_dir.name in exclude_dirs or source_dir.name in {'captures', 'statements', 'retail-dg', 'retail-recovery', 'loan-history', 'fiscal-scope'}:
             continue
         for path in sorted(source_dir.glob("**/*")):
             if not path.is_file() or path.suffix not in (".html", ".htm", ".json"):

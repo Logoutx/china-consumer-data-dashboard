@@ -9,6 +9,7 @@ from pathlib import Path
 
 from pipeline.reconcile import ARCHIVE, DATA, ONLINE, SHARE, read, reconcile
 from pipeline.archive import compile_archive, retail_review
+from pipeline.audit.recovery import compile_proof
 from pipeline.retail_history import releases
 from pipeline.edition import write_edition
 
@@ -16,7 +17,6 @@ ROOT = DATA.parent
 GROUPS = {'consumption':'消费零售', 'income-confidence':'居民收支', 'prices':'物价',
           'employment':'就业', 'property':'房地产', 'money-credit':'货币',
           'macro':'宏观经济', 'high-frequency':'快递'}
-TAX_MIX = {f'{yr}-{m:02}' for yr in [2016, 2017] for m in [4, 5, 7, 8, 10, 11]} - {'2017-11'}
 NAMES = {
     'nbs-retail-auto': '汽车类', 'nbs-retail-total': '社会消费品零售总额',
     'nbs-retail-ex-auto': '除汽车以外的消费品零售额',
@@ -72,6 +72,12 @@ def release_urls():
         if match:
             y,m = map(int,match.groups())
             links['money'][f'{y-int(m==1)}-{(m-2)%12+1:02}'] = match[0]
+    for period, record in read(ARCHIVE / 'retail-recovery/manifest.json').items():
+        links['retail'][period] = record['url']
+    for record in read(ARCHIVE / 'loan-history/manifest.json'):
+        links['loans'][record['period']] = record['url']
+    for record in read(ARCHIVE / 'fiscal-scope/manifest.json')['releases']:
+        links['fiscal'][record['period']] = record['url']
     return links
 
 
@@ -110,6 +116,10 @@ def measures(sid, s):
     if sid == ONLINE:
         result = {k:result[k] for k in ['ytd_yoy','ytd','m']}
         result['m'] = ['当期估算',unit]
+    if sid.startswith('mof-'):
+        result = {k: result[k] for k in ('ytd_yoy','ytd','m_yoy','m')}
+        result['m'] = ['当月值',unit]
+        result['m_yoy'] = ['当月同比','%']
     return result
 
 
@@ -135,10 +145,16 @@ def prepare(entry, s):
         notes.append('零售额按现价统计，1-2 月合并发布的年份按一期显示。')
     if sid.startswith('nbs-70city-'):
         notes.append('按有数据的城市计算。各城市权重相同，上涨城市数按环比大于 0 统计。')
+    if sid.startswith('mof-') and sid != 'mof-land-transfer-revenue':
+        notes.append('2016-2017 年有 11 期只公布当月税额，单列当月值，累计图表保留缺口。')
+    if sid == 'pbc-property-development-loan-balance':
+        notes.append('2022 年一季度原文使用“下降 0.4 个百分点”，未作为同比百分比录入。')
+    if sid == 'nbs-cpi-food-yoy':
+        notes.append('2016-2025 年为食品烟酒类，2026 年起为食品烟酒及在外餐饮类。')
     if sid == 'mof-real-estate-tax-total':
         notes.append('契税、房产税、城镇土地使用税、土地增值税和耕地占用税之和。')
     if sid == 'nbs-retail-rural':
-        notes.append('2013 年 5 月按发布稿列示 2502 亿元。原库记录为 2502.6 亿元，差异原因待核。')
+        notes.append('2013 年 5 月按发布稿列示 2502 亿元。国家数据同期为 2502.6 亿元，差异原因待核。')
     if sid == 'nbs-retail-auto':
         notes.append('按限额以上单位汽车类原表核对。旧库的 13 条当月同比和 1 条金额已更正，旧值见发布档案。')
     if sid.startswith('nbs-gdp-contribution'):
@@ -154,9 +170,6 @@ def prepare(entry, s):
     spec = measures(sid,s)
     for r in s['observations']:
         p = r['period']
-        if sid.startswith('mof-') and sid != 'mof-land-transfer-revenue' and p in TAX_MIX:
-            held.append(p)
-            continue
         point = {'p':p}
         if r.get('span') == 2:
             point['pair'] = True
@@ -217,6 +230,7 @@ def dataset():
                     raise ValueError((city,kind,field))
     links = release_urls()
     archive = compile_archive(ROOT, metrics, links, series)
+    archive['proof'], archive['monthly'] = compile_proof(ARCHIVE, series)
     archive['backfill'] = read(ARCHIVE / 'backfill.json')
     archive['review'] = retail_review(ARCHIVE, links, series)
     return dict(groups=GROUPS, metrics=metrics, periods=periods, cities=cells, links=links, archive=archive)

@@ -66,6 +66,14 @@ def write_edition(root: Path, out: Path, dataset: dict) -> dict:
                 CREATE TABLE auto (id TEXT NOT NULL, date TEXT NOT NULL, record_json TEXT NOT NULL);
                 CREATE TABLE filings (issuer TEXT, quarter TEXT, venue TEXT, basis TEXT,
                     amount INTEGER, record_json TEXT NOT NULL, PRIMARY KEY(issuer,quarter,venue));
+                CREATE TABLE evidence_review (
+                    series_id TEXT, period TEXT, original_field TEXT, observed REAL, verified REAL,
+                    status TEXT, source_url TEXT, locator TEXT, archive_path TEXT, sha256 TEXT,
+                    PRIMARY KEY(series_id, period, original_field));
+                CREATE TABLE fiscal_monthly (
+                    series_id TEXT, period TEXT, amount REAL, rate REAL, derived INTEGER,
+                    source_url TEXT, locator TEXT, archive_path TEXT, sha256 TEXT,
+                    PRIMARY KEY(series_id, period));
                 CREATE TABLE backfill (
                     series_id TEXT, period TEXT, field TEXT, archive_path TEXT, url TEXT,
                     PRIMARY KEY(series_id, period, field));
@@ -91,6 +99,12 @@ def write_edition(root: Path, out: Path, dataset: dict) -> dict:
             for r in archive.get("filings", []):
                 db.execute("INSERT INTO filings VALUES (?, ?, ?, ?, ?, ?)",
                            (r["issuer"], r["quarter"], r["venue"], r["basis"], r["amount"], _json(r)))
+            db.executemany("INSERT INTO evidence_review VALUES "
+                           "(:series,:period,:field,:observed,:value,:status,:url,:locator,:path,:sha256)",
+                           archive.get("proof", []))
+            db.executemany("INSERT INTO fiscal_monthly VALUES "
+                           "(:series,:period,:m,:m_yoy,:derived,:url,:locator,:path,:sha256)",
+                           archive.get("monthly", []))
             for path, additions in archive.get("backfill", {}).items():
                 period = Path(path).stem
                 for sid, fields in additions.items():

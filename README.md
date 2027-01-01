@@ -8,6 +8,8 @@
 
 [逐条查看原表复核结果](https://www.techdrafts.com/china-consumer-data-dashboard/#archive?tab=coverage&review=1)。原先待核的 88 条记录中，84 条与原表数值一致，4 条与原表显示的整数精度相符。扩大核查范围后，另更正 14 条汽车类数据。2013 年 5 月乡村零售额保留两种记录，图表采用当期发布稿数值。复核表可导出 CSV，包含原稿链接、表格位置和文件校验值。
 
+[历史证据核查](https://www.techdrafts.com/china-consumer-data-dashboard/#archive?tab=coverage&proof=1) 收录 3207 项核查结果。2016-2017 年有 11 期财政报告按单月公布主要税种收入。[查看 66 条单月记录](https://www.techdrafts.com/china-consumer-data-dashboard/#archive?tab=coverage&proof=tax)，其中 55 条来自财政部原文，11 条为按月计算的 5 项税收合计。累计栏保留缺口。
+
 ## 构建和验证
 
 在仓库根目录使用 Python 3.12。构建后的 `_site/index.html` 含字体、数据和脚本，双击即可离线使用。原有 8 个主题页面地址跳转到相应的指标库分类。

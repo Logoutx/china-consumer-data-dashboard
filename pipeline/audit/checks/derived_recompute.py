@@ -274,6 +274,12 @@ def _check_sum(ctx: AuditContext, entry: dict, series: dict, inputs: list[str], 
 
     for obs in series.get("observations", []):
         period = obs["period"]
+        if obs.get("m") is not None:
+            parts = [input_series[sid].get(period, {}).get("m") for sid in inputs]
+            if None in parts or sum(parts) != obs["m"]:
+                findings.append(Finding(check=CHECK_ID, status="block", series=entry["id"],
+                                        period=period, field="m", rule="sum", observed=obs["m"],
+                                        note="monthly total requires every same-month input"))
         stored = obs.get("ytd")
         if stored is None:
             continue
