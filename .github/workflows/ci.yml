@@ -15,6 +15,7 @@ on:
       - 'data/**'
       - 'site/**'
       - 'tools/check_tracker.py'
+      - 'tools/check_archive.py'
 
 jobs:
   test:
@@ -44,3 +45,5 @@ jobs:
           python -m pipeline.dashboard
           pip install playwright
           python tools/check_tracker.py
+          python -m pipeline.edition verify _site
+          python tools/check_archive.py

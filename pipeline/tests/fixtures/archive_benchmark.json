@@ -1,0 +1,547 @@
+{
+  "version": "2027-01-01-rotated",
+  "split_description": "The evaluator labeled cases independently before inspecting the candidate. Development uses 2025 or earlier releases and public demo patterns. The first challenge was rotated after the evaluator found overlap with public-demo evidence. The scored challenge uses unused 2026 CPI, money, fiscal and dual-venue filing templates. Copies of one underlying release stay together. The scored challenge becomes public regression evidence when this fixture is shared. Use fresh releases for the next challenge.",
+  "source_description": "Archive cases reflect real values or documented decisions. Pair inputs use normalized fields. Synthetic cases mutate values or evidence flags and do not assert actual disputes, takedowns, or reporting stops. A locator without a SHA-256 identifies background evidence or a source template.",
+  "cases": [
+    {
+      "id": "september-published-revision",
+      "split": "development",
+      "category": "revisions",
+      "expected": "revision",
+      "kind": "archive",
+      "source": [{"path": "data/archive/retail-tables/2025-09.html", "sha256": "9155b7b20057caa7193bb89ad706c98f0fb76381912ba132c80db61abb285a66", "table": 2, "row_including_header": 14}, {"path": "data/archive/retail-tables/2025-10.html", "sha256": "7e11f9049ad5ff5194fbd1a011026cbb1006ed8b78e3ea3bf06c8f3c59207cb7", "table": 2, "row_including_header": 13}],
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-10-20", "period": "2025-09", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "seasonally-adjusted-mom", "definition": "all-retail", "value": "-0.18", "span": 1}, "right": {"origin": "national-statistics", "date": "2025-11-14", "period": "2025-09", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "seasonally-adjusted-mom", "definition": "all-retail", "value": "-0.12", "span": 1}}
+    },
+    {
+      "id": "august-published-revision",
+      "split": "development",
+      "category": "revisions",
+      "expected": "revision",
+      "kind": "archive",
+      "source": [{"path": "data/archive/retail-tables/2025-08.html", "sha256": "47bfafaa4988d60c91959291facea701d45ab52856ffa9113bac6d8a54d6f023", "table": 2, "row_including_header": 14}, {"path": "data/archive/retail-tables/2025-09.html", "sha256": "9155b7b20057caa7193bb89ad706c98f0fb76381912ba132c80db61abb285a66", "table": 2, "row_including_header": 13}],
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-09-15", "period": "2025-08", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "seasonally-adjusted-mom", "definition": "all-retail", "value": "0.17", "span": 1}, "right": {"origin": "national-statistics", "date": "2025-10-20", "period": "2025-08", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "seasonally-adjusted-mom", "definition": "all-retail", "value": "0.25", "span": 1}}
+    },
+    {
+      "id": "unchanged-reprint",
+      "split": "development",
+      "category": "revisions",
+      "expected": "agreement",
+      "kind": "synthetic",
+      "source": "2025 monthly retail revision annex",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-10-20", "period": "2025-09", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "seasonally-adjusted-mom", "definition": "all-retail", "value": "-0.18", "span": 1}, "right": {"origin": "national-statistics", "date": "2025-11-14", "period": "2025-09", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "seasonally-adjusted-mom", "definition": "all-retail", "value": "-0.18", "span": 1}}
+    },
+    {
+      "id": "overnight-collector-recheck",
+      "split": "development",
+      "category": "revisions",
+      "expected": "duplicate",
+      "kind": "synthetic",
+      "source": "2025 monthly retail revision annex",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-10-20", "period": "2025-09", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "seasonally-adjusted-mom", "definition": "all-retail", "value": "-0.18", "span": 1}, "right": {"origin": "national-statistics", "date": "2025-10-20", "period": "2025-09", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "seasonally-adjusted-mom", "definition": "all-retail", "value": "-0.18", "span": 1}}
+    },
+    {
+      "id": "undated-legacy-edit",
+      "split": "development",
+      "category": "revisions",
+      "expected": "unknown",
+      "kind": "synthetic",
+      "source": "data/series/nbs-retail-online-goods.json",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-02", "measure": "online-physical-retail-growth", "scope": "nationwide", "unit": "percent", "basis": "publisher-comparable-base", "definition": "physical-goods", "value": "5.0", "span": 2}, "right": {"origin": "national-statistics", "date": "", "period": "2025-02", "measure": "online-physical-retail-growth", "scope": "nationwide", "unit": "percent", "basis": "publisher-comparable-base", "definition": "physical-goods", "value": "2.35", "span": 2}}
+    },
+    {
+      "id": "missing-cell-in-next-issue",
+      "split": "development",
+      "category": "revisions",
+      "expected": "unknown",
+      "kind": "synthetic",
+      "source": "2025 monthly retail revision annex",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-10-20", "period": "2025-09", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "seasonally-adjusted-mom", "definition": "all-retail", "value": "-0.18", "span": 1}, "right": {"origin": "national-statistics", "date": "2025-11-14", "period": "2025-09", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "seasonally-adjusted-mom", "definition": "all-retail", "value": "—", "span": 1}}
+    },
+    {
+      "id": "combined-versus-solo-february",
+      "split": "development",
+      "category": "combined-periods",
+      "expected": "incomparable",
+      "kind": "synthetic",
+      "source": "data/archive/retail-combined/2025-03-17_jan-feb.html",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "4.0", "span": 2}, "right": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "4.0", "span": 1}}
+    },
+    {
+      "id": "combined-versus-january-annex",
+      "split": "development",
+      "category": "combined-periods",
+      "expected": "incomparable",
+      "kind": "synthetic",
+      "source": "data/archive/retail-combined/2025-03-17_jan-feb.html",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "4.0", "span": 2}, "right": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-01", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "seasonally-adjusted-mom", "definition": "all-retail", "value": "0.31", "span": 1}}
+    },
+    {
+      "id": "reprinted-combined-on-aligned-window",
+      "split": "development",
+      "category": "combined-periods",
+      "expected": "agreement",
+      "kind": "synthetic",
+      "source": "data/archive/retail-combined/2025-03-17_jan-feb.html",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "4.0", "span": 2}, "right": {"origin": "regional-statistics", "date": "2025-03-20", "period": "2025-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "4.0", "span": 2}}
+    },
+    {
+      "id": "equal-cumulative-and-monthly-values",
+      "split": "development",
+      "category": "combined-periods",
+      "expected": "incomparable",
+      "kind": "synthetic",
+      "source": "data/archive/fiscal/2023-09.html",
+      "inputs": {"left": {"origin": "finance-ministry", "date": "2025-03-17", "period": "2023-09", "measure": "deed-tax", "scope": "nationwide", "unit": "cny-100m", "basis": "ytd", "definition": "all-retail", "value": "4491", "span": 9}, "right": {"origin": "finance-ministry", "date": "2025-03-17", "period": "2023-09", "measure": "deed-tax", "scope": "nationwide", "unit": "cny-100m", "basis": "ytd", "definition": "all-retail", "value": "4491", "span": 1}}
+    },
+    {
+      "id": "previous-year-combined",
+      "split": "development",
+      "category": "combined-periods",
+      "expected": "incomparable",
+      "kind": "synthetic",
+      "source": ["data/archive/retail-combined/2025-03-17_jan-feb.html", "data/archive/retail-combined/2024-03-18_jan-feb.html"],
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "4.0", "span": 2}, "right": {"origin": "national-statistics", "date": "2024-03-18", "period": "2024-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "4.0", "span": 2}}
+    },
+    {
+      "id": "span-not-recorded",
+      "split": "development",
+      "category": "combined-periods",
+      "expected": "unknown",
+      "kind": "synthetic",
+      "source": "data/archive/retail-combined/2025-03-17_jan-feb.html",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "4.0", "span": 2}, "right": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "4.0"}}
+    },
+    {
+      "id": "confirmed-youth-suspension",
+      "split": "development",
+      "category": "missingness",
+      "expected": "suspended",
+      "kind": "archive",
+      "source": "https://www.stats.gov.cn/sj/sjjd/202308/t20230815_1942020.html#youth-suspension",
+      "inputs": {"expected": true, "observed": false, "notice": true}
+    },
+    {
+      "id": "official-fiscal-report-found",
+      "split": "development",
+      "category": "missingness",
+      "expected": "collection_gap",
+      "kind": "archive",
+      "source": "data/archive/fiscal/2023-09.html",
+      "inputs": {"expected": true, "observed": false, "published": true}
+    },
+    {
+      "id": "january-combined-total-not-due",
+      "split": "development",
+      "category": "missingness",
+      "expected": "not_due",
+      "kind": "archive",
+      "source": "data/archive/retail-combined/2025-03-17_jan-feb.html",
+      "inputs": {"expected": false, "observed": false}
+    },
+    {
+      "id": "expected-field-absent-in-acquired-table",
+      "split": "development",
+      "category": "missingness",
+      "expected": "omitted",
+      "kind": "synthetic",
+      "source": "data/archive/retail-combined/2025-03-17_jan-feb.html",
+      "inputs": {"expected": true, "observed": false, "omitted": true, "published": true}
+    },
+    {
+      "id": "archived-cell-present",
+      "split": "development",
+      "category": "missingness",
+      "expected": "present",
+      "kind": "archive",
+      "source": "data/archive/retail-combined/2025-03-17_jan-feb.html",
+      "inputs": {"expected": true, "observed": true, "published": true}
+    },
+    {
+      "id": "rolling-window-expiry",
+      "split": "development",
+      "category": "missingness",
+      "expected": "not_due",
+      "kind": "synthetic",
+      "source": "2025 monthly retail revision annex",
+      "inputs": {"expected": false, "observed": false, "failed": true}
+    },
+    {
+      "id": "youth-break-before-and-after-suspension",
+      "split": "development",
+      "category": "changed-definitions",
+      "expected": "incomparable",
+      "kind": "archive",
+      "source": ["https://www.stats.gov.cn/sj/zxfb/202307/t20230715_1941271.html#urban-survey", "https://www.stats.gov.cn/sj/sjjd/202308/t20230815_1942020.html#youth-suspension", "https://www.stats.gov.cn/sj/zxfb/202401/t20240117_1946641.html#excludes-students"],
+      "inputs": {"left": {"origin": "national-statistics", "date": "2023-07-15", "period": "2023-06", "measure": "unemployment-rate", "scope": "urban-age-16-24", "unit": "percent", "basis": "survey-rate", "definition": "all-eligible", "value": "21.3", "span": 1}, "right": {"origin": "national-statistics", "date": "2024-01-17", "period": "2023-12", "measure": "unemployment-rate", "scope": "urban-age-16-24", "unit": "percent", "basis": "survey-rate", "definition": "excluding-students", "value": "14.9", "span": 1}}
+    },
+    {
+      "id": "same-month-youth-scope-bridge",
+      "split": "development",
+      "category": "changed-definitions",
+      "expected": "incomparable",
+      "kind": "synthetic",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202401/t20240117_1946641.html#excludes-students",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2024-01-17", "period": "2023-12", "measure": "unemployment-rate", "scope": "urban-age-16-24", "unit": "percent", "basis": "survey-rate", "definition": "excluding-students", "value": "14.9", "span": 1}, "right": {"origin": "national-statistics", "date": "2024-01-17", "period": "2023-12", "measure": "unemployment-rate", "scope": "urban-age-16-24", "unit": "percent", "basis": "survey-rate", "definition": "all-eligible", "value": "14.9", "span": 1}}
+    },
+    {
+      "id": "seasonal-treatment-altered",
+      "split": "development",
+      "category": "changed-definitions",
+      "expected": "incomparable",
+      "kind": "synthetic",
+      "source": "2025 monthly retail revision annex",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-10-20", "period": "2025-09", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "seasonally-adjusted-mom", "definition": "all-retail", "value": "-0.18", "span": 1}, "right": {"origin": "national-statistics", "date": "2025-10-20", "period": "2025-09", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "unadjusted-mom", "definition": "all-retail", "value": "-0.18", "span": 1}}
+    },
+    {
+      "id": "new-youth-definition-stable",
+      "split": "development",
+      "category": "changed-definitions",
+      "expected": "agreement",
+      "kind": "synthetic",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202401/t20240117_1946641.html#excludes-students",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2024-01-17", "period": "2023-12", "measure": "unemployment-rate", "scope": "urban-age-16-24", "unit": "percent", "basis": "survey-rate", "definition": "excluding-students", "value": "14.9", "span": 1}, "right": {"origin": "regional-statistics", "date": "2024-01-17", "period": "2023-12", "measure": "unemployment-rate", "scope": "urban-age-16-24", "unit": "percent", "basis": "survey-rate", "definition": "excluding-students", "value": "14.9", "span": 1}}
+    },
+    {
+      "id": "nominal-versus-real",
+      "split": "development",
+      "category": "changed-definitions",
+      "expected": "incomparable",
+      "kind": "synthetic",
+      "source": "data/archive/retail-combined/2025-03-17_jan-feb.html",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "4.0", "span": 2}, "right": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "real-yoy", "definition": "all-retail", "value": "4.0", "span": 2}}
+    },
+    {
+      "id": "unknown-definition-with-equal-values",
+      "split": "development",
+      "category": "changed-definitions",
+      "expected": "unknown",
+      "kind": "synthetic",
+      "source": "https://www.stats.gov.cn/sj/zxfb/202401/t20240117_1946641.html#excludes-students",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2024-01-17", "period": "2023-12", "measure": "unemployment-rate", "scope": "urban-age-16-24", "unit": "percent", "basis": "survey-rate", "definition": "excluding-students", "value": "14.9", "span": 1}, "right": {"origin": "national-statistics", "date": "2024-01-17", "period": "2023-12", "measure": "unemployment-rate", "scope": "urban-age-16-24", "unit": "percent", "basis": "survey-rate", "definition": "", "value": "14.9", "span": 1}}
+    },
+    {
+      "id": "duplicated-rows-in-retail-html",
+      "split": "development",
+      "category": "duplicate-lineage",
+      "expected": "duplicate",
+      "kind": "archive",
+      "source": "data/archive/retail-tables/2025-09.html#two-revision-tables",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-10-20", "period": "2025-09", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "seasonally-adjusted-mom", "definition": "all-retail", "value": "-0.18", "span": 1}, "right": {"origin": "national-statistics", "date": "2025-10-20", "period": "2025-09", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "seasonally-adjusted-mom", "definition": "all-retail", "value": "-0.18", "span": 1}}
+    },
+    {
+      "id": "same-report-two-hosts",
+      "split": "development",
+      "category": "duplicate-lineage",
+      "expected": "duplicate",
+      "kind": "synthetic",
+      "source": "data/archive/retail-combined/2025-03-17_jan-feb.html",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "4.0", "span": 2}, "right": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "4.0", "span": 2}}
+    },
+    {
+      "id": "missing-origin-on-syndication",
+      "split": "development",
+      "category": "duplicate-lineage",
+      "expected": "unknown",
+      "kind": "synthetic",
+      "source": "data/archive/retail-combined/2025-03-17_jan-feb.html",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "4.0", "span": 2}, "right": {"origin": "", "date": "2025-03-17", "period": "2025-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "4.0", "span": 2}}
+    },
+    {
+      "id": "same-value-independent-producer",
+      "split": "development",
+      "category": "duplicate-lineage",
+      "expected": "agreement",
+      "kind": "synthetic",
+      "source": "data/archive/retail-combined/2025-03-17_jan-feb.html",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "4.0", "span": 2}, "right": {"origin": "independent-survey", "date": "2025-03-17", "period": "2025-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "4.0", "span": 2}}
+    },
+    {
+      "id": "separate-measures-in-one-release",
+      "split": "development",
+      "category": "duplicate-lineage",
+      "expected": "incomparable",
+      "kind": "synthetic",
+      "source": "data/archive/retail-combined/2025-03-17_jan-feb.html",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "4.0", "span": 2}, "right": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-02", "measure": "food-retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "4.0", "span": 2}}
+    },
+    {
+      "id": "same-day-table-capture-disagreement",
+      "split": "development",
+      "category": "duplicate-lineage",
+      "expected": "review",
+      "kind": "synthetic",
+      "source": "2025 monthly retail revision annex",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-10-20", "period": "2025-09", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "seasonally-adjusted-mom", "definition": "all-retail", "value": "-0.18", "span": 1}, "right": {"origin": "national-statistics", "date": "2025-10-20", "period": "2025-09", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "seasonally-adjusted-mom", "definition": "all-retail", "value": "-0.38", "span": 1}}
+    },
+    {
+      "id": "national-auto-vs-local-population",
+      "split": "development",
+      "category": "incompatible-claims",
+      "expected": "incomparable",
+      "kind": "archive",
+      "source": ["data/archive/retail-combined/2025-03-17_jan-feb.html", "https://tjj.sh.gov.cn/sjxx/20250314/768ea600b2df4eabbd5c70ea90dbc804.html"],
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-02", "measure": "auto-retail-value-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "above-designated-size", "value": "-4.4", "span": 2}, "right": {"origin": "local-statistics", "date": "2025-03-14", "period": "2025-02", "measure": "auto-retail-value-growth", "scope": "shanghai", "unit": "percent", "basis": "nominal-yoy", "definition": "above-designated-size", "value": "-19.4", "span": 2}}
+    },
+    {
+      "id": "reported-growth-vs-level-derived",
+      "split": "development",
+      "category": "incompatible-claims",
+      "expected": "incomparable",
+      "kind": "archive",
+      "source": ["data/archive/retail-combined/2025-03-17_jan-feb.html", "https://www.stats.gov.cn/sj/zxfb/202403/t20240327_1948175.html"],
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-02", "measure": "online-physical-retail-growth", "scope": "nationwide", "unit": "percent", "basis": "publisher-comparable-base", "definition": "physical-goods", "value": "5.0", "span": 2}, "right": {"origin": "level-calculation", "date": "2025-03-17", "period": "2025-02", "measure": "online-physical-retail-growth", "scope": "nationwide", "unit": "percent", "basis": "two-published-levels", "definition": "physical-goods", "value": "2.35", "span": 2}}
+    },
+    {
+      "id": "independent-reports-disagree",
+      "split": "development",
+      "category": "incompatible-claims",
+      "expected": "review",
+      "kind": "synthetic",
+      "source": "data/archive/retail-combined/2025-03-17_jan-feb.html",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "4.0", "span": 2}, "right": {"origin": "independent-survey", "date": "2025-03-17", "period": "2025-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "7.1", "span": 2}}
+    },
+    {
+      "id": "overlapping-precision",
+      "split": "development",
+      "category": "incompatible-claims",
+      "expected": "rounding",
+      "kind": "synthetic",
+      "source": "data/archive/retail-combined/2025-03-17_jan-feb.html",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "4.0", "span": 2}, "right": {"origin": "independent-survey", "date": "2025-03-17", "period": "2025-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "4.04", "span": 2}}
+    },
+    {
+      "id": "unit-vs-thousands",
+      "split": "development",
+      "category": "incompatible-claims",
+      "expected": "incomparable",
+      "kind": "synthetic",
+      "source": "data/archive/retail-combined/2025-03-17_jan-feb.html",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-02", "measure": "auto-retail-value-growth", "scope": "nationwide", "unit": "cny-100m", "basis": "nominal-yoy", "definition": "above-designated-size", "value": "9601", "span": 2}, "right": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-02", "measure": "auto-retail-value-growth", "scope": "nationwide", "unit": "cny-thousand", "basis": "nominal-yoy", "definition": "above-designated-size", "value": "9601", "span": 2}}
+    },
+    {
+      "id": "different-origins-identical-decimals",
+      "split": "development",
+      "category": "incompatible-claims",
+      "expected": "agreement",
+      "kind": "synthetic",
+      "source": "data/archive/retail-combined/2025-03-17_jan-feb.html",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2025-03-17", "period": "2025-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "4.0", "span": 2}, "right": {"origin": "independent-survey", "date": "2025-03-17", "period": "2025-02", "measure": "retail-growth", "scope": "nationwide", "unit": "percent", "basis": "nominal-yoy", "definition": "all-retail", "value": "4.00", "span": 2}}
+    },
+    {
+      "id": "reissued-fiscal-table-revises-combined-value",
+      "split": "challenge",
+      "category": "revisions",
+      "expected": "revision",
+      "kind": "synthetic",
+      "source": {"path": "data/archive/fiscal/2026-02.html", "sha256": "7f0fd00b88f2aeb828a849e266bb2db89440408cd38d2568a9ffc8ceb52a1496", "locator": "National general public budget revenue, paragraph 12"},
+      "inputs": {"left": {"origin": "finance-ministry", "date": "2026-03-19", "period": "2026-02", "measure": "property-tax", "scope": "nationwide", "unit": "cny-100m", "basis": "ytd", "definition": "property-tax-receipts", "value": "831", "span": 2}, "right": {"origin": "finance-ministry", "date": "2026-03-23", "period": "2026-02", "measure": "property-tax", "scope": "nationwide", "unit": "cny-100m", "basis": "ytd", "definition": "property-tax-receipts", "value": "829", "span": 2}}
+    },
+    {
+      "id": "later-capture-of-same-october-cpi",
+      "split": "challenge",
+      "category": "revisions",
+      "expected": "duplicate",
+      "kind": "archive",
+      "source": [{"path": "data/archive/nbs-cpi/2026-11-13_2026年10月份居民消费价格同比上涨0-7.html", "sha256": "38c03eed85d485a07d5e2052449825ba20cffac52e945caee85524bf71199c6b", "locator": "ArticleTitle and PubDate metadata"}, {"path": "data/archive/nbs-cpi/2026-11-14_2026年10月份居民消费价格同比上涨0-7.html", "sha256": "38c03eed85d485a07d5e2052449825ba20cffac52e945caee85524bf71199c6b", "locator": "ArticleTitle and PubDate metadata"}],
+      "inputs": {"left": {"origin": "national-statistics", "date": "2026-11-09", "period": "2026-10", "measure": "consumer-price-growth", "scope": "nationwide", "unit": "percent", "basis": "price-index-yoy", "definition": "all-households", "value": "0.7", "span": 1}, "right": {"origin": "national-statistics", "date": "2026-11-09", "period": "2026-10", "measure": "consumer-price-growth", "scope": "nationwide", "unit": "percent", "basis": "price-index-yoy", "definition": "all-households", "value": "0.7", "span": 1}}
+    },
+    {
+      "id": "capture-time-is-insufficient-for-money-revision",
+      "split": "challenge",
+      "category": "revisions",
+      "expected": "unknown",
+      "kind": "archive",
+      "source": [{"path": "data/archive/pbc-money/2026-12-14_2026年11月金融统计数据报告.html", "sha256": "570f1b6bd5d3cb2eb5fc44c82fa1aace2a641996aabaf06a975d12573031ed42", "locator": "Broad money opening paragraph"}, {"path": "data/archive/dg/values_f3c0ae453a54424489af41de315ec592_20261224T165929012546Z.json", "sha256": "34539fa20d4e87806589463c38a658d71cb8b808de3b6bd264c3845ac0a35dae", "locator": "November 2026 value; snapshot timestamp only"}],
+      "inputs": {"left": {"origin": "central-bank", "date": "2026-12-14", "period": "2026-11", "measure": "broad-money-balance", "scope": "nationwide", "unit": "cny-100m", "basis": "month-end", "definition": "M2", "value": "3610400", "span": 1}, "right": {"origin": "data-catalog", "date": "", "period": "2026-11", "measure": "broad-money-balance", "scope": "nationwide", "unit": "cny-100m", "basis": "month-end", "definition": "M2", "value": "3610439.85", "span": 1}}
+    },
+    {
+      "id": "same-date-replaced-source-unresolved",
+      "split": "challenge",
+      "category": "revisions",
+      "expected": "review",
+      "kind": "synthetic",
+      "source": "data/archive/fiscal/2026-09.html",
+      "inputs": {"left": {"origin": "finance-ministry", "date": "2026-10-23", "period": "2026-09", "measure": "land-transfer-revenue", "scope": "nationwide", "unit": "cny-100m", "basis": "ytd", "definition": "government-fund-budget", "value": "1012", "span": 9}, "right": {"origin": "finance-ministry", "date": "2026-10-23", "period": "2026-09", "measure": "land-transfer-revenue", "scope": "nationwide", "unit": "cny-100m", "basis": "ytd", "definition": "government-fund-budget", "value": "1021", "span": 9}}
+    },
+    {
+      "id": "fiscal-combined-period-vs-first-quarter",
+      "split": "challenge",
+      "category": "combined-periods",
+      "expected": "incomparable",
+      "kind": "archive",
+      "source": [{"path": "data/archive/fiscal/2026-02.html", "sha256": "7f0fd00b88f2aeb828a849e266bb2db89440408cd38d2568a9ffc8ceb52a1496", "locator": "National general public budget revenue, paragraph 12"}, {"path": "data/archive/fiscal/2026-03.html", "sha256": "0c4652ea0de48d8d45491192a1ebdc28e860868ee347dd15ba719492c0fbce7e", "locator": "National general public budget revenue, paragraph 12"}],
+      "inputs": {"left": {"origin": "finance-ministry", "date": "2026-03-19", "period": "2026-02", "measure": "property-tax", "scope": "nationwide", "unit": "cny-100m", "basis": "ytd", "definition": "property-tax-receipts", "value": "831", "span": 2}, "right": {"origin": "finance-ministry", "date": "2026-04-24", "period": "2026-03", "measure": "property-tax", "scope": "nationwide", "unit": "cny-100m", "basis": "ytd", "definition": "property-tax-receipts", "value": "1297", "span": 3}}
+    },
+    {
+      "id": "quarter-versus-through-march",
+      "split": "challenge",
+      "category": "combined-periods",
+      "expected": "incomparable",
+      "kind": "synthetic",
+      "source": "2026 finance quarterly release template",
+      "inputs": {"left": {"origin": "finance-ministry", "date": "2026-10-23", "period": "2026-Q1", "measure": "land-transfer-revenue", "scope": "nationwide", "unit": "cny-100m", "basis": "ytd", "definition": "government-fund-budget", "value": "1012", "span": 3}, "right": {"origin": "finance-ministry", "date": "2026-10-23", "period": "2026-03", "measure": "land-transfer-revenue", "scope": "nationwide", "unit": "cny-100m", "basis": "ytd", "definition": "government-fund-budget", "value": "1012", "span": 3}}
+    },
+    {
+      "id": "missing-first-quarter-span",
+      "split": "challenge",
+      "category": "combined-periods",
+      "expected": "unknown",
+      "kind": "synthetic",
+      "source": "2026 finance quarterly release template",
+      "inputs": {"left": {"origin": "finance-ministry", "date": "2026-10-23", "period": "2026-Q1", "measure": "land-transfer-revenue", "scope": "nationwide", "unit": "cny-100m", "basis": "ytd", "definition": "government-fund-budget", "value": "1012", "span": 3}, "right": {"origin": "finance-ministry", "date": "2026-10-23", "period": "2026-09", "measure": "land-transfer-revenue", "scope": "nationwide", "unit": "cny-100m", "basis": "ytd", "definition": "government-fund-budget", "value": "1012"}}
+    },
+    {
+      "id": "combined-fiscal-release-copies",
+      "split": "challenge",
+      "category": "combined-periods",
+      "expected": "duplicate",
+      "kind": "synthetic",
+      "source": {"path": "data/archive/fiscal/2026-02.html", "sha256": "7f0fd00b88f2aeb828a849e266bb2db89440408cd38d2568a9ffc8ceb52a1496", "locator": "National general public budget revenue, paragraph 12"},
+      "inputs": {"left": {"origin": "finance-ministry", "date": "2026-03-19", "period": "2026-02", "measure": "property-tax", "scope": "nationwide", "unit": "cny-100m", "basis": "ytd", "definition": "property-tax-receipts", "value": "831", "span": 2}, "right": {"origin": "finance-ministry", "date": "2026-03-19", "period": "2026-02", "measure": "property-tax", "scope": "nationwide", "unit": "cny-100m", "basis": "ytd", "definition": "property-tax-receipts", "value": "831", "span": 2}}
+    },
+    {
+      "id": "no-evidence-before-press-deadline",
+      "split": "challenge",
+      "category": "missingness",
+      "expected": "unconfirmed",
+      "kind": "synthetic",
+      "source": "data/archive/nbs-cpi/2026-12-09_2026年11月份居民消费价格同比上涨0-6.html",
+      "inputs": {"expected": true, "observed": false}
+    },
+    {
+      "id": "connection-failed-with-no-notice",
+      "split": "challenge",
+      "category": "missingness",
+      "expected": "check_failed",
+      "kind": "synthetic",
+      "source": "data/archive/nbs-cpi/2026-12-09_2026年11月份居民消费价格同比上涨0-6.html",
+      "inputs": {"expected": true, "observed": false, "failed": true}
+    },
+    {
+      "id": "known-publication-with-acquisition-failure",
+      "split": "challenge",
+      "category": "missingness",
+      "expected": "collection_gap",
+      "kind": "synthetic",
+      "source": "data/archive/nbs-cpi/2026-12-09_2026年11月份居民消费价格同比上涨0-6.html",
+      "inputs": {"expected": true, "observed": false, "failed": true, "published": true}
+    },
+    {
+      "id": "late-recovered-cell-overrides-failed-check",
+      "split": "challenge",
+      "category": "missingness",
+      "expected": "present",
+      "kind": "synthetic",
+      "source": "data/archive/fiscal/2026-09.html",
+      "inputs": {"expected": true, "observed": true, "failed": true}
+    },
+    {
+      "id": "urban-and-rural-price-index",
+      "split": "challenge",
+      "category": "changed-definitions",
+      "expected": "incomparable",
+      "kind": "synthetic",
+      "source": "data/archive/nbs-cpi/2026-12-09_2026年11月份居民消费价格同比上涨0-6.html",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2026-12-09", "period": "2026-11", "measure": "consumer-price-growth", "scope": "urban", "unit": "percent", "basis": "price-index-yoy", "definition": "all-households", "value": "0.6", "span": 1}, "right": {"origin": "national-statistics", "date": "2026-12-09", "period": "2026-11", "measure": "consumer-price-growth", "scope": "rural", "unit": "percent", "basis": "price-index-yoy", "definition": "all-households", "value": "0.6", "span": 1}}
+    },
+    {
+      "id": "new-index-basket-same-label-and-value",
+      "split": "challenge",
+      "category": "changed-definitions",
+      "expected": "incomparable",
+      "kind": "synthetic",
+      "source": "data/archive/nbs-cpi/2026-12-09_2026年11月份居民消费价格同比上涨0-6.html",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2026-12-09", "period": "2026-11", "measure": "consumer-price-growth", "scope": "nationwide", "unit": "percent", "basis": "price-index-yoy", "definition": "all-households", "value": "0.6", "span": 1}, "right": {"origin": "national-statistics", "date": "2026-12-09", "period": "2026-11", "measure": "consumer-price-growth", "scope": "nationwide", "unit": "percent", "basis": "price-index-yoy", "definition": "rebased-consumption-basket", "value": "0.6", "span": 1}}
+    },
+    {
+      "id": "same-definition-different-collection-channel",
+      "split": "challenge",
+      "category": "changed-definitions",
+      "expected": "duplicate",
+      "kind": "synthetic",
+      "source": "data/archive/nbs-cpi/2026-12-09_2026年11月份居民消费价格同比上涨0-6.html",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2026-12-09", "period": "2026-11", "measure": "consumer-price-growth", "scope": "nationwide", "unit": "percent", "basis": "price-index-yoy", "definition": "all-households", "value": "0.6", "span": 1}, "right": {"origin": "national-statistics", "date": "2026-12-09", "period": "2026-11", "measure": "consumer-price-growth", "scope": "nationwide", "unit": "percent", "basis": "price-index-yoy", "definition": "all-households", "value": "0.6", "span": 1}}
+    },
+    {
+      "id": "basis-dropped-in-ingest",
+      "split": "challenge",
+      "category": "changed-definitions",
+      "expected": "unknown",
+      "kind": "synthetic",
+      "source": "data/archive/fiscal/2026-09.html",
+      "inputs": {"left": {"origin": "finance-ministry", "date": "2026-10-23", "period": "2026-09", "measure": "land-transfer-revenue", "scope": "nationwide", "unit": "cny-100m", "basis": "ytd", "definition": "government-fund-budget", "value": "1012", "span": 9}, "right": {"origin": "finance-ministry", "date": "2026-10-23", "period": "2026-09", "measure": "land-transfer-revenue", "scope": "nationwide", "unit": "cny-100m", "basis": "", "definition": "government-fund-budget", "value": "1012", "span": 9}}
+    },
+    {
+      "id": "same-producer-on-two-filing-venues",
+      "split": "challenge",
+      "category": "duplicate-lineage",
+      "expected": "duplicate",
+      "kind": "synthetic",
+      "source": "2026 dual-venue filing template",
+      "inputs": {"left": {"origin": "sample-issuer", "date": "2026-10-23", "period": "2026-Q3", "measure": "deliveries", "scope": "nationwide", "unit": "vehicles", "basis": "ytd", "definition": "consolidated", "value": "1012", "span": 3}, "right": {"origin": "sample-issuer", "date": "2026-10-23", "period": "2026-Q3", "measure": "deliveries", "scope": "nationwide", "unit": "vehicles", "basis": "ytd", "definition": "consolidated", "value": "1012", "span": 3}}
+    },
+    {
+      "id": "independent-same-text-different-producer",
+      "split": "challenge",
+      "category": "duplicate-lineage",
+      "expected": "agreement",
+      "kind": "synthetic",
+      "source": "data/archive/nbs-cpi/2026-12-09_2026年11月份居民消费价格同比上涨0-6.html",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2026-12-09", "period": "2026-11", "measure": "consumer-price-growth", "scope": "nationwide", "unit": "percent", "basis": "price-index-yoy", "definition": "all-households", "value": "0.6", "span": 1}, "right": {"origin": "independent-survey", "date": "2026-12-09", "period": "2026-11", "measure": "consumer-price-growth", "scope": "nationwide", "unit": "percent", "basis": "price-index-yoy", "definition": "all-households", "value": "0.6", "span": 1}}
+    },
+    {
+      "id": "different-period-in-reused-url",
+      "split": "challenge",
+      "category": "duplicate-lineage",
+      "expected": "incomparable",
+      "kind": "synthetic",
+      "source": "data/archive/nbs-cpi/2026-12-09_2026年11月份居民消费价格同比上涨0-6.html",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2026-12-09", "period": "2026-11", "measure": "consumer-price-growth", "scope": "nationwide", "unit": "percent", "basis": "price-index-yoy", "definition": "all-households", "value": "0.6", "span": 1}, "right": {"origin": "national-statistics", "date": "2026-12-09", "period": "2026-10", "measure": "consumer-price-growth", "scope": "nationwide", "unit": "percent", "basis": "price-index-yoy", "definition": "all-households", "value": "0.6", "span": 1}}
+    },
+    {
+      "id": "incomplete-origin-identity",
+      "split": "challenge",
+      "category": "duplicate-lineage",
+      "expected": "unknown",
+      "kind": "synthetic",
+      "source": "data/archive/fiscal/2026-09.html",
+      "inputs": {"left": {"origin": "finance-ministry", "date": "2026-10-23", "period": "2026-09", "measure": "land-transfer-revenue", "scope": "nationwide", "unit": "cny-100m", "basis": "ytd", "definition": "government-fund-budget", "value": "1012", "span": 9}, "right": {"date": "2026-10-23", "period": "2026-09", "measure": "land-transfer-revenue", "scope": "nationwide", "unit": "cny-100m", "basis": "ytd", "definition": "government-fund-budget", "value": "1012", "span": 9}}
+    },
+    {
+      "id": "precision-intervals-touch-at-negative-boundary",
+      "split": "challenge",
+      "category": "incompatible-claims",
+      "expected": "rounding",
+      "kind": "synthetic",
+      "source": "data/archive/nbs-cpi/2026-12-09_2026年11月份居民消费价格同比上涨0-6.html",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2026-12-09", "period": "2026-11", "measure": "consumer-price-growth", "scope": "nationwide", "unit": "percent", "basis": "price-index-yoy", "definition": "all-households", "value": "-0.5", "span": 1}, "right": {"origin": "independent-survey", "date": "2026-12-09", "period": "2026-11", "measure": "consumer-price-growth", "scope": "nationwide", "unit": "percent", "basis": "price-index-yoy", "definition": "all-households", "value": "-0.6", "span": 1}}
+    },
+    {
+      "id": "precision-intervals-separated-by-hundredth",
+      "split": "challenge",
+      "category": "incompatible-claims",
+      "expected": "review",
+      "kind": "synthetic",
+      "source": "data/archive/nbs-cpi/2026-12-09_2026年11月份居民消费价格同比上涨0-6.html",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2026-12-09", "period": "2026-11", "measure": "consumer-price-growth", "scope": "nationwide", "unit": "percent", "basis": "price-index-yoy", "definition": "all-households", "value": "0.54", "span": 1}, "right": {"origin": "independent-survey", "date": "2026-12-09", "period": "2026-11", "measure": "consumer-price-growth", "scope": "nationwide", "unit": "percent", "basis": "price-index-yoy", "definition": "all-households", "value": "0.56", "span": 1}}
+    },
+    {
+      "id": "multiplier-changed-in-attachment",
+      "split": "challenge",
+      "category": "incompatible-claims",
+      "expected": "incomparable",
+      "kind": "synthetic",
+      "source": "data/archive/fiscal/2026-09.html",
+      "inputs": {"left": {"origin": "finance-ministry", "date": "2026-10-23", "period": "2026-09", "measure": "land-transfer-revenue", "scope": "nationwide", "unit": "cny-100m", "basis": "ytd", "definition": "government-fund-budget", "value": "1012", "span": 9}, "right": {"origin": "finance-ministry", "date": "2026-10-23", "period": "2026-09", "measure": "land-transfer-revenue", "scope": "nationwide", "unit": "cny-10k", "basis": "ytd", "definition": "government-fund-budget", "value": "10120000", "span": 9}}
+    },
+    {
+      "id": "nonfinite-measurement",
+      "split": "challenge",
+      "category": "incompatible-claims",
+      "expected": "unknown",
+      "kind": "synthetic",
+      "source": "data/archive/nbs-cpi/2026-12-09_2026年11月份居民消费价格同比上涨0-6.html",
+      "inputs": {"left": {"origin": "national-statistics", "date": "2026-12-09", "period": "2026-11", "measure": "consumer-price-growth", "scope": "nationwide", "unit": "percent", "basis": "price-index-yoy", "definition": "all-households", "value": "0.6", "span": 1}, "right": {"origin": "independent-survey", "date": "2026-12-09", "period": "2026-11", "measure": "consumer-price-growth", "scope": "nationwide", "unit": "percent", "basis": "price-index-yoy", "definition": "all-households", "value": "NaN", "span": 1}}
+    }
+  ]
+}

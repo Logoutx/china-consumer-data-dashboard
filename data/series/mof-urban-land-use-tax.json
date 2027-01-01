@@ -91,6 +91,7 @@
     {"period": "2023-06", "ytd": 1169.0, "ytd_yoy": -4.9, "src": "natdata:monthly"},
     {"period": "2023-07", "ytd": 1405.0, "ytd_yoy": -4.0, "src": "natdata:monthly"},
     {"period": "2023-08", "ytd": 1442.0, "ytd_yoy": -3.7, "src": "legacy:2023-08"},
+    {"period": "2023-09", "ytd": 1547.0, "ytd_yoy": -3.1, "src": "mof:fiscal:2023-09"},
     {"period": "2023-10", "ytd": 1873.0, "ytd_yoy": -1.5, "src": "legacy:2023-10"},
     {"period": "2023-11", "ytd": 2028.0, "ytd_yoy": -0.4, "src": "legacy:2023-11"},
     {"period": "2023-12", "ytd": 2213.0, "ytd_yoy": -0.6, "src": "legacy:2023-12"},

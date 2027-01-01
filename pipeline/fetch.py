@@ -10,13 +10,13 @@
   a Latin-1-family guess and every CJK byte comes out garbled. utf-8 is the correct
   encoding for all known sources here (NBS, PBoC), so we force it unconditionally
   rather than trust the sniffed guess.
-- Archives every fetched page verbatim to data/archive/<source>/<date>_<slug>.html
-  *before* any parsing happens, so the audit gate can always re-verify a built value
-  against exactly what was downloaded (DATA-CONTRACT §8).
+- Preserves original response bytes and capture metadata before parsing, and
+  writes decoded UTF-8 HTML for existing parsers and audit tooling.
 """
 from __future__ import annotations
 
 import random
+import hashlib
 import re
 import time
 import unicodedata
@@ -27,6 +27,8 @@ from typing import Optional
 from urllib.parse import urlparse
 
 import requests
+
+from pipeline.captures import save_capture
 
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
@@ -61,6 +63,9 @@ class FetchResult:
     encoding: str
     fetched_at: str
     archive_path: Optional[Path] = None
+    body: bytes | None = None
+    final_url: str | None = None
+    capture_path: Optional[Path] = None
 
 
 def _is_cn_host(url: str) -> bool:
@@ -106,6 +111,8 @@ def fetch(url: str, *, session: requests.Session | None = None, extra_headers: d
                 text=response.text,
                 encoding=response.encoding or "utf-8",
                 fetched_at=datetime.now(timezone.utc).isoformat(),
+                body=getattr(response, "content", None),
+                final_url=getattr(response, "url", None) or url,
             )
         except FetchError:
             raise
@@ -131,20 +138,36 @@ def fetch_and_archive(
     slug: str,
     session: requests.Session | None = None,
 ) -> FetchResult:
-    """Fetch url and write the verbatim response body to
-    data/archive/<source>/<date>_<slug>.html before returning.
+    """Preserve original response bytes before returning decoded HTML to parsers.
 
-    This is the only sanctioned way to bring a release page into the pipeline --
-    a parser should never run against a page that bypassed archiving, or the audit
-    gate loses its ability to re-verify "what the release page actually said."
-    Re-fetching the same release should be byte-stable except for `fetched_at`
-    (DATA-CONTRACT §8); this function does not attempt de-duplication itself --
-    that is the runner's job, since only the runner knows whether a release was
-    already ingested.
+    The legacy HTML path contains UTF-8 text. Changed content gets a stable
+    hash suffix rather than overwriting the first same-day page.
     """
+    if not source or source in {".", ".."} or Path(source).name != source or "\\" in source:
+        raise ValueError("unsafe archive source")
     result = fetch(url, session=session)
+    # Real requests responses always supply bytes; the fallback keeps lightweight
+    # existing test doubles and callers compatible.
+    body = result.body if result.body is not None else result.text.encode("utf-8")
+    result.capture_path = save_capture(
+        ARCHIVE_ROOT, body=body, requested_url=result.url,
+        final_url=result.final_url or result.url, fetched_at=result.fetched_at,
+        encoding=result.encoding, status=result.status_code,
+    )
     path = archive_path_for(source, slug)
+    content = result.text.encode("utf-8")
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(result.text, encoding="utf-8")
+    try:
+        with path.open("xb") as file:
+            file.write(content)
+    except FileExistsError:
+        if path.read_bytes() != content:
+            path = path.with_name(f"{path.stem}_{hashlib.sha256(content).hexdigest()}{path.suffix}")
+            try:
+                with path.open("xb") as file:
+                    file.write(content)
+            except FileExistsError:
+                if path.read_bytes() != content:
+                    raise ValueError("legacy archive collision or corruption")
     result.archive_path = path
     return result

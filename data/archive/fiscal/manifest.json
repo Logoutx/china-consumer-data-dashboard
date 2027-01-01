@@ -124,5 +124,13 @@
     "url": "https://gks.mof.gov.cn/tongjishuju/202612/t20261218_4006919.htm",
     "file": "2026-11.html",
     "sha256": "47cf76b3cf3c1708ed4c8cafd486160fa38945db25abbf26e1971b7d2efaa7a0"
+  },
+  {
+    "period": "2023-09",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202310/t20231024_3912883.htm",
+    "file": "2023-09.html",
+    "sha256": "8886cfc400e5006b857c0384c6687c80f12483d48a497535bfc1a2c532052fd0",
+    "published_at": "2023-10-24 15:57:00",
+    "publication_timezone": "Asia/Shanghai"
   }
 ]

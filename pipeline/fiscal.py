@@ -35,7 +35,7 @@ def parse_release(raw, period):
         result[key] = (float(value), float(change) * (-1 if direction == '下降' else 1))
     return result
 
-def ingest(root):
+def ingest(root, *, historical_periods=frozenset()):
     archive = root / 'data/archive/fiscal'
     manifest = json.loads((archive / 'manifest.json').read_text())
     files = {key: root / f'data/series/{key}.json' for key in (*FIELDS, 'mof-real-estate-tax-total')}
@@ -52,18 +52,27 @@ def ingest(root):
             obs = docs[key]['observations']; existing = next((o for o in obs if o['period'] == period), None)
             if existing is not None and any(existing.get(field) != value for field, value in row.items() if field not in ('src',)): raise ValueError(f'{period}: existing {key} differs')
             if existing is None:
-                if period <= obs[-1]['period']: raise ValueError(f'{period}: non-append series')
-                obs.append(row); additions[key].append(row)
+                if period not in historical_periods and period <= obs[-1]['period']: raise ValueError(f'{period}: non-append series')
+                obs.append(row); obs.sort(key=lambda o: o['period']); additions[key].append(row)
     # Stage all changes in memory before touching any file; preserve historical formatting.
-    latest_url = manifest[-1]['url']
+    latest_url = max(manifest, key=lambda record: record['period'])['url']
     for key, rows in additions.items():
         old_url = docs[key]['source']['url']
         texts[key] = texts[key].replace(json.dumps(old_url), json.dumps(latest_url), 1)
         if not rows: continue
         old = texts[key]; match = re.search(r'(\n\s*\],\n\s*"revisions")', old)
         if not match: raise ValueError(f'{key}: unexpected file layout')
-        serialized = ''.join(',\n    ' + json.dumps(row, ensure_ascii=False) for row in rows)
-        texts[key] = old[:match.start()] + serialized + old[match.start():]
+        for row in sorted(rows, key=lambda row: row['period']):
+            serialized = json.dumps(row, ensure_ascii=False)
+            # Locate the first later observation, preserving all existing row bytes.
+            candidates = list(re.finditer(r'(?m)^(\s*)\{"period": "(\d{4}-\d{2})"', old))
+            target = next ( (m for m in candidates if m.group(2) > row['period']), None )
+            if target:
+                old = old[:target.start()] + target.group(1) + serialized + ',\n' + old[target.start():]
+            else:
+                end = re.search(r'(\n\s*\],\n\s*"revisions")', old)
+                old = old[:end.start()] + ',\n    ' + serialized + old[end.start():]
+        texts[key] = old
         json.loads(texts[key])
     for key in files:
         if files[key].read_text() != texts[key]: files[key].write_text(texts[key], encoding='utf-8')

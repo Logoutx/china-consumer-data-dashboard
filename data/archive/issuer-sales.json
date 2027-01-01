@@ -1,0 +1,146 @@
+[
+  {
+    "quarter": "2024-Q1",
+    "venue": "HKEX",
+    "amount": 626263,
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0401/2024040100495_c.pdf",
+    "locator": "第 1 页，新能源汽车行，销量“本年累计”列，单位为辆",
+    "status": "verified",
+    "sha256": "79cc9c21d761fff65f27d2c58f53082993002fd4d626133ef01df539f1119194"
+  },
+  {
+    "quarter": "2024-Q2",
+    "venue": "HKEX",
+    "amount": 1612983,
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0701/2024070100316_c.pdf",
+    "locator": "第 1 页，新能源汽车行，销量“本年累计”列，单位为辆",
+    "status": "verified",
+    "sha256": "8c019c5ae42829b713711536de692c523111c2476e094eb1b22264ff08092868"
+  },
+  {
+    "quarter": "2024-Q3",
+    "venue": "HKEX",
+    "amount": 2747875,
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1001/2024100100030_c.pdf",
+    "locator": "第 1 页，新能源汽车行，销量“本年累计”列，单位为辆",
+    "status": "verified",
+    "sha256": "2072d375b1404d0a8f9958aef7f7f75d46ce28241ca99e7566dccd6e8b9b3934"
+  },
+  {
+    "quarter": "2024-Q4",
+    "venue": "HKEX",
+    "amount": 4272145,
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0101/2025010100080_c.pdf",
+    "locator": "第 1 页，新能源汽车行，销量“本年累计”列，单位为辆",
+    "status": "verified",
+    "sha256": "06d696a8ce0509e5d2c050b364ca5b06d0caf366dcd18a5b779258a808d52b38"
+  },
+  {
+    "quarter": "2025-Q1",
+    "venue": "HKEX",
+    "amount": 1000804,
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0401/2025040103046_c.pdf",
+    "locator": "第 1 页，新能源汽车行，销量“本年累计”列，单位为辆",
+    "status": "verified",
+    "sha256": "27a6eafa3ecf7715b504d0568eb87d56d49b59d30281b8932c3c4e35e18a4ad4"
+  },
+  {
+    "quarter": "2025-Q2",
+    "venue": "HKEX",
+    "amount": 2145954,
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0701/2025070100133_c.pdf",
+    "locator": "第 1 页，新能源汽车行，销量“本年累计”列，单位为辆",
+    "status": "verified",
+    "sha256": "8165b1cc7cb9680298ed4093193a55c488f1e4cdeb7161b2d53f76cfeb0cb6cc"
+  },
+  {
+    "quarter": "2025-Q3",
+    "venue": "HKEX",
+    "amount": 3260146,
+    "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/1001/2025100100080_c.pdf",
+    "locator": "第 1 页，新能源汽车行，销量“本年累计”列，单位为辆",
+    "status": "verified",
+    "sha256": "d5f94593776c216248802ac7308fd5a0db0223a2943371026d6caa73a296fd3d"
+  },
+  {
+    "quarter": "2025-Q4",
+    "venue": "HKEX",
+    "amount": 4602436,
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0101/2026010100424_c.pdf",
+    "locator": "第 1 页，新能源汽车行，销量“本年累计”列，单位为辆",
+    "status": "verified",
+    "sha256": "cce1c0b91d5997686a8464b4c2b687e2cb6bfbbd172aa46eb0b62188ec02844c"
+  },
+  {
+    "quarter": "2024-Q1",
+    "venue": "SZSE",
+    "amount": 626263,
+    "url": "https://static.cninfo.com.cn/finalpage/2024-04-02/1219491915.PDF",
+    "locator": "第 1 页，新能源汽车行，销量“本年累计”列，单位为辆",
+    "status": "verified",
+    "sha256": "6078a3dd2f6eaceccded6c113cc3f8a47facd78435107385ad12df12117fb6d8"
+  },
+  {
+    "quarter": "2024-Q2",
+    "venue": "SZSE",
+    "amount": 1612983,
+    "url": "https://static.cninfo.com.cn/finalpage/2024-07-02/1220512819.PDF",
+    "locator": "第 1 页，新能源汽车行，销量“本年累计”列，单位为辆",
+    "status": "verified",
+    "sha256": "cd41d53259db10947381b5dda4dd894d8f047006f3ccd5f0d9873849c67fb168"
+  },
+  {
+    "quarter": "2024-Q3",
+    "venue": "SZSE",
+    "amount": 2747875,
+    "url": "https://static.cninfo.com.cn/finalpage/2024-10-08/1221336622.PDF",
+    "locator": "第 1 页，新能源汽车行，销量“本年累计”列，单位为辆",
+    "status": "verified",
+    "sha256": "1d068ee11961c23aabca7172d6b4b72a7aaa8f88a9193b3ef45716669defbbb7"
+  },
+  {
+    "quarter": "2024-Q4",
+    "venue": "SZSE",
+    "amount": 4272145,
+    "url": "https://static.cninfo.com.cn/finalpage/2025-01-02/1222201503.pdf",
+    "locator": "第 1 页，新能源汽车行，销量“本年累计”列，单位为辆",
+    "status": "verified",
+    "sha256": "c1e05750ac0e6a375399ad196b9103e498a7936696f7c9e7c457c4947128270b"
+  },
+  {
+    "quarter": "2025-Q1",
+    "venue": "SZSE",
+    "amount": 1000804,
+    "url": "https://static.cninfo.com.cn/finalpage/2025-04-02/1222982953.PDF",
+    "locator": "第 1 页，新能源汽车行，销量“本年累计”列，单位为辆",
+    "status": "verified",
+    "sha256": "0835b0b176a9bf5b3464b315e8aafb078906a1f083c0d73f7c228a5a4e5023f7"
+  },
+  {
+    "quarter": "2025-Q2",
+    "venue": "SZSE",
+    "amount": 2145954,
+    "url": "https://static.cninfo.com.cn/finalpage/2025-07-02/1224058406.PDF",
+    "locator": "第 1 页，新能源汽车行，销量“本年累计”列，单位为辆",
+    "status": "verified",
+    "sha256": "900cfa21d46ce1fbf6dd6c6c4dd280bd0d4d7a8806ef76c2478ac8262a2145fc"
+  },
+  {
+    "quarter": "2025-Q3",
+    "venue": "SZSE",
+    "amount": 3260146,
+    "url": "https://static.cninfo.com.cn/finalpage/2025-10-09/1224697528.PDF",
+    "locator": "第 1 页，新能源汽车行，销量“本年累计”列，单位为辆",
+    "status": "verified",
+    "sha256": "b9ddfb04903283ad2901a7c4511b6d89034725d438da5a30a935326926f891f5"
+  },
+  {
+    "quarter": "2025-Q4",
+    "venue": "SZSE",
+    "amount": 4602436,
+    "url": "https://static.cninfo.com.cn/finalpage/2026-01-05/1224917258.pdf",
+    "locator": "第 1 页，新能源汽车行，销量“本年累计”列，单位为辆",
+    "status": "verified",
+    "sha256": "efa8a9b6c8c07fd42b5885cba3a03829b40f886c46eac2b09e9ea0e1d8d663eb"
+  }
+]

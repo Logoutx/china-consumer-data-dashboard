@@ -1,0 +1,138 @@
+[
+  {
+    "quarter": "2024-Q1",
+    "venue": "SEC",
+    "amount": 30053,
+    "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465924041389/tm2410311d1_ex99-1.htm",
+    "locator": "6-K 附件 99.1，交付更新摘要及正文季度交付段",
+    "status": "verified"
+  },
+  {
+    "quarter": "2024-Q1",
+    "venue": "HKEX",
+    "amount": 30053,
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0401/2024040100481_c.pdf",
+    "locator": "第 1 页，交付更新摘要及正文季度交付段",
+    "status": "verified",
+    "sha256": "5abc1995ddb6b3394ade9381494be1db58deee9b274f8feeb44978c8ce60cd01"
+  },
+  {
+    "quarter": "2024-Q2",
+    "venue": "SEC",
+    "amount": 57373,
+    "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465924076523/tm2418624d1_ex99-1.htm",
+    "locator": "6-K 附件 99.1，交付更新摘要及正文季度交付段",
+    "status": "verified"
+  },
+  {
+    "quarter": "2024-Q2",
+    "venue": "HKEX",
+    "amount": 57373,
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0701/2024070100042_c.pdf",
+    "locator": "第 1 页，交付更新摘要及正文季度交付段",
+    "status": "verified",
+    "sha256": "a31e0588f9db6bf88ee539dba3d28d1de871f7ef7f48c07915885306d48a077a"
+  },
+  {
+    "quarter": "2024-Q3",
+    "venue": "SEC",
+    "amount": 61855,
+    "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465924104537/tm2425206d1_ex99-1.htm",
+    "locator": "6-K 附件 99.1，交付更新摘要及正文季度交付段",
+    "status": "verified"
+  },
+  {
+    "quarter": "2024-Q3",
+    "venue": "HKEX",
+    "amount": 61855,
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1001/2024100100048_c.pdf",
+    "locator": "第 1 页，交付更新摘要及正文季度交付段",
+    "status": "verified",
+    "sha256": "5539a98576ab15fd605686962533282450818c49c6f605305cd1fe6da0138f69"
+  },
+  {
+    "quarter": "2024-Q4",
+    "venue": "SEC",
+    "amount": 72689,
+    "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465925000053/tm251423d1_ex99-1.htm",
+    "locator": "6-K 附件 99.1，交付更新摘要及正文季度交付段",
+    "status": "verified"
+  },
+  {
+    "quarter": "2024-Q4",
+    "venue": "HKEX",
+    "amount": 72689,
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0101/2025010100044_c.pdf",
+    "locator": "第 1 页，交付更新摘要及正文季度交付段",
+    "status": "verified",
+    "sha256": "cced04406e41a4e24cee5b48ef2919d1a8cc86d944aa1141c8238c35253059db"
+  },
+  {
+    "quarter": "2025-Q1",
+    "venue": "SEC",
+    "amount": 42094,
+    "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465925030200/tm2511055d1_ex99-1.htm",
+    "locator": "6-K 附件 99.1，交付更新摘要及正文季度交付段",
+    "status": "verified"
+  },
+  {
+    "quarter": "2025-Q1",
+    "venue": "HKEX",
+    "amount": 42094,
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0401/2025040103132_c.pdf",
+    "locator": "第 1 页，交付更新摘要及正文季度交付段",
+    "status": "verified",
+    "sha256": "813c35ecfca890c54b48061d378738315b27ee06544df7bd769be6d158593535"
+  },
+  {
+    "quarter": "2025-Q2",
+    "venue": "SEC",
+    "amount": 72056,
+    "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465925064387/tm2519567d1_ex99-1.htm",
+    "locator": "6-K 附件 99.1，交付更新摘要及正文季度交付段",
+    "status": "verified"
+  },
+  {
+    "quarter": "2025-Q2",
+    "venue": "HKEX",
+    "amount": 72056,
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0701/2025070100022_c.pdf",
+    "locator": "第 1 页，交付更新摘要及正文季度交付段",
+    "status": "verified",
+    "sha256": "8c860196dabe8768c1d42fbf964ae79bb454616201c1379fcbd7dc5bc4f6aa0f"
+  },
+  {
+    "quarter": "2025-Q3",
+    "venue": "SEC",
+    "amount": 87071,
+    "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465925095244/tm2527570d1_ex99-1.htm",
+    "locator": "6-K 附件 99.1，交付更新摘要及正文季度交付段",
+    "status": "verified"
+  },
+  {
+    "quarter": "2025-Q3",
+    "venue": "HKEX",
+    "amount": 87071,
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1001/2025100100010_c.pdf",
+    "locator": "第 1 页，交付更新摘要及正文季度交付段",
+    "status": "verified",
+    "sha256": "fca464fd0d9c36b8a7569ec87b2c21cd58a23aed7aa529375af2a951e1f118c2"
+  },
+  {
+    "quarter": "2025-Q4",
+    "venue": "SEC",
+    "amount": 124807,
+    "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465926000199/tm261708d1_ex99-1.htm",
+    "locator": "6-K 附件 99.1，交付更新摘要及正文季度交付段",
+    "status": "verified"
+  },
+  {
+    "quarter": "2025-Q4",
+    "venue": "HKEX",
+    "amount": 124807,
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0101/2026010100040_c.pdf",
+    "locator": "第 1 页，交付更新摘要及正文季度交付段",
+    "status": "verified",
+    "sha256": "93d6dcf219f26d7a0b6dc233a62d394391399e71f03c3e05d485a19437cda27f"
+  }
+]

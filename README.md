@@ -1,8 +1,10 @@
 # 中国消费追踪
 
-[打开看板](https://www.techdrafts.com/china-consumer-data-dashboard/) · [指标库](https://www.techdrafts.com/china-consumer-data-dashboard/#library) · [70 城房价](https://www.techdrafts.com/china-consumer-data-dashboard/#cities) · [数据说明](https://www.techdrafts.com/china-consumer-data-dashboard/#methods)
+[打开看板](https://www.techdrafts.com/china-consumer-data-dashboard/) · [发布档案](https://www.techdrafts.com/china-consumer-data-dashboard/#archive) · [指标库](https://www.techdrafts.com/china-consumer-data-dashboard/#library) · [70 城房价](https://www.techdrafts.com/china-consumer-data-dashboard/#cities) · [数据说明](https://www.techdrafts.com/china-consumer-data-dashboard/#methods)
 
 看板按报告期追踪中国消费。首页并列显示社零总额与除汽车以外的零售增速，提供城乡、商品、餐饮和 16 类限额以上商品的明细。指标库还可查居民收支、物价、就业、房地产、货币、宏观经济与快递。每个指标可选有数据的口径、查看原值并下载 CSV。网址保留选择。
+
+[发布档案](docs/ARCHIVE.md) 可按统计月份和发布日期查看社零季调环比的历次修订，查阅停发说明、缺期与口径调整，核对汽车行业数据和上市公司两地披露。可下载 [SQLite 数据库](https://www.techdrafts.com/china-consumer-data-dashboard/edition.sqlite) 与 [修订明细](https://www.techdrafts.com/china-consumer-data-dashboard/vintages.csv)。
 
 ## 构建和验证
 
@@ -15,6 +17,8 @@ python -m pipeline.build --out site-data
 python -m pipeline.audit --site-data site-data --offline --report-dir audit_reports
 python -m pipeline.dashboard
 python tools/check_tracker.py
+python -m pipeline.edition verify _site
+python tools/check_archive.py
 ```
 
 浏览器测试使用本机安装的 Chrome。发布流程先核查源数据和中间结果，再对实际发布的 HTML 做交互测试。只有 `_site/` 进入 Pages。数据文件、抓取程序和测试留在仓库。

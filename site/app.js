@@ -84,7 +84,7 @@ function home() {
       <article class="primary"><div class="titleRow"><h2>社零增速</h2>${ranges()}</div>
         <div class="readings">${items.map(it=>reading(it,t)).join('')}</div>
         ${chart(items)}
-        <div class="meta"><span>${external(source(headline,r.p),'国家统计局')}　1-2 月合并发布</span>${toolButtons()}</div>
+        <div class="meta"><span>${external(source(headline,r.p),'国家统计局')}　1-2 月合并发布</span><a class="external" href="#archive">追踪环比修订 →</a>${toolButtons()}</div>
       </article>
       <aside><div class="titleRow"><h2>零售分项</h2><small>近两年 · ${ytd()?'累计':'当期'}同比</small></div>
        <a class="total" href="${link(headline,amount,{end:r.p})}"><span>${ytd()?'年初至本期':'当期'}社零总额</span><strong>${number(r[amount],0)} <em>亿元</em></strong></a>
@@ -210,7 +210,7 @@ function methods(){
 function render(){
   const [page,q]=location.hash.slice(1).split('?')
   const old=route, prev=args
-  route=['library','detail','cities','methods'].includes(page)?page:'home'
+  route=['library','detail','cities','methods','archive'].includes(page)?page:'home'
   args=new URLSearchParams(q)
   plot=download=clickRow=null
   hideTip()
@@ -218,7 +218,7 @@ function render(){
     const selected=el.hash==='#'+(route==='detail'?'library':route)
     if(selected)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')
   })
-  ;({home,library,detail,cities,methods})[route]()
+  ;({home,library,detail,cities,methods,archive})[route]()
   document.title=main.querySelector('h1').textContent+' · 中国消费追踪'
   if(old!==route||prev?.get('city')!==val('city'))window.scrollTo(0,0)
   plot?.()
@@ -227,7 +227,8 @@ function render(){
 }
 main.addEventListener('change',event=>{
   const el=event.target
-  if(el.tagName==='SELECT')change({[el.dataset.key]:el.value,...(el.dataset.key==='field'?{end:null}:{}),search:null})
+  if(el.matches('input[data-key=asof]'))change({asof:el.value||null,release:null,ref:main.querySelector('select[data-key=ref]')?.value||val('ref')})
+  if(el.tagName==='SELECT')change({[el.dataset.key]:el.value,...(el.dataset.key==='field'?{end:null}:{}),...(el.dataset.key==='ref'?{release:null}:{}),search:null})
 })
 main.addEventListener('click',event=>{
   const b=event.target.closest('button')

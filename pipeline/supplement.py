@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 import fcntl
 import hashlib
 import json
@@ -24,6 +24,7 @@ from urllib3.util.retry import Retry
 
 from pipeline import combined, fiscal, households, housing, loans
 from pipeline.fetch import DEFAULT_HEADERS
+from pipeline.captures import save_capture
 from pipeline.reconcile import dump_series, read, update
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -103,7 +104,8 @@ def _official_url(url: str, host: str) -> bool:
         return False
 
 
-def _get(session: requests.Session, url: str, host: str, allowed_paths: str) -> bytes:
+def _get(session: requests.Session, url: str, host: str, allowed_paths: str, *, capture_root: Path | None = None) -> bytes:
+    requested_url = url
     # Check any redirect before sending a request to its destination.
     for _ in range(4):
         if not _official_url(url, host) or re.fullmatch(allowed_paths, urlsplit(url).path) is None:
@@ -115,6 +117,11 @@ def _get(session: requests.Session, url: str, host: str, allowed_paths: str) -> 
         response.raise_for_status()
         if response.status_code != 200:
             raise ValueError(f"unexpected HTTP {response.status_code}: {url}")
+        if capture_root is not None:
+            save_capture(capture_root, body=response.content, requested_url=requested_url,
+                         final_url=url, fetched_at=datetime.now(timezone.utc).isoformat(),
+                         encoding=getattr(response, "encoding", None) or "utf-8",
+                         status=response.status_code)
         return response.content
     raise ValueError(f"too many redirects: {url}")
 
@@ -311,7 +318,8 @@ def refresh(root: Path, session: requests.Session, *, apply: bool = True) -> lis
                         (stage / PANEL.parent).mkdir()
                         shutil.copy2(root / PANEL, stage / PANEL)
                 source = by_host[urlsplit(release.url).hostname]
-                raw = _get(session, release.url, source.host, source.article_path)
+                raw = _get(session, release.url, source.host, source.article_path,
+                           capture_root=(root / ARCHIVE) if apply else None)
                 groups[group].append((release, _archive(stage, release, raw)))
             for group, new_releases in groups.items():
                 _import_group(stage, group, new_releases)

@@ -90,6 +90,7 @@
     {"period": "2023-06", "ytd": 10134.0, "src": "derived:sum:2023-06"},
     {"period": "2023-07", "ytd": 11725.0, "src": "derived:sum:2023-07"},
     {"period": "2023-08", "ytd": 12722.0, "src": "derived:sum:2023-08"},
+    {"period": "2023-09", "ytd": 13862.0, "src": "derived:sum:2023-09"},
     {"period": "2023-10", "ytd": 15735.0, "src": "derived:sum:2023-10"},
     {"period": "2023-11", "ytd": 16946.0, "src": "derived:sum:2023-11"},
     {"period": "2023-12", "ytd": 18538.0, "src": "derived:sum:2023-12"},

@@ -6,6 +6,7 @@ import pytest
 import requests
 
 from pipeline import supplement
+from pipeline.captures import read_capture
 
 
 @dataclass
@@ -137,7 +138,13 @@ def test_invalid_release_leaves_all_groups_unchanged(repo, release_responses):
     with pytest.raises(ValueError):
         supplement.refresh(repo, Session(release_responses))
 
-    assert snapshot(repo) == before
+    after = snapshot(repo)
+    added = set(after) - set(before)
+    assert added and all(str(path).startswith("data/archive/captures/") for path in added)
+    assert all(after[path] == body for path, body in before.items())
+    records = list((repo / ARCHIVE / "captures/records").glob("*.json"))
+    bodies = [read_capture(repo / ARCHIVE, f"records/{record.name}") for record in records]
+    assert invalid.encode() in bodies
 
 
 def test_reject_redirect_before_contacting_foreign_origin(release_responses):
@@ -170,3 +177,17 @@ def test_optional_pagination_failure_preserves_discovery(release_responses):
         releases = supplement.discover(Session(release_responses), dict.fromkeys(supplement.GROUP_SERIES, ""))
 
     assert len(releases) == 5
+
+
+def test_release_redirect_captures_final_url(repo, release_responses):
+    import json
+    url = next(url for url in release_responses if "2027012810123456789" in url)
+    target = url.replace("2027012810123456789", "2027012810123456788")
+    original = release_responses[url]
+    release_responses[url] = Response(b"", 302, {"Location": target})
+    release_responses[target] = original
+    supplement.refresh(repo, Session(release_responses))
+    records = [json.loads(p.read_text()) for p in (repo / ARCHIVE / "captures/records").glob("*.json")]
+    match = next(r for r in records if r["requested_url"] == url)
+    assert match["final_url"] == target
+    assert len(records) == 5

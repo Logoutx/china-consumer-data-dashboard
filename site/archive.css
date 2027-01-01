@@ -1,0 +1,69 @@
+.ar-head,.ar-controls,.ar-heading,.ar-heading label,.ar-layout label,.ar-controls label{display:flex;align-items:center;gap:14px}
+.ar-head{padding:28px 0 20px;align-items:baseline}
+.ar-head span{color:var(--blue);font:700 12px var(--mono);letter-spacing:.08em}
+.ar-tabs{border-bottom:2px solid var(--ink)}
+.ar-tabs button{padding:11px 20px;font-size:15px;white-space:nowrap}
+.ar-tabs button[aria-pressed=true]{background:var(--blue);color:white}
+.ar-controls{flex-wrap:wrap;padding:14px 0 25px;font-size:13px}
+.ar-controls input{padding:6px;font:14px var(--mono);min-height:34px}
+.ar-controls button{color:var(--blue)}
+.ar-controls [data-action]{margin-left:auto}
+.ar-heading{justify-content:space-between}
+.ar-heading label,.ar-layout label{font-size:13px;font-weight:600;white-space:nowrap}
+.ar-heading p,.ar-layout p,.ar-note p,.ar-edits p{color:var(--muted);font-size:14px;margin-top:6px;line-height:1.65}
+.ar-heading select{max-width:min(100%,430px)}
+.ar-metrics{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--edge);margin:20px 0 26px}
+.ar-metrics>div{padding:14px 24px}
+.ar-metrics>div:first-child{padding-left:0}
+.ar-metrics>div+div{border-left:1px solid var(--edge)}
+.ar-metrics small{display:block}
+.ar-metrics strong,.ar-cards strong{display:block;font:630 36px/1.2 Archivo,sans-serif;letter-spacing:-.025em;color:var(--blue);margin:3px 0}
+.ar-metrics .ar-orange{color:#bc4513}
+.ar-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(285px,1fr);gap:4%}
+.ar-chart{width:100%;display:block;margin-top:8px;max-height:236px}
+.ar-chart text{font:12px var(--mono);fill:var(--muted)}
+.ar-chart .chosen{font-weight:700;fill:#bc4513}
+.ar-chart a:hover circle:last-of-type,.ar-chart a:focus circle:last-of-type{stroke:var(--orange);stroke-width:4}
+.ar-note{border-top:3px solid var(--orange);padding-top:12px;font-size:14px}
+.ar-note p{margin:12px 0}
+.ar-table-title{border-top:2px solid var(--ink);padding-top:18px;margin-top:32px}
+.ar-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin:24px 0 32px}
+.ar-cards article{border-top:2px solid var(--blue);padding-top:12px}
+.ar-cards h3{margin:8px 0}
+.ar-cards p{margin:10px 0;color:var(--muted);line-height:1.65}
+.ar-cards blockquote{margin:10px 0;border-left:3px solid var(--orange);padding-left:12px}
+.ar-cards a{display:inline-block;font-size:14px;margin-right:10px}
+.ar-edits{max-width:none;margin-block:18px;padding-block:14px;border-block:1px solid var(--edge)}
+.ar-edits summary{color:var(--blue);font-weight:600}
+@media(max-width:960px){
+  .ar-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ar-chart .other{display:none}
+  .ar-chart text{font-size:20px}
+}
+@media(max-width:760px){
+  .ar-head{padding:18px 0 14px}
+  .ar-tabs .tabs{gap:0}
+  .ar-tabs button{padding:11px 0;flex:1;justify-content:center;font-size:13px}
+  .ar-heading{align-items:start;flex-direction:column;gap:10px}
+  .ar-heading label,.ar-layout label,.ar-controls label{gap:7px}
+  .ar-heading select,.ar-layout select{padding-block:7px}
+  .ar-heading label{max-width:100%}
+  .ar-metrics{margin:14px 0 20px;grid-template-columns:1.1fr 1fr .8fr}
+  .ar-metrics strong{font-size:clamp(21px,6.4vw,30px)}
+  .ar-metrics>div{padding:12px 0 12px 9px}
+  .ar-metrics small{font-size:12px}
+  .ar-layout{grid-template-columns:100%;gap:24px}
+  .ar-layout .meta{margin-top:8px}
+  .ar-controls{gap:4px;padding:12px 0 17px}
+  .ar-controls button{padding:4px;font-size:12px}
+  .ar-controls input{min-width:117px;font-size:13px;padding:4px}
+  .ar-chart text{font-size:23px}
+  .ar-chart .chosen{font-size:24px}
+  .ar-table-title{font-size:16px}
+  .ar-head~.scroll :is(td,th){font-size:12px;padding-inline:4px}
+}
+@media(max-width:580px){.ar-cards{grid-template-columns:1fr;gap:22px}}
+@media(max-width:390px){.ar-tabs button{font-size:12px}.ar-metrics small{font-size:11px}nav{font-size:13px}}
+.ar-files{margin-top:36px;padding-top:17px;border-top:1px solid var(--edge);display:flex;flex-wrap:wrap;gap:10px 18px;color:var(--muted);font-size:13px}
+.ar-files a{color:var(--blue)}
+.ar-files a:hover{text-decoration:underline}

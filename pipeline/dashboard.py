@@ -8,6 +8,8 @@ import re
 from pathlib import Path
 
 from pipeline.reconcile import ARCHIVE, DATA, ONLINE, SHARE, read, reconcile
+from pipeline.archive import compile_archive
+from pipeline.edition import write_edition
 
 ROOT = DATA.parent
 GROUPS = {'consumption':'消费零售', 'income-confidence':'居民收支', 'prices':'物价',
@@ -201,20 +203,25 @@ def dataset():
             for field in ('m','m_yoy'):
                 if len(data[kind][field]) != len(periods):
                     raise ValueError((city,kind,field))
-    return dict(groups=GROUPS, metrics=metrics, periods=periods, cities=cells, links=release_urls())
+    links = release_urls()
+    archive = compile_archive(ROOT, metrics, links, series)
+    return dict(groups=GROUPS, metrics=metrics, periods=periods, cities=cells, links=links, archive=archive)
 
 
 def build(out):
     site = ROOT / 'site'
     out.mkdir(exist_ok=True,parents=True)
-    payload = json.dumps(dataset(), ensure_ascii=False, allow_nan=False, separators=(',',':')).replace('<',r'\u003c')
+    data = dataset()
+    payload = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(',',':')).replace('<',r'\u003c')
     page = (site/'index.html').read_text()
-    for marker, filename in [('STYLE','style.css'),('PLOT','plot.js'),('APP','app.js')]:
+    for marker, filename in [('STYLE','style.css'),('PLOT','plot.js'),('APP','app.js'),
+                             ('ARCHIVE_STYLE','archive.css'),('ARCHIVE','archive.js')]:
         page = page.replace('/*'+marker+'*/', (site/filename).read_text())
     page = page.replace('FONTDATA', base64.b64encode((site/'archivo.woff2').read_bytes()).decode())
     page = page.replace('</head>', '<!--\n' + (site/'OFL.txt').read_text() + '\n-->\n</head>')
     page = page.replace('/*DATA*/', payload)
     (out/'index.html').write_text(page)
+    write_edition(ROOT, out, data)
     for key in GROUPS:
         url = './index.html#library?group=' + key
         (out/(key+'.html')).write_text(f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url={url}"><a href="{url}">{GROUPS[key]}</a>')

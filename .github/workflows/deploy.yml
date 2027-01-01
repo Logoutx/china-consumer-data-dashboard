@@ -12,6 +12,7 @@ on:
     branches: [main]
     paths:
       - 'data/**'
+      - '!data/archive/captures/**'
       - 'site/**'
       - 'pipeline/**'
   workflow_dispatch:
@@ -50,7 +51,7 @@ jobs:
     # push are unaffected by any of this; only GITHUB_TOKEN-authored pushes
     # (`git push` with the default checkout credentials) are silently inert
     # as an `on: push` trigger for a DIFFERENT workflow.
-    if: vars.PAGES_LIVE == '1' || github.event_name == 'workflow_dispatch'
+    if: github.ref == 'refs/heads/main' && (vars.PAGES_LIVE == '1' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -136,6 +137,8 @@ jobs:
           python -m pipeline.dashboard --out _site
           pip install playwright
           python tools/check_tracker.py
+          python -m pipeline.edition verify _site
+          python tools/check_archive.py
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -144,6 +147,19 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+
+      - name: Retain published edition
+        uses: actions/upload-artifact@v4
+        with:
+          name: published-edition-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            _site/index.html
+            _site/edition-manifest.json
+            _site/edition.sqlite
+            _site/vintages.csv
+          retention-days: 90
+          if-no-files-found: error
 
       - name: Deploy to GitHub Pages
         id: deployment

@@ -1,17 +1,17 @@
-# data/archive/ — as-published truth
+# Release evidence
 
-Immutable raw captures, written by `pipeline.fetch.fetch_and_archive` before any
-parsing happens. See `docs/DATA-CONTRACT.md` §8 for the full contract.
+The dated HTML files and source-specific manifests support the existing
+parsers and audits. A second, different page captured on the same day gets
+a content-hash suffix. Some older pages are decoded copies. Do not infer
+their original response bytes or original fetch time from the filenames.
 
-Layout: `data/archive/<source>/<YYYY-MM-DD>_<slug>.html` (one file per fetched
-release page; `<source>` matches a `ParsedRelease.source` value, e.g. `nbs-cpi`,
-`nbs-retail`, `pbc-money`).
+New release captures from the shared fetcher and supplemental importer use
+`captures/records/<record-sha256>.json` and
+`captures/blobs/<first-two-digits>/<body-sha256>`. Identical bodies share a
+blob. Check mode for supplemental discovery does not create captures.
 
-This directory is empty as of the acquisition-pipeline build (2026-07-08): no live
-release fetches were run against it (only fixture-driven parser tests and one
-polite `discover.py` listing-page check, which does not archive anything). It
-fills in once `pipeline/runner.py` is run for real, or the GitHub Actions poller
-(DATA-CONTRACT §11.2) is wired up.
+- `reader.json` holds reviewed events, original-document locators and auto comparisons.
+- `issuer-*.json` holds filing references and extracted figures. Documents stay with the publishers.
+- `fiscal/historical-index.json` lists reviewed additions for historical replay.
 
-Archive files are append/write-once and are only ever read by later stages
-(normalize/validate/audit) -- never rewritten by the build.
+See [the archive guide](../../docs/ARCHIVE.md) for scope, checks and recovery.

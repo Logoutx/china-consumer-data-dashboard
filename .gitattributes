@@ -1,2 +1,5 @@
 # Raw releases retain original whitespace and line endings for checksum verification.
 data/archive/**/*.html -text -diff
+
+# Immutable capture blobs and records are hashed as exact bytes.
+data/archive/captures/** -text -diff

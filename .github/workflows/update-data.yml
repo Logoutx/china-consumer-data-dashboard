@@ -74,12 +74,62 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Prepare per-source rollback
+        run: |
+          cat > "$RUNNER_TEMP/run-transaction.py" <<'PYCODE'
+          import os
+          from pathlib import Path
+          import shutil
+          import subprocess
+          import sys
+          import tempfile
+
+          root = Path('data')
+          marker = Path(os.environ['RUNNER_TEMP']) / 'rollback-failed'
+          captures = Path('archive/captures')
+
+          def files(base):
+              result = {}
+              for directory, dirs, names in os.walk(base, followlinks=False):
+                  parent = Path(directory)
+                  dirs[:] = [d for d in dirs if (parent / d).relative_to(base) != captures]
+                  for name in dirs + names:
+                      if (parent / name).is_symlink():
+                          raise ValueError(f'unexpected symlink: {parent / name}')
+                  for name in names:
+                      path = parent / name
+                      result[path.relative_to(base)] = path
+              return result
+
+          try:
+              with tempfile.TemporaryDirectory(dir=os.environ['RUNNER_TEMP']) as tmp:
+                  before = files(root)
+                  backup = Path(tmp)
+                  for rel, path in before.items():
+                      dest = backup / rel
+                      dest.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copy2(path, dest)
+                  result = subprocess.run(sys.argv[1:]).returncode
+                  if result:
+                      after = files(root)
+                      for rel in after.keys() - before.keys():
+                          after[rel].unlink()
+                      for rel in before:
+                          dest = root / rel
+                          dest.parent.mkdir(parents=True, exist_ok=True)
+                          shutil.copy2(backup / rel, dest)
+                  sys.exit(result if result >= 0 else 1)
+          except Exception:
+              marker.touch()
+              raise
+          PYCODE
+
       - name: Check supplemental releases on the last scheduled poll
         id: extra
         if: github.event.schedule == '0 10 * * *' || (github.event_name == 'workflow_dispatch' && !inputs.source)
         continue-on-error: true
         run: |
-          python -m pipeline.supplement
+          python "$RUNNER_TEMP/run-transaction.py" python -m pipeline.supplement
           if ! git diff --quiet -- data/series data/panels; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
@@ -138,7 +188,7 @@ jobs:
 
           for s in $SOURCES; do
             echo "::group::pipeline.runner --source $s"
-            out="$(python -m pipeline.runner --source "$s" $gate_flag 2>&1)"
+            out="$(python "$RUNNER_TEMP/run-transaction.py" python -m pipeline.runner --source "$s" $gate_flag 2>&1)"
             code=$?
             echo "$out"
             echo "::endgroup::"
@@ -180,6 +230,70 @@ jobs:
             echo "changed=${changed# }"
             echo "title_parts=${title_parts# }"
           } >> "$GITHUB_OUTPUT"
+
+      # Capture persistence is independent of parser and validation outcomes.
+      - name: Verify captures for preservation
+        id: captures
+        if: always() && github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          if [ ! -d data/archive/captures/records ]; then
+            exit 0
+          fi
+          git diff --exit-code -- data/archive/captures
+          python -m pipeline.captures verify data/archive
+          python - <<'PYCODE'
+          import json
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          root = Path('data/archive/captures')
+          for p in root.rglob('*'):
+              if p.is_symlink():
+                  raise SystemExit(f'symlink in captures: {p}')
+              if p.is_file() and not (p.parent == root / 'records' and p.suffix == '.json' or len(p.relative_to(root).parts) == 3 and p.relative_to(root).parts[0] == 'blobs'):
+                  raise SystemExit(f'unexpected capture file: {p}')
+          for p in (root / 'records').glob('*.json'):
+              record = json.loads(p.read_bytes())
+              for key in ('requested_url', 'final_url'):
+                  u = urlsplit(record[key])
+                  if u.scheme not in ('http', 'https') or not u.hostname or u.username or u.password or u.query or u.fragment:
+                      raise SystemExit(f'unsafe URL in {p}')
+          PYCODE
+          mkdir -p "$RUNNER_TEMP/capture-recovery"
+          git ls-files --others --exclude-standard -z -- data/archive/captures/records data/archive/captures/blobs > "$RUNNER_TEMP/capture-files"
+          if [ ! -s "$RUNNER_TEMP/capture-files" ]; then
+            exit 0
+          fi
+          tar --null -T "$RUNNER_TEMP/capture-files" -cf - | tar -C "$RUNNER_TEMP/capture-recovery" -xf -
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - name: Commit verified captures independently
+        id: preserve_captures
+        if: always() && steps.captures.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add --pathspec-from-file="$RUNNER_TEMP/capture-files" --pathspec-file-nul
+          git commit --only --pathspec-from-file="$RUNNER_TEMP/capture-files" --pathspec-file-nul -m "data: preserve public release captures"
+          for attempt in 1 2 3; do
+            if git -c rebase.autoStash=true pull --rebase origin main && git push origin HEAD:refs/heads/main; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "::warning::Capture push attempt $attempt failed; retrying against main"
+          done
+          echo "::error::Capture preservation failed; recovery artifact will be uploaded"
+          exit 1
+
+      - name: Upload verified captures for recovery
+        if: always() && steps.captures.outputs.ready == 'true' && steps.preserve_captures.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: capture-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/capture-recovery/data/archive/captures/
+          retention-days: 7
+          if-no-files-found: error
 
       - name: Upload Gate A validation reports
         if: steps.run_sources.outputs.blocked != ''
@@ -228,7 +342,7 @@ jobs:
 
       - name: Commit data changes
         id: commit
-        if: steps.run_sources.outputs.changed != '' || steps.extra.outputs.changed == 'true'
+        if: github.ref == 'refs/heads/main' && steps.captures.outcome != 'failure' && steps.preserve_captures.outcome != 'failure' && (steps.run_sources.outputs.changed != '' || steps.extra.outputs.changed == 'true')
         env:
           TITLE_PARTS: ${{ steps.run_sources.outputs.title_parts }}
         run: |
@@ -243,7 +357,11 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/
+          if [ -e "$RUNNER_TEMP/rollback-failed" ]; then
+            echo "::error::Per-source rollback failed; refusing data commit"
+            exit 1
+          fi
+          git add data/ ":(exclude)data/archive/captures/**"
           if git diff --cached --quiet; then
             echo "Runner reported changes but nothing is staged under data/ -- skipping commit."
             echo "pushed=false" >> "$GITHUB_OUTPUT"
