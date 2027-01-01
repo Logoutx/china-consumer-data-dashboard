@@ -7,7 +7,7 @@ import math
 
 from pipeline.validate.context import GateContext
 from pipeline.validate.model import BLOCK, WARN, Finding, make_result
-from pipeline.validate.util import in_no_yoy_window, is_number, period_shape, period_sort_key, rel_diff, robust_z
+from pipeline.validate.util import in_no_yoy_window, is_number, level_measure, period_shape, period_sort_key, rel_diff, robust_z
 
 MIN_COHORT_POINTS = 3  # same-month/quarter history points needed for the seasonal_z fallback transform
 
@@ -24,14 +24,6 @@ def _cohort_key(period: str, jan_feb: bool) -> tuple | None:
         return ("month", int(period.split("-")[1]))
     if shape == "Q":
         return ("quarter", int(period.split("-Q")[1]))
-    return None
-
-
-def _level_measure(calibers: list[str]) -> str | None:
-    if "single" in calibers:
-        return "m"
-    if "ytd" in calibers:
-        return "ytd"
     return None
 
 
@@ -70,8 +62,8 @@ def _seasonal_z_for_period(data: dict, period: str, *, shock_periods: set[str]) 
             return robust_z(obs[yoy_measure], history), "yoy_history"
 
     # -- fallback: same-calendar-cohort change --------------------------
-    level_measure = _level_measure(calibers)
-    if level_measure is None or not is_number(obs.get(level_measure)):
+    level_key = level_measure(calibers, obs)
+    if level_key is None:
         return None, "no level measure to fall back on"
     jan_feb = "jan_feb" in obs.get("flags", [])
     cohort = _cohort_key(period, jan_feb)
@@ -82,14 +74,14 @@ def _seasonal_z_for_period(data: dict, period: str, *, shock_periods: set[str]) 
         p
         for p in prior_periods
         if _cohort_key(p, "jan_feb" in by_period[p].get("flags", [])) == cohort
-        and is_number(by_period[p].get(level_measure))
+        and is_number(by_period[p].get(level_key))
         and p not in shock_periods
     ]
     if len(cohort_periods) < MIN_COHORT_POINTS + 1:  # need >=1 prior point to diff against, plus MIN_COHORT_POINTS changes
         return None, "not enough same-cohort history"
 
-    use_log = value_type in ("level", "index", "count") and obs[level_measure] > 0 and all(
-        by_period[p][level_measure] > 0 for p in cohort_periods
+    use_log = value_type in ("level", "index", "count") and obs[level_key] > 0 and all(
+        by_period[p][level_key] > 0 for p in cohort_periods
     )
 
     def _transform(x: float) -> float:
@@ -97,8 +89,8 @@ def _seasonal_z_for_period(data: dict, period: str, *, shock_periods: set[str]) 
 
     changes = []
     for prev_p, cur_p in zip(cohort_periods, cohort_periods[1:]):
-        changes.append(_transform(by_period[cur_p][level_measure]) - _transform(by_period[prev_p][level_measure]))
-    new_change = _transform(obs[level_measure]) - _transform(by_period[cohort_periods[-1]][level_measure])
+        changes.append(_transform(by_period[cur_p][level_key]) - _transform(by_period[prev_p][level_key]))
+    new_change = _transform(obs[level_key]) - _transform(by_period[cohort_periods[-1]][level_key])
     if len(changes) < MIN_COHORT_POINTS:
         return None, "not enough same-cohort changes"
     basis = "cohort_log_change" if use_log else "cohort_pp_change"

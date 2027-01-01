@@ -8,7 +8,7 @@ from statistics import median
 from pipeline.migrate import schema_validator
 from pipeline.validate.context import GateContext
 from pipeline.validate.model import BLOCK, WARN, Finding, make_result
-from pipeline.validate.util import is_number, period_shape, period_sort_key
+from pipeline.validate.util import is_number, level_measure, period_shape, period_sort_key
 
 # DATA-CONTRACT.md section 3.3: which measures a (value_type, caliber) combo
 # legitimately carries. `mom` is the one documented real-data exception
@@ -175,9 +175,6 @@ def check_unit_magnitude(ctx: GateContext):
         if value_type != "level":
             continue
         calibers = data.get("calibers", [])
-        level_key = "m" if "single" in calibers else "ytd" if "ytd" in calibers else None
-        if level_key is None:
-            continue
         observations = sorted(data.get("observations", []), key=lambda o: period_sort_key(o["period"]))
         slip_factor = ctx.config.unit_slip_factor(series_id, value_type)
 
@@ -188,9 +185,10 @@ def check_unit_magnitude(ctx: GateContext):
             new_obs = observations[idx]
             if new_obs.get("span", 1) != 1:
                 continue  # a merged (e.g. jan_feb) print isn't comparable to single-period history
-            new_value = new_obs.get(level_key)
-            if not is_number(new_value):
+            level_key = level_measure(calibers, new_obs)
+            if level_key is None:
                 continue
+            new_value = new_obs[level_key]
             prior_levels = [abs(o[level_key]) for o in observations[:idx] if is_number(o.get(level_key)) and o.get("span", 1) == 1][-12:]
             if len(prior_levels) < 3:
                 continue  # not enough history yet to judge a unit slip

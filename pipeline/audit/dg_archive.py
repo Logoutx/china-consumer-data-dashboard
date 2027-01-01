@@ -188,11 +188,15 @@ def verify_observation(dg_index: DGArchiveIndex, catalog_entry: dict, label_entr
             label = dg_index.indicator_rows.get(iid, {}).get('i_showname', '')
             if raw is None or ''.join(label.split()) != title:
                 return Finding(**info, status='warn', note='coverage gap: missing scoped DG capture')
-            if (Decimal(str(raw)) != Decimal(str(obs[field])) or
-                (sid.startswith('nbs-cpi-') and obs.get('m_yoy') is not None
-                 and Decimal(str(raw)) - 100 != Decimal(str(obs['m_yoy'])))):
+            if Decimal(str(raw)) != Decimal(str(obs[field])):
                 return Finding(**info, status='block', expected=raw, observed=obs[field],
-                               note='scoped DG value or index conversion disagrees')
+                               note='scoped DG value disagrees')
+            if sid.startswith('nbs-cpi-') and obs.get('m_yoy') is not None:
+                growth = Decimal(str(raw)) - 100
+                if growth != Decimal(str(obs['m_yoy'])):
+                    return Finding(**dict(info, field='m_yoy'), status='block',
+                                   expected=float(growth), observed=obs['m_yoy'],
+                                   note='CPI index conversion disagrees')
             found.append(info)
         if found:
             return Finding(**found[0], status='pass', rule='scoped_dg',

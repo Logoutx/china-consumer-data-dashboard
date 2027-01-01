@@ -19,6 +19,15 @@ YOY_MEASURES = ("m_yoy", "ytd_yoy", "real_yoy")
 LEVEL_MEASURES = ("m", "ytd")
 
 
+def level_measure(calibers: list[str], obs: dict) -> str | None:
+    """Use a declared level present in this release. Its history must use the same field."""
+    for caliber in calibers:
+        key = {"single": "m", "ytd": "ytd"}.get(caliber)
+        if key and is_number(obs.get(key)):
+            return key
+    return None
+
+
 def period_shape(period: str) -> str | None:
     """'M' / 'Q' / 'A' from the period string's own literal shape -- never from
     a series' declared `freq` (build.py learned this the hard way; see its

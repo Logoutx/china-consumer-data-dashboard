@@ -35,6 +35,7 @@ def test_edition_cohort_and_monthly_totals(tmp_path):
             db.execute("select count(*) from evidence_review where verified is null").fetchone()[0] == 12
         )
         assert db.execute("select count(*) from fiscal_monthly").fetchone()[0] == 66
+        assert db.execute("select count(indicator) from evidence_review").fetchone()[0] == 2309
         grouped = db.execute("""select period, count(*), sum(derived), count(rate),
                          sum(case when derived then -amount else amount end)
                          from fiscal_monthly group by period""").fetchall()
@@ -105,3 +106,41 @@ def test_national_challenge(tmp_path, mutation):
     (tmp_path / "national-sources.json").write_text(json.dumps(files))
     with pytest.raises(ValueError):
         load_national(tmp_path)
+
+
+def test_cumulative_tax_screening_survives_monthly_history(tmp_path):
+    from pipeline.tests._validate_helpers import make_context, make_batch, touch
+    from pipeline.validate.checks.statistics import _seasonal_z_for_period
+    from pipeline.validate.checks.structural import check_unit_magnitude
+
+    sid = "mof-real-estate-tax-total"
+    doc = dashboard.read(ROOT / f"data/series/{sid}.json")
+    period = "2026-11"
+    score = _seasonal_z_for_period(doc, period, shock_periods=set())
+    assert score[1] == "cohort_log_change"
+    assert score == _seasonal_z_for_period(dict(doc, calibers=["ytd"]), period, shock_periods=set())
+    row = next(r for r in doc["observations"] if r["period"] == period)
+    row["ytd"] *= 100
+    ctx = make_context(
+        tmp_path, staged_overrides={sid: doc}, batch=make_batch([touch(sid, period, ytd=row["ytd"])])
+    )
+    result = check_unit_magnitude(ctx)
+    assert result.status == "block" and result.findings[0].measure == "ytd"
+
+
+def test_cpi_mismatch_identifies_the_rate():
+    from pipeline.audit.dg_archive import load_dg_archive, verify_observation
+
+    result = verify_observation(
+        load_dg_archive(ARCHIVE / "dg"),
+        {"id": "nbs-cpi-food-yoy"},
+        None,
+        dict(period="2016-01", m=103.6, m_yoy=-3.6),
+        check_id="challenge",
+    )
+    assert (result.status, result.field, result.expected, result.observed) == (
+        "block",
+        "m_yoy",
+        3.6,
+        -3.6,
+    )

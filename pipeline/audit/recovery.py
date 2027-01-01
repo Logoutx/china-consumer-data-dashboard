@@ -69,7 +69,11 @@ def load_evidence(archive):
                     url=row["url"],
                     path=Path(row["path"]),
                     sha256=row["sha256"],
-                    locator=(row.get("clause") or "同月 5 项税收之和"),
+                    locator=(
+                        f"{row['scope_marker']} · {row['clause']}"
+                        if row.get("clause")
+                        else "同月 5 项税收之和"
+                    ),
                     scope=row["scope"],
                 )
     return result
@@ -213,7 +217,11 @@ def compile_proof(archive, series):
                 or not period.endswith("-02")
             ):
                 raise ValueError(f"{original}: unsupported absence")
-            if obs.get(key[2]) != observed or status in ("conflict", "gap") or (moved and status != "exact"):
+            if (
+                obs.get(key[2]) != observed
+                or status in ("conflict", "gap")
+                or (moved and status != "exact")
+            ):
                 raise ValueError(f"review required: {original}, {observed}, {ev}")
             proof.append(
                 dict(
