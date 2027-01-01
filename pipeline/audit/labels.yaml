@@ -139,6 +139,8 @@ series:
   nbs-retail-cat-daily-goods:
     label_zh: 日用品类
     unit: 亿元
+    alt_labels:
+    - Commodities
   nbs-retail-cat-furniture:
     label_zh: 家具类
     unit: 亿元
@@ -202,8 +204,10 @@ series:
     label_zh: 网上商品零售额
     unit: 亿元
     derived_rule: single_from_ytd
-    no_source_text: true
-    note: m is derived (single_from_ytd); only ytd is ever published verbatim
+    alt_labels:
+    - 实物商品网上零售额
+    - "Of Which: Online Retail Sales of Physical Goods"
+    note: Only cumulative fields are read from the table outside January–February.
   nbs-retail-online-share:
     label_zh: 网上商品零售额占除汽车零售额比重
     unit: 亿元

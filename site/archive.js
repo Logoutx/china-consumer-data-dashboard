@@ -76,7 +76,7 @@ function arEvents(a,cutoff){
   if(!['all','key',...kinds].includes(kind))kinds.push(kind)
   const rows=visible.filter(e=>kind==='key'?e.kind!=='社零发布':kind==='all'||kind===e.kind)
   if(rows.length)download=()=>save('发布记录',[['记录日期','类型','标题','原文摘录','编辑说明','来源定位','网址','另见','段落 XPath','段落 SHA-256','当前状态'],
-    ...rows.map(e=>[e.date,e.kind,e.title,e.quote,e.note,e.locator,e.url,e.prior_url,e.xpath,e.paragraph_sha256,!cutoff&&e.now_present?'已补录':''])])
+    ...rows.map(e=>[e.date,e.kind,e.title,e.quote,e.note,e.locator,e.url,e.comparison_url||e.prior_url,e.xpath,e.paragraph_sha256,!cutoff&&e.now_present?'已补录':''])])
   return `<div class="ar-heading"><div><h2>停发、缺期与更新</h2>
     <p>发布稿按发布日期排列，档案补录与待核记录按核查日期排列。未找到原文不等于停发。原文链接需联网打开。</p></div>
     <label>类型 ${select('kind','事件类型',{key:'重点记录',all:'全部',...Object.fromEntries(kinds.map(k=>[k,k]))},kind)}</label></div>
@@ -84,6 +84,7 @@ function arEvents(a,cutoff){
       <h3>${arEscape(e.title)}</h3>
       ${e.quote?'<blockquote>“'+arEscape(e.quote)+'”</blockquote>':''}
       <p>${arEscape(e.note)}</p>${!cutoff&&e.now_present?'<p>以上为核查当日记录，当前版本已收录该期。</p>':''}${arCite(e)}
+      ${e.comparison_url?external(e.comparison_url,'对照中文原表'):''}
       ${e.prior_url?external(e.prior_url,'上年原稿'):''}
       ${e.kind==='社零发布'?'<a class="external" href="'+url('archive',{ref:e.period,release:e.date,asof:e.date})+'">查看当时数据 →</a>':''}
     </article>`).join('')||'<p>没有符合条件的记录。</p>'}</div>`

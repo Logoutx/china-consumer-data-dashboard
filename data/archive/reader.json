@@ -1,6 +1,18 @@
 {
   "events": [
     {
+      "id": "retail_labels",
+      "date": "2019-08-16",
+      "kind": "中英文差异",
+      "title": "2019 年 7 月社零中英文表的两行名称相反",
+      "locator": "国家统计局英文表 · 总额下方 2 行",
+      "note": "中文表列出除汽车以外的消费品零售额 30017 亿元、限额以上单位消费品零售额 11412 亿元。英文表将 30017 亿元列在限额以上单位一行，11412 亿元列在除汽车以外一行。图表采用中文表。差异原因未明。",
+      "url": "https://www.stats.gov.cn/english/PressRelease/201908/t20190816_1691653.html",
+      "sha256": "4d171fbbdc8c9090f7188c14ab1a051bb411f96ee2311f4cee49456c0db8a981",
+      "comparison_url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900417.html",
+      "period": "2019-07"
+    },
+    {
       "id": "youth",
       "date": "2023-07-17",
       "kind": "旧口径",

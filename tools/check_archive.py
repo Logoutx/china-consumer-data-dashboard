@@ -38,6 +38,9 @@ def check(page, width):
     assert '14.9%' not in page.locator('main').inner_text()
     page.locator('button[data-key=asof]').click()
     page.wait_for_function("document.querySelector('main').innerText.includes('14.9%')")
+    page.locator('select[data-key=kind]').select_option('中英文差异')
+    page.wait_for_selector('article a[href*="1691653"]')
+    assert page.locator('article a[href*="1900417"]').count() == 1
     page.locator('select[data-key=kind]').select_option('确认停发')
     page.wait_for_function("val('kind')==='确认停发'")
     assert page.locator('article').count() >= 1

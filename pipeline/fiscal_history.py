@@ -96,6 +96,9 @@ def parse_release(raw, period):
             amount = float(value.replace(',', '').replace('，', ''))
             growth = (-1 if direction == '下降' else 1) * float(change) if direction else None
             matches.add((amount, growth))
+        if key == 'mof-land-transfer-revenue':
+            for direction, change in re.findall(re.escape(label) + r'(增长|下降)(\d+(?:\.\d+)?)%', region):
+                matches.add((None, (-1 if direction == '下降' else 1) * float(change)))
         if not matches and re.search(re.escape(label) + '[\\d,，]+(?:\\.\\d+)?亿元', region):
             raise ValueError(f'{period}: unsupported value format for {label}')
         if len(matches) > 1:
@@ -131,7 +134,9 @@ def ingest(root):
         vals = parse_release(raw, period)
         rows = {}
         for key, (value, yoy) in vals.items():
-            row = {'period': period, 'ytd': value}
+            row = {'period': period}
+            if value is not None:
+                row['ytd'] = value
             if yoy is not None:
                 row['ytd_yoy'] = yoy
             row['src'] = f'mof:fiscal-history:{period}'

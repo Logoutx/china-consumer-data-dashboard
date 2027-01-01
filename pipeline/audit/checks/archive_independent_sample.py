@@ -63,6 +63,10 @@ def _fiscal_fields(page, labels):
             if match:
                 amount, direction, rate = match.groups()
                 values.add((Decimal(amount), Decimal(rate) * (-1 if direction == '下降' else 1)))
+            if label == '国有土地使用权出让收入':
+                rate_only = re.fullmatch(r'(增长|下降)(\d+(?:\.\d+)?)%', tail)
+                if rate_only:
+                    values.add((None, Decimal(rate_only[2]) * (-1 if rate_only[1] == '下降' else 1)))
             flat = re.match(r'(\d+(?:\.\d+)?)亿元[,，]与(?:上年|去年)同期持平', tail)
             if flat:
                 values.add((Decimal(flat[1]), Decimal('0')))
@@ -284,7 +288,10 @@ def run(ctx: AuditContext) -> CheckReport:
                     coverage["verified" if f.status == "pass" else "gap"] += 1
             continue
 
-        if catalog_entry.get("derived"):
+        # Only the single-month amount is derived. Published cumulative fields
+        # remain independently auditable even when the row has a derived tag.
+        printed_ytd = item.series_id == 'nbs-retail-online-goods' and item.caliber == 'ytd'
+        if catalog_entry.get("derived") and not printed_ytd:
             findings.append(
                 Finding(
                     check=CHECK_ID,

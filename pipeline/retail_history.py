@@ -21,6 +21,10 @@ from pipeline.reconcile import FIELDS, ONLINE, read, reconcile, sync_catalog
 ROOT = Path(__file__).resolve().parents[1]
 AUTO = 'nbs-retail-auto'
 ENGLISH = {
+    'Commodities': 'cat-daily-goods',
+    'City': 'urban',
+    'AtandBelowCountyLevel': 'rural',
+    'OfWhich:OnlineRetailSalesofPhysicalGoods': 'online-goods',
     'TotalRetailSalesofConsumerGoods': 'total',
     'OfWhich:RetailSalesoftheEnterprises(units)aboveDesignatedSize': 'above-quota',
     'CateringServices': 'catering',
@@ -114,11 +118,18 @@ def extract(path, period, mapping):
             sid = mapping.get(name) or mapping.get(name + '类')
             if english:
                 sid = 'nbs-retail-' + ENGLISH[name] if name in ENGLISH else None
-            if not sid or sid == ONLINE:
+            if name in ('实物商品网上零售额', '网上商品零售额'):
+                sid = ONLINE
+            if not sid:
                 continue
-            if sid in values or any(not re.fullmatch(r'-?\d+(?:\.\d+)?', cell) for cell in row[1:]):
+            fields, numbers = FIELDS, row[1:]
+            if sid == ONLINE:
+                if numbers[:2] not in (['-', '-'], ['—', '—']):
+                    raise ValueError(f'{path}: unexpected online monthly fields')
+                fields, numbers = FIELDS[2:], numbers[2:]
+            if sid in values or any(not re.fullmatch(r'-?\d+(?:\.\d+)?', cell) for cell in numbers):
                 raise ValueError(f'{path}: invalid or duplicate {name} row {row}')
-            values[sid] = dict(zip(FIELDS, map(float, row[1:])))
+            values[sid] = dict(zip(fields, map(float, numbers)))
         copies.append(values)
     if not copies or any(c != copies[0] for c in copies) or not {AUTO, 'nbs-retail-total'} <= copies[0].keys():
         raise ValueError(f'{path}: incomplete or inconsistent retail tables')

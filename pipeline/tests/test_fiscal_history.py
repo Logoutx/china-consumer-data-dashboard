@@ -16,7 +16,11 @@ def test_real_releases_and_partial_report():
     def release(period):
         return parse_release((ARCHIVE / f'{period}.html').read_bytes(), period)
     assert release('2018-10')['mof-deed-tax'] == (4848.0, 19.3)
-    assert 'mof-land-transfer-revenue' not in release('2019-06')
+    assert release('2019-06')['mof-land-transfer-revenue'] == (None, -0.8)
+    assert release('2019-12')['mof-land-transfer-revenue'] == (None, 11.4)
+    raw = (ARCHIVE / '2019-06.html').read_bytes()
+    no_revenue = raw.replace('出让收入下降'.encode(), '出让收入安排的支出下降'.encode())
+    assert 'mof-land-transfer-revenue' not in parse_release(no_revenue, '2019-06')
     assert release('2024-02')['mof-land-transfer-revenue'] == (5625.0, 0.0)
     assert release('2023-03')['mof-land-transfer-revenue'] == (8728.0, -27.0)
     raw = (ARCHIVE / '2023-03.html').read_bytes()

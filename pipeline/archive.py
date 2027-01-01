@@ -138,6 +138,13 @@ def compile_archive(root: Path, metrics, links, series):
     for event in events:
         date.fromisoformat(event['date'])
         _source(event['url'])
+        if event.get('comparison_url'):
+            _source(event['comparison_url'])
+            if not event['id'].isidentifier():
+                raise ValueError('invalid comparison identifier')
+            raw = (directory / 'statements' / (event['id'] + '.html')).read_bytes()
+            if hashlib.sha256(raw).hexdigest() != event['sha256']:
+                raise ValueError('comparison file checksum mismatch')
         if event.get('prior_url'):
             _source(event['prior_url'])
         if event.get('series') and event['series'] not in series:

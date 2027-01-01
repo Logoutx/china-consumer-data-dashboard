@@ -46,7 +46,7 @@ def test_backfill_against_independent_reader():
                 hit = checks[field]
                 assert hit.status == 'pass' and Path(hit.source) == ROOT / path, (path, sid, field)
                 counts[sid.split('-')[0]] += 1
-    assert counts == {'nbs': 4904, 'mof': 134}
+    assert counts == {'nbs': 5114, 'mof': 139}
 
 
 def test_replay_and_refuse_unreviewed_changes(tmp_path):
@@ -92,3 +92,26 @@ def test_review_rejects_drift_even_within_published_precision(sid, period, chang
     row['m'] = changed
     with pytest.raises(ValueError, match='unexpected current value'):
         retail_review(ARCHIVE, release_urls(), series)
+
+
+def test_bilingual_daily_goods_and_conflicting_captions():
+    from lxml import html
+    from pipeline.dashboard import release_urls
+
+    event = next(r for r in read(ARCHIVE / 'reader.json')['events'] if r['id'] == 'retail_labels')
+    assert event['comparison_url'] == release_urls()['retail']['2019-07']
+
+    def cells(path, label):
+        root = html.fromstring(path.read_text())
+        rows = [[''.join(c.text_content().split()) for c in row.xpath('./td|./th')]
+                for row in root.xpath('//table//tr')]
+        return {tuple(r[1:5]) for r in rows if r and r[0] == label}
+
+    en = ARCHIVE / 'statements/retail_labels.html'
+    zh = ARCHIVE / 'retail-history/2019-07.html'
+    assert cells(en, 'Commodities') == cells(zh, '日用品类') == {('462', '13.0', '3294', '13.9')}
+    prefix = 'OfWhich:RetailSalesoftheEnterprises(units)'
+    assert cells(en, prefix + 'aboveDesignatedSize') == cells(zh, '其中：除汽车以外的消费品零售额') == {
+        ('30017', '8.8', '206136', '9.2')}
+    assert cells(en, prefix + 'excludingautomobiles') == cells(zh, '其中：限额以上单位消费品零售额') == {
+        ('11412', '2.9', '82446', '4.6')}

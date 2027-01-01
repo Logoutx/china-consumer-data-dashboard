@@ -60,9 +60,15 @@ retain the earlier values and source tags. These are database changes,
 not evidence of a revision by the publisher.
 
 The SQLite table `backfill` lists the release URL and archive file for
-each of 4,904 retail and 134 fiscal fields added, including additions to
-existing rows whose earlier source tags remain in place. The 33 derived
-entries (18 online shares and 15 sums of five taxes) are separate.
+each of 5,114 retail and 139 fiscal fields added, including additions to
+existing rows whose earlier source tags remain in place. The 73 calculated
+fields (22 monthly differences, 36 online shares and 15 five-tax sums) are
+separate. Five 2019 land-transfer reports supply only cumulative growth.
+The July 2019 [English](https://www.stats.gov.cn/english/PressRelease/201908/t20190816_1691653.html)
+and [Chinese](https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900417.html)
+tables agree on all four daily-goods fields. Their above-quota and
+excluding-automobiles captions are reversed. The dashboard uses the Chinese
+table. The English comparison is preserved separately from importer inputs.
 A missing amount is never reconstructed from a published growth rate.
 Eleven months of ambiguous fiscal coverage remain withheld across six
 series. Missing evidence for a value does not imply a missing observation.
