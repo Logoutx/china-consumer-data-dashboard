@@ -258,18 +258,26 @@ series:
   mof-deed-tax:
     label_zh: 契税收入
     unit: 亿元
+    alt_labels:
+    - 契税
   mof-farmland-occupation-tax:
     label_zh: 耕地占用税收入
     unit: 亿元
+    alt_labels:
+    - 耕地占用税
   mof-land-transfer-revenue:
     label_zh: 国有土地使用权出让收入
     unit: 亿元
   mof-land-vat:
     label_zh: 土地增值税收入
     unit: 亿元
+    alt_labels:
+    - 土地增值税
   mof-property-tax:
     label_zh: 房产税收入
     unit: 亿元
+    alt_labels:
+    - 房产税
   mof-real-estate-tax-total:
     label_zh: 地产相关税收合计
     unit: 亿元
@@ -278,6 +286,8 @@ series:
   mof-urban-land-use-tax:
     label_zh: 城镇土地使用税收入
     unit: 亿元
+    alt_labels:
+    - 城镇土地使用税
   nbs-70city-newhome-mom:
     label_zh: 70城新房价格
     unit: '%'

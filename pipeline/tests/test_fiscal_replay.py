@@ -84,3 +84,28 @@ def test_index_finds_second_omission(tmp_path):
     replay(tmp_path)
     row = next(o for o in json.loads(path.read_text())['observations'] if o['period'] == '2025-03')
     assert (row['ytd'], row['ytd_yoy']) == parse_release((archive / record['file']).read_bytes(), '2025-03')['mof-property-tax']
+
+
+def test_independent_audit_binds_each_amount_and_rate_to_its_tax():
+    from pipeline.audit.checks.archive_independent_sample import _verify_html
+    from pipeline.audit.html_archive import ArchivedPage
+    from pipeline.audit.kernel import strip_html
+    from pipeline.audit.labels import load_labels
+
+    labels = load_labels()
+    pages = [ArchivedPage(path, path.parent.name, strip_html(path.read_bytes()))
+             for path in (ROOT / 'data/archive/fiscal').glob('*.html')]
+    assert len(pages) >= 22
+    for sid in FIELDS:
+        data = json.loads((ROOT / f'data/series/{sid}.json').read_text())
+        observations = {row['period']: row for row in data['observations']}
+        for page in pages:
+            obs = observations[page.path.stem]
+            results = _verify_html(pages, {'id': sid}, labels[sid], obs, 'ytd', 'test')
+            assert [(r.status, r.rule) for r in results] == [('pass', 'fiscal_clause')] * 2, (sid, obs)
+
+    sid = 'mof-deed-tax'
+    for adjacent in (7.5, -3.1, -16):
+        wrong = dict(period='2023-09', ytd=4491, ytd_yoy=adjacent)
+        results = _verify_html(pages, {'id': sid, 'tier': 2}, labels[sid], wrong, 'ytd', 'test')
+        assert [r.status for r in results] == ['pass', 'block']

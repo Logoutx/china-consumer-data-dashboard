@@ -27,6 +27,7 @@ percentage rather than hidden.
 """
 from __future__ import annotations
 
+import re
 import time
 from decimal import Decimal
 
@@ -34,7 +35,7 @@ from lxml import html
 
 from pipeline.audit.dg_archive import load_dg_archive, verify_observation
 from pipeline.audit.html_archive import any_page_mentions_label, find_value_in_pages, load_archived_pages, pages_for_src
-from pipeline.audit.kernel import severity_for_mismatch
+from pipeline.audit.kernel import compact_text, severity_for_mismatch
 from pipeline.audit.labels import label_candidates
 from pipeline.audit.models import AuditContext, CheckReport, Finding
 from pipeline.audit.sampling import build_strata
@@ -61,6 +62,24 @@ def _historical_row(page, series_id):
         if len(cells) == 5 and cells[0].removeprefix("其中：") == label:
             return dict(zip(("m", "m_yoy", "ytd", "ytd_yoy"), cells[1:]))
     return None
+
+
+def _fiscal_fields(page, labels):
+    """Read only the amount and signed rate in the named fiscal clause."""
+    clauses = re.split(r'[；。]', compact_text(page.text))
+    values = set()
+    for clause in clauses:
+        for label in labels:
+            if label not in clause:
+                continue
+            tail = clause.split(label, 1)[1]
+            match = re.match(r'(\d+(?:\.\d+)?)亿元，(?:同比|比上年)(下降|增长)(\d+(?:\.\d+)?)%', tail)
+            if match:
+                amount, direction, rate = match.groups()
+                values.add((Decimal(amount), Decimal(rate) * (-1 if direction == '下降' else 1)))
+    if len(values) != 1:
+        return {}
+    return dict(zip(('ytd', 'ytd_yoy'), values.pop()))
 
 
 def _verify_html(html_pages, catalog_entry: dict, label_entry: dict | None, obs: dict, caliber: str, check_id: str) -> list[Finding]:
@@ -115,10 +134,17 @@ def _verify_html(html_pages, catalog_entry: dict, label_entry: dict | None, obs:
         ]
 
     table = _historical_row(candidate_pages[0], series_id) if len(candidate_pages) == 1 else None
+    fiscal = None
+    if series_id.startswith('mof-') and len(candidate_pages) == 1 and candidate_pages[0].source in ('fiscal', 'historical-checks'):
+        fiscal = _fiscal_fields(candidate_pages[0], labels)
     findings = []
     for field_name in fields_present:
         value = obs[field_name]
-        if table is not None:
+        if fiscal is not None:
+            page = candidate_pages[0]
+            matched = fiscal.get(field_name) == Decimal(str(value))
+            evidence, scale = f"{series_id} {field_name} = {fiscal.get(field_name)}", "fiscal_clause"
+        elif table is not None:
             page = candidate_pages[0]
             cell = table[field_name]
             expected = Decimal(str(value))

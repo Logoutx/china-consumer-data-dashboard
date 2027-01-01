@@ -185,6 +185,10 @@ def pages_for_src(pages: list[ArchivedPage], src: str | None, period: str | None
                 return exact
             if series_id.startswith("mof-") and "财政收支情况" in compact_text(exact[0].text):
                 return exact
+        if series_id.startswith("mof-") and not _REL_SRC_RE.match((src or "").strip()):
+            # No period-specific ministry release. Other agencies' pages
+            # cannot establish a match or a contradiction for this claim.
+            return []
     if not src:
         return _drop_implausible_years(pages, period)
     match = _REL_SRC_RE.match(src.strip())
