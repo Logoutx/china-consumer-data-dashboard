@@ -31,7 +31,7 @@ import re
 import time
 from decimal import Decimal
 
-from lxml import html
+from pipeline.audit.retail import compare, exact_cell
 
 from pipeline.audit.dg_archive import load_dg_archive, verify_observation
 from pipeline.audit.html_archive import any_page_mentions_label, find_value_in_pages, load_archived_pages, pages_for_src
@@ -50,33 +50,22 @@ def _is_dg_sourced(catalog_entry: dict) -> bool:
     return "data.stats.gov.cn/dg" in (catalog_entry.get("source", {}).get("url") or "")
 
 
-def _historical_row(page, series_id):
-    """Use actual columns for the archived NBS retail tables, including whole-unit rounding."""
-    label = {"nbs-retail-total": "社会消费品零售总额", "nbs-retail-urban": "城镇",
-             "nbs-retail-rural": "乡村", "nbs-retail-catering": "餐饮收入",
-             "nbs-retail-ex-auto": "除汽车以外的消费品零售额"}.get(series_id)
-    if page.source != "historical-checks" or not label:
-        return None
-    for tr in html.fromstring(page.path.read_text(encoding="utf-8")).xpath("//tr"):
-        cells = ["".join(td.text_content().split()) for td in tr.xpath("./td")]
-        if len(cells) == 5 and cells[0].removeprefix("其中：") == label:
-            return dict(zip(("m", "m_yoy", "ytd", "ytd_yoy"), cells[1:]))
-    return None
-
-
 def _fiscal_fields(page, labels):
     """Read only the amount and signed rate in the named fiscal clause."""
-    clauses = re.split(r'[；。]', compact_text(page.text))
+    clauses = re.split(r'[；;。]', compact_text(page.text))
     values = set()
     for clause in clauses:
         for label in labels:
             if label not in clause:
                 continue
             tail = clause.split(label, 1)[1]
-            match = re.match(r'(\d+(?:\.\d+)?)亿元，(?:同比|比上年)(下降|增长)(\d+(?:\.\d+)?)%', tail)
+            match = re.match(r'(\d+(?:\.\d+)?)亿元[,，](?:同比|比上年(?:同期)?)(下降|增长)(\d+(?:\.\d+)?)%', tail)
             if match:
                 amount, direction, rate = match.groups()
                 values.add((Decimal(amount), Decimal(rate) * (-1 if direction == '下降' else 1)))
+            flat = re.match(r'(\d+(?:\.\d+)?)亿元[,，]与(?:上年|去年)同期持平', tail)
+            if flat:
+                values.add((Decimal(flat[1]), Decimal('0')))
     if len(values) != 1:
         return {}
     return dict(zip(('ytd', 'ytd_yoy'), values.pop()))
@@ -112,6 +101,24 @@ def _verify_html(html_pages, catalog_entry: dict, label_entry: dict | None, obs:
         ]
 
     candidate_pages = pages_for_src(html_pages, obs.get("src"), period=period, series_id=series_id)
+    if series_id.startswith('nbs-retail-'):
+        findings = []
+        for field_name in fields_present:
+            hit = exact_cell(candidate_pages, series_id, labels, field_name)
+            info = dict(check=check_id, series=series_id, period=period, field=field_name, tier=tier)
+            if not hit or (period.endswith('-02') and obs.get('span') != 2):
+                findings.append(Finding(**info, status='warn', note='coverage gap: missing or ambiguous retail cell or span'))
+                continue
+            page, cell = hit
+            result = compare(cell, obs[field_name], field_name)
+            different = result == 'different'
+            findings.append(Finding(
+                **info, status=severity_for_mismatch(catalog_entry) if different else 'pass',
+                source=str(page.path), expected=cell.printed, observed=obs[field_name],
+                rule='retail_' + result,
+                evidence=f'table {cell.table} row {cell.row} column {cell.column}: {cell.label} = {cell.printed}',
+                note='value not found in the corresponding retail cell' if different else None))
+        return findings
     if not candidate_pages or not any_page_mentions_label(candidate_pages, labels):
         # Either no page was even plausibly archived for this observation's
         # release (pages_for_src's date-narrowed empty result), or none of the
@@ -133,9 +140,8 @@ def _verify_html(html_pages, catalog_entry: dict, label_entry: dict | None, obs:
             for field_name in fields_present
         ]
 
-    table = _historical_row(candidate_pages[0], series_id) if len(candidate_pages) == 1 else None
     fiscal = None
-    if series_id.startswith('mof-') and len(candidate_pages) == 1 and candidate_pages[0].source in ('fiscal', 'historical-checks'):
+    if series_id.startswith('mof-') and len(candidate_pages) == 1 and candidate_pages[0].source in ('fiscal', 'fiscal-history', 'historical-checks'):
         fiscal = _fiscal_fields(candidate_pages[0], labels)
     findings = []
     for field_name in fields_present:
@@ -144,15 +150,6 @@ def _verify_html(html_pages, catalog_entry: dict, label_entry: dict | None, obs:
             page = candidate_pages[0]
             matched = fiscal.get(field_name) == Decimal(str(value))
             evidence, scale = f"{series_id} {field_name} = {fiscal.get(field_name)}", "fiscal_clause"
-        elif table is not None:
-            page = candidate_pages[0]
-            cell = table[field_name]
-            expected = Decimal(str(value))
-            # The underlying value is itself rounded to tenths. A reported
-            # x.5 can straddle either whole-unit release amount.
-            tolerance = Decimal("0.5") if field_name in ("m", "ytd") and cell.isdigit() else 0
-            matched = cell not in ("", "-", "—") and abs(expected - Decimal(cell)) <= tolerance
-            evidence, scale = f"{series_id} {field_name} = {cell}", "table_column"
         else:
             matched, page, evidence, scale = find_value_in_pages(candidate_pages, labels, value)
         if matched:

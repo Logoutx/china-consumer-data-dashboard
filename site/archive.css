@@ -35,6 +35,12 @@
 .ar-cards a{display:inline-block;font-size:14px;margin-right:10px}
 .ar-edits{max-width:none;margin-block:18px;padding-block:14px;border-block:1px solid var(--edge)}
 .ar-edits summary{color:var(--blue);font-weight:600}
+.ar-review{max-width:none;margin:0 0 26px;padding:14px 0;border-block:1px solid var(--edge)}
+.ar-review summary{color:var(--blue);font-weight:600;cursor:pointer}
+.ar-review p{color:var(--muted);font-size:14px;line-height:1.65;margin:10px 0}
+.ar-review-export{margin:4px 0 14px;color:var(--blue)}
+.ar-review .scroll{max-width:100%;max-height:440px;overflow:auto}
+.ar-review :is(th,td){white-space:nowrap}
 @media(max-width:960px){
   .ar-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ar-chart .other{display:none}
@@ -67,3 +73,16 @@
 .ar-files{margin-top:36px;padding-top:17px;border-top:1px solid var(--edge);display:flex;flex-wrap:wrap;gap:10px 18px;color:var(--muted);font-size:13px}
 .ar-files a{color:var(--blue)}
 .ar-files a:hover{text-decoration:underline}
+
+@media(max-width:860px){
+  .ar-review table,.ar-review tbody{display:block}
+  .ar-review thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  .ar-review tbody tr{display:grid;grid-template-columns:1fr auto;gap:5px 12px;border-top:1px solid var(--edge);padding:12px 0}
+  .ar-review tbody tr :is(th,td){position:static;background:transparent;padding:0;text-align:left;border:0;white-space:normal;font-size:13px}
+  .ar-review tbody tr th{color:var(--blue);text-align:right;grid-area:1/2}
+  .ar-review tbody tr td:first-of-type{font-weight:600;grid-area:1/1}
+  .ar-review tbody tr td:nth-child(4),.ar-review tbody tr td:nth-child(6){text-align:right}
+  .ar-review td:nth-child(5)::before{content:"复核前 "}
+  .ar-review td:nth-child(6)::before{content:"发布稿 "}
+  .ar-review td:last-child{grid-column:1/-1}
+}

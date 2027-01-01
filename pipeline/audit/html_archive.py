@@ -23,9 +23,10 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
+from pipeline.audit.retail import Cell, parse_table
 from pipeline.audit.kernel import compact_text, source_contains_value, strip_html
 
 _REL_SRC_RE = re.compile(r"^rel:(\d{4})(\d{2})(\d{2})$")
@@ -36,6 +37,9 @@ class ArchivedPage:
     path: Path
     source: str  # the directory name under data/archive/ (or "fixture" for test pages)
     text: str  # already run through strip_html (NOT yet compact_text -- source_contains_value does that)
+    retail_period: str | None = None
+    published: str | None = None
+    retail_cells: dict[tuple[str, str], Cell | None] = field(default_factory=dict)
 
 
 def _extract_text(path: Path) -> str | None:
@@ -70,9 +74,18 @@ def load_archived_pages(archive_dir: Path, *, exclude_dirs: tuple[str, ...] = ("
         for path in sorted(source_dir.glob("**/*")):
             if not path.is_file() or path.suffix not in (".html", ".htm", ".json"):
                 continue
+            retail = source_dir.name in {'retail-tables', 'retail-history', 'retail-combined', 'nbs-retail', 'historical-checks'}
+            if retail and path.suffix == '.json':
+                continue
             text = _extract_text(path)
             if text:
-                pages.append(ArchivedPage(path=path, source=source_dir.name, text=text))
+                page = ArchivedPage(path=path, source=source_dir.name, text=text)
+                if retail:
+                    page.retail_period, page.retail_cells, page.published = parse_table(path)
+                    if page.retail_period and source_dir.name in {'historical-checks', 'retail-tables', 'retail-history'}:
+                        if path.stem != page.retail_period:
+                            raise ValueError(f'{path}: retail reporting month mismatch')
+                pages.append(page)
     return pages
 
 
@@ -167,6 +180,10 @@ def pages_for_src(pages: list[ArchivedPage], src: str | None, period: str | None
     its docstring) for whatever residual imprecision remains in this
     fallback pool.
     """
+    if period and series_id.startswith('nbs-retail-'):
+        return [p for p in pages if p.retail_period == period
+                and (not (src or '').startswith('rel:') or (p.published and src == 'rel:' + p.published))]
+    pages = [p for p in pages if p.source != 'retail-history']
     # Historical rechecks are filed by observation month, never by capture
     # date. Their recurring row labels must not verify other months or turn
     # an unrelated missing month into a mismatch. Each period has one source.
@@ -174,8 +191,8 @@ def pages_for_src(pages: list[ArchivedPage], src: str | None, period: str | None
         # The fiscal manifest names each page by its reporting month. A
         # September tax table cannot verify an August row, even in the same
         # year. Neither the index nor the manifest is a publication.
-        fiscal = [p for p in pages if p.source == "fiscal" and p.path.name == f"{period}.html"]
-        pages = [p for p in pages if p.source != "fiscal"]
+        fiscal = [p for p in pages if p.source in ("fiscal", "fiscal-history") and p.path.name == f"{period}.html"]
+        pages = [p for p in pages if p.source not in ("fiscal", "fiscal-history")]
         if fiscal and series_id.startswith("mof-") and not _REL_SRC_RE.match((src or "").strip()):
             return fiscal
         exact = [p for p in pages if p.source == "historical-checks" and p.path.stem == period]

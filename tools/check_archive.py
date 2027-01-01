@@ -1,5 +1,6 @@
 """Run the archive reader against a local build or a deployed URL."""
 import csv
+from collections import Counter
 from pathlib import Path
 import sys
 
@@ -50,6 +51,18 @@ def check(page, width):
     assert page.locator('tbody a').count() == 32
     page.locator('button[value=coverage]').click()
     page.wait_for_selector('.ar-edits summary')
+    page.locator('.ar-review summary').click()
+    review = page.locator('.ar-review')
+    assert review.locator('tbody a').count() == 103
+    assert review.locator('.scroll').evaluate('el=>el.scrollWidth<=el.clientWidth')
+    with page.expect_download() as export:
+        review.locator('button').click()
+    with open(export.value.path(), encoding='utf-8-sig') as f:
+        cases = list(csv.DictReader(f))
+    assert Counter(c['状态'] for c in cases) == {'一致':84, '精度不同':4, '已在库内更正':14, '来源有差异':1}
+    assert all(len(c['SHA-256']) == 64 and c['来源网址'].startswith('https://www.stats.gov.cn/')
+               and all(int(c[k]) > 0 for k in ('表','行','列')) for c in cases)
+    assert cases[0]['复核前'] == '2502.6' and cases[0]['发布稿'] == '2502'
     page.locator('[data-key=series]').select_option('mof-deed-tax')
     page.wait_for_function("val('series')==='mof-deed-tax'")
     assert '2023' in page.locator('main').inner_text()

@@ -128,11 +128,26 @@ function arFilings(a){
     }).join('')
 }
 
+const arReviewFields={m:'当期（亿元）',m_yoy:'当期同比（%）',ytd:'累计（亿元）',ytd_yoy:'累计同比（%）'}
+const arReviewStatus={unresolved:'来源有差异',corrected:'已在库内更正',rounding:'精度不同',exact:'一致'}
+const arReviewOrder={unresolved:0,corrected:1,rounding:2,exact:3}
+function arReviewRows(a){
+  return (Array.isArray(a.review)?a.review:[]).slice().sort((x,y)=>(arReviewOrder[x.status]??4)-(arReviewOrder[y.status]??4))
+}
+function arReview(a){
+  const rows=arReviewRows(a), counts=Object.keys(arReviewStatus).map(k=>arReviewStatus[k]+' '+rows.filter(r=>r.status===k).length+' 条').join(' · ')
+  return `<details class="ar-review" ${val('review')==='1'?'open':''}><summary>发布表逐值复核 · ${rows.length} 条</summary>
+    <p>${counts}</p><p>原先待核的 88 条数据均与发布稿相符，其中 4 条只能核到整数位。另有 14 条汽车类数据已按原表更正。2013 年 5 月乡村零售额采用发布稿的 2502 亿元，原库为 2502.6 亿元，差异原因待查。</p>
+    <button type="button" class="ar-review-export" ${rows.length?'':'disabled'}>导出复核 CSV</button>
+    ${rows.length?table(['状态','指标','统计期','字段','复核前','发布稿','原稿'],rows.map(r=>[
+      arEscape(arReviewStatus[r.status]||r.status),arEscape(metrics[r.series]?.name||r.series),arEscape(r.period.replace(/-02$/, ' 年 1-2 月')),arEscape(arReviewFields[r.field]||r.field),arEscape(r.observed),arEscape(r.printed),
+      /^https?:\/\//i.test(r.url||'')?external(r.url,'表 '+arEscape(r.table)+' · 行 '+arEscape(r.row)+' · 列 '+arEscape(r.column)):'—'])):'<p>暂无复核记录。</p>'}</details>`
+}
 function arCoverage(a){
   const m=Object.hasOwn(metrics,val('series'))?metrics[val('series')]:headline
   const rows=a.coverage.filter(r=>r.series===m.id).reverse(), edits=a.edits.filter(r=>r.series===m.id)
   download=()=>save(m.name+'-覆盖',[['年份','指标','收录期数','有分期链接','暂缓展示'],...rows.map(r=>[r.year,m.name,r.rows,r.linked,r.held])])
-  return `<div class="ar-heading"><div><h2>收录范围与库内改动</h2><p>覆盖当前版本的 ${db.metrics.length} 项指标。分期链接不代表已逐值核验，未列出的年份可能尚未采集。</p></div>
+  return `${arReview(a)}<div class="ar-heading"><div><h2>收录范围与库内改动</h2><p>覆盖当前版本的 ${db.metrics.length} 项指标。分期链接不代表已逐值核验，未列出的年份可能尚未采集。</p></div>
     ${select('series','指标',Object.fromEntries(db.metrics.map(m=>[m.id,m.name])),m.id)}</div>
     <p class="sub"><a class="external" href="${link(m)}">查看${m.name} →</a></p>
     <details class="ar-edits"><summary>库内改动 · ${edits.length} 条</summary>
@@ -156,4 +171,7 @@ function archive(){
         <a href="edition.sqlite" download>SQLite 数据库</a>
         <a href="vintages.csv" download>社零修订 CSV</a>
         <a href="edition-manifest.json" download>文件校验清单</a></div>`
+  main.querySelector('.ar-review-export')?.addEventListener('click',()=>save('发布表逐值复核',[
+    ['状态','指标','指标 ID','统计期','字段','口径与单位','复核前','发布稿','来源网址','表','行','列','SHA-256'],
+    ...arReviewRows(db.archive).map(r=>[arReviewStatus[r.status]||r.status,metrics[r.series]?.name||r.series,r.series,r.period,r.field,(r.period.endsWith('-02')?'1-2 月合计 · ':'')+arReviewFields[r.field],r.observed,r.printed,r.url,r.table,r.row,r.column,r.sha256])]))
 }

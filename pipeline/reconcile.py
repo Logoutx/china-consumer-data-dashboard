@@ -60,16 +60,16 @@ def update(s, period, values, src, replace=False):
         o.update(span=2, flags=['jan_feb'])
 
 
-def reconcile(series):
-    releases = read(ARCHIVE / 'retail-tables/earlier.json') | read(ARCHIVE / 'retail-tables/urls.json')
+def reconcile(series, archive=ARCHIVE):
+    releases = read(archive / 'retail-tables/earlier.json') | read(archive / 'retail-tables/urls.json')
     for p, url in releases.items():
-        rows = dict(extract(ARCHIVE / 'retail-tables' / (p + '.html'), p))
+        rows = dict(extract(archive / 'retail-tables' / (p + '.html'), p))
         if len(rows) != 26:
             raise ValueError((p, len(rows)))
         for sid, fields in rows.items():
             update(series[sid], p, fields, 'rel:' + url.split('/t')[-1][:8], sid == 'nbs-retail-auto')
     goods, share = series[ONLINE], series[SHARE]
-    for file in sorted((ARCHIVE / 'retail-combined').glob('20??-03-*_jan-feb*.html')):
+    for file in sorted((archive / 'retail-combined').glob('20??-03-*_jan-feb*.html')):
         if file.stem >= '2015-02':
             period = file.name[:4] + '-02'
             fields = dict(extract(file, period))[ONLINE]
@@ -97,15 +97,15 @@ def reconcile(series):
         s['observations'].sort(key=lambda r: r['period'])
 
 
-def sync_catalog():
+def sync_catalog(data=DATA):
     """Keep registry coverage and base units aligned with the actual series files."""
-    path = DATA / 'catalog.json'
+    path = data / 'catalog.json'
     lines = path.read_text().splitlines()
     for i, line in enumerate(lines):
         if '"file": "data/' not in line:
             continue
         entry = json.loads(line.strip().rstrip(','))
-        doc = read(DATA.parent / entry['file'])
+        doc = read(data.parent / entry['file'])
         periods = doc.get('periods') or [r['period'] for r in doc['observations']]
         entry.update(start=periods[0], latest=periods[-1])
         if entry['id'] == SHARE:

@@ -1,0 +1,42 @@
+{
+  "2016-09": {
+    "url": "https://www.stats.gov.cn/english/PressRelease/201610/t20161020_1412060.html",
+    "sha256": "a2b2a8424a4917668d3587aa20c4eb8e4e3438ed2fec92bb609e6e70f6a014fe"
+  },
+  "2017-03": {
+    "url": "https://www.stats.gov.cn/english/PressRelease/201704/t20170418_1485782.html",
+    "sha256": "8865c06a165b652ba724c7dd43da5621d70f87a56eab58f6c131ff27df9202c3"
+  },
+  "2017-05": {
+    "url": "https://www.stats.gov.cn/english/PressRelease/201706/t20170615_1503805.html",
+    "sha256": "b0b8525425309dd0c2dbc4a454b29e0ea18771265a4bf854cfb2aa52df487c30"
+  },
+  "2017-10": {
+    "url": "https://www.stats.gov.cn/english/PressRelease/201711/t20171115_1553775.html",
+    "sha256": "c30cf747439be7e7e9b0d7cd9157bab239fd4353923d24a2be8f78e438801353"
+  },
+  "2018-08": {
+    "url": "https://www.stats.gov.cn/english/PressRelease/201809/t20180914_1623027.html",
+    "sha256": "fe9ac6c8a3ca5d002e4d1788cb521280f265ff5dd9d693b518eb5e8ba21e3e05"
+  },
+  "2018-09": {
+    "url": "https://www.stats.gov.cn/english/PressRelease/201810/t20181022_1629026.html",
+    "sha256": "ae8c845a72e592133d8b84d852524531ed1d0885d629249b8022d0f4257a6f8b"
+  },
+  "2018-12": {
+    "url": "https://www.stats.gov.cn/english/PressRelease/201901/t20190124_1646614.html",
+    "sha256": "a7f708fc314ca5ced9d1c23d9b185611d4ba409f6beefcbc4be5ca549758d284"
+  },
+  "2019-06": {
+    "url": "https://www.stats.gov.cn/english/PressRelease/201907/t20190717_1676774.html",
+    "sha256": "99fb3b0d8727c3116598fb9ed2ed0ec3fa46c599381ade149423d6a6bae89ece"
+  },
+  "2019-07": {
+    "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900417.html",
+    "sha256": "1b62f083389ee2e4947351c9379ccbd3c66e7283f750e0af0e460a4e88ec92c3"
+  },
+  "2019-08": {
+    "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900451.html",
+    "sha256": "fc78ee2529033b4086d32cee2fce25680e03c7471ed0eda04e2cf829fc4317fd"
+  }
+}

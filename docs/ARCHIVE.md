@@ -42,6 +42,52 @@ remains available in the other navigation tabs.
   corrections and migrations with unknown dates. A missing year can mean
   that the archive has no observations.
 
+## Historical review against d1e8ee4
+
+[Read the 103 checks](https://www.techdrafts.com/china-consumer-data-dashboard/#archive?tab=coverage&review=1)
+or query the SQLite table `retail_review`. The original 88 flags comprise
+84 exact matches and 4 amounts consistent with the whole units published.
+The latter leave the decimal digits unconfirmed. All 88 values were retained.
+January–February releases cover both months. The importer skips April 2018
+because the English cumulative column ends in March.
+
+Extending the check beyond the queue identified 13 automobile growth rates
+and 1 amount requiring correction. November 2022 automobile sales growth
+changed from +0.3% to −4.2%. The May 2013 rural series had 2502.6 in the
+earlier import and 2502 in the release, in units of CNY 100 million.
+The chart uses the release figure. The reason remains unknown. The edits
+retain the earlier values and source tags. These are database changes,
+not evidence of a revision by the publisher.
+
+The SQLite table `backfill` lists the release URL and archive file for
+each of 4,904 retail and 134 fiscal fields added, including additions to
+existing rows whose earlier source tags remain in place. The 33 derived
+entries (18 online shares and 15 sums of five taxes) are separate.
+A missing amount is never reconstructed from a published growth rate.
+Eleven months of ambiguous fiscal coverage remain withheld across six
+series. Missing evidence for a value does not imply a missing observation.
+
+### RSI checks
+
+Freeze the queue before improving the matcher. Cross-check period, scope,
+measure, units and duplicates with an independent reader. Run altered cases
+for wrong dates, neighboring rows, swapped measures, signs and source tampering.
+The wrong-year citation challenge caught a false pass. A dated citation
+must now match both the release date and reporting period.
+
+Run the following on a clean checkout. The retail command defaults to a dry
+run. The fiscal command can fill missing rows. Both should find zero additions
+on the accepted edition. Compare the independent check across all strata,
+including gaps newly exposed by requiring the correct source document.
+
+```sh
+python -m pipeline.retail_history
+python -m pipeline.fiscal_history
+python -m pytest -q pipeline/tests/test_{retail_challenge,retail_history,fiscal_history}.py
+python -m pipeline.build --out site-data
+python -m pipeline.audit --site-data site-data --offline --samples-per-section 100000
+```
+
 ## Preserve and reproduce
 
 The shared fetcher and supplemental release importer preserve successful HTTP

@@ -1,0 +1,17 @@
+[
+  {"series": "nbs-retail-rural", "period": "2013-05", "field": "m", "observed": 2502.6, "source": "natdata:monthly", "printed": 2502.0, "status": "unresolved"},
+  {"series": "nbs-retail-auto", "period": "2018-11", "field": "m_yoy", "observed": -15.7, "source": "legacy:2018-11", "printed": -10.0, "status": "corrected"},
+  {"series": "nbs-retail-auto", "period": "2019-10", "field": "m_yoy", "observed": -0.8, "source": "legacy:2019-10", "printed": -3.3, "status": "corrected"},
+  {"series": "nbs-retail-auto", "period": "2019-11", "field": "m_yoy", "observed": 0.2, "source": "legacy:2019-11", "printed": -1.8, "status": "corrected"},
+  {"series": "nbs-retail-auto", "period": "2020-10", "field": "m_yoy", "observed": 14.9, "source": "legacy:2020-10", "printed": 12.0, "status": "corrected"},
+  {"series": "nbs-retail-auto", "period": "2020-11", "field": "m_yoy", "observed": 15.9, "source": "legacy:2020-11", "printed": 11.8, "status": "corrected"},
+  {"series": "nbs-retail-auto", "period": "2021-10", "field": "m_yoy", "observed": -8.4, "source": "legacy:2021-10", "printed": -11.5, "status": "corrected"},
+  {"series": "nbs-retail-auto", "period": "2021-11", "field": "m_yoy", "observed": -6, "source": "legacy:2021-11", "printed": -9.0, "status": "corrected"},
+  {"series": "nbs-retail-auto", "period": "2022-06", "field": "m_yoy", "observed": 17.7, "source": "legacy:2022-06", "printed": 13.9, "status": "corrected"},
+  {"series": "nbs-retail-auto", "period": "2022-07", "field": "m_yoy", "observed": 14.3, "source": "legacy:2022-07", "printed": 9.7, "status": "corrected"},
+  {"series": "nbs-retail-auto", "period": "2022-08", "field": "m_yoy", "observed": 21.2, "source": "legacy:2022-08", "printed": 15.9, "status": "corrected"},
+  {"series": "nbs-retail-auto", "period": "2022-09", "field": "m_yoy", "observed": 19.2, "source": "legacy:2022-09", "printed": 14.2, "status": "corrected"},
+  {"series": "nbs-retail-auto", "period": "2022-10", "field": "m_yoy", "observed": 8.8, "source": "legacy:2022-10", "printed": 3.9, "status": "corrected"},
+  {"series": "nbs-retail-auto", "period": "2022-11", "field": "m", "observed": 3787.1, "source": "legacy:2022-11", "printed": 3788.0, "status": "corrected"},
+  {"series": "nbs-retail-auto", "period": "2022-11", "field": "m_yoy", "observed": 0.3, "source": "legacy:2022-11", "printed": -4.2, "status": "corrected"}
+]

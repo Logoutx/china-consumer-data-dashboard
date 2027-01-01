@@ -92,69 +92,112 @@ series:
   nbs-retail-above-quota:
     label_zh: 限额以上单位消费品零售额
     unit: 亿元
+    alt_labels:
+    - 'Of Which: Retail Sales of the Enterprises (units) above Designated Size'
   nbs-retail-above-quota-catering:
     label_zh: 限额以上单位餐饮收入
     unit: 亿元
+    alt_labels:
+    - 'Of which: Income of Catering Services of the Enterprises (units) above Designated Size'
   nbs-retail-above-quota-goods:
     label_zh: 限额以上单位商品零售额
     unit: 亿元
+    alt_labels:
+    - 限额以上单位商品零售
+    - 'Of which: Income of Retail Sales of Goods of the Enterprises (units) above Designated Size'
   nbs-retail-auto:
     label_zh: 汽车消费零售额
     unit: 亿元
+    alt_labels:
+    - 汽车类
+    - Automobile
   nbs-retail-cat-beverage:
     label_zh: 饮料类
     unit: 亿元
+    alt_labels:
+    - Beverages,
   nbs-retail-cat-building-materials:
     label_zh: 建筑及装潢材料类
     unit: 亿元
+    alt_labels:
+    - Building and Decoration Materials
   nbs-retail-cat-communication:
     label_zh: 通讯器材类
     unit: 亿元
+    alt_labels:
+    - Communication Appliances
   nbs-retail-cat-cosmetics:
     label_zh: 化妆品类
     unit: 亿元
+    alt_labels:
+    - Cosmetics
   nbs-retail-cat-cultural-office:
     label_zh: 文化办公用品类
     unit: 亿元
+    alt_labels:
+    - Cultural and Office Appliances
   nbs-retail-cat-daily-goods:
     label_zh: 日用品类
     unit: 亿元
   nbs-retail-cat-furniture:
     label_zh: 家具类
     unit: 亿元
+    alt_labels:
+    - Furniture
   nbs-retail-cat-garments:
     label_zh: 服装、鞋帽、针纺织品类
     unit: 亿元
+    alt_labels:
+    - Garments, Footwear, Hats, Knitwear
   nbs-retail-cat-gold-jewelry:
     label_zh: 金银珠宝类
     unit: 亿元
+    alt_labels:
+    - Gold, Silver and Jewelry
   nbs-retail-cat-grain-food:
     label_zh: 粮油、食品类
     unit: 亿元
+    alt_labels:
+    - 'Of which: Grain, Oil, Foodstuff'
   nbs-retail-cat-household-appliances:
     label_zh: 家用电器和音像器材类
     unit: 亿元
+    alt_labels:
+    - Household Appliances and AV Equipment
   nbs-retail-cat-medicine:
     label_zh: 中西药品类
     unit: 亿元
+    alt_labels:
+    - Traditional Chinese and Western Medicines
   nbs-retail-cat-petroleum:
     label_zh: 石油及制品类
     unit: 亿元
+    alt_labels:
+    - Petroleum and Related Products
   nbs-retail-cat-sports-entertainment:
     label_zh: 体育、娱乐用品类
     unit: 亿元
+    alt_labels:
+    - Sports and Recreation Articles
   nbs-retail-cat-tobacco-alcohol:
     label_zh: 烟酒类
     unit: 亿元
+    alt_labels:
+    - Tobacco and Liquor
   nbs-retail-catering:
     label_zh: 餐饮收入
     unit: 亿元
+    alt_labels:
+    - Catering Services
   nbs-retail-ex-auto:
     label_zh: 除汽车以外的消费品零售额
     unit: 亿元
   nbs-retail-goods:
     label_zh: 商品零售额
     unit: 亿元
+    alt_labels:
+    - 商品零售
+    - Retail Sales of Goods
   nbs-retail-online-goods:
     label_zh: 网上商品零售额
     unit: 亿元
@@ -169,12 +212,20 @@ series:
   nbs-retail-rural:
     label_zh: 乡村消费品零售额
     unit: 亿元
+    alt_labels:
+    - 乡村
+    - At and Below County Level
   nbs-retail-total:
     label_zh: 社会消费品零售总额
     unit: 亿元
+    alt_labels:
+    - Total Retail Sales of Consumer Goods
   nbs-retail-urban:
     label_zh: 城镇消费品零售额
     unit: 亿元
+    alt_labels:
+    - 城镇
+    - City
   nbs-consumption-clothing:
     label_zh: 衣着消费支出
     unit: 元

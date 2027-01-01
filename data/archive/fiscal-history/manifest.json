@@ -1,0 +1,488 @@
+[
+  {
+    "period": "2016-02",
+    "file": "2016-02.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201603/t20160316_1911309.htm",
+    "sha256": "10b0ade9c0b58961a5cd812bd75fd8e0a740bb61ada73b8dfb468c24134c92f7"
+  },
+  {
+    "period": "2016-03",
+    "file": "2016-03.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201604/t20160415_1951291.htm",
+    "sha256": "9f7c0faf42d5feb5667680a7042a79db81357e727e63dae2e48cc093ce2389c5"
+  },
+  {
+    "period": "2016-06",
+    "file": "2016-06.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201607/t20160715_2358299.htm",
+    "sha256": "60b3ef95d90b2c29be21e05cadeb2ed20eab734f1a43489b33798f01aad62dfb"
+  },
+  {
+    "period": "2016-09",
+    "file": "2016-09.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201610/t20161019_2438319.htm",
+    "sha256": "b4c0aea439aeb44e3f7d75f6847dd5f00f668d9da7a573619fd5641919a08f98"
+  },
+  {
+    "period": "2016-12",
+    "file": "2016-12.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201701/t20170123_2526014.htm",
+    "sha256": "b45c1f04d4d16d3f02e682a3f020167cd5085c7b9da18e6382d7a6cd3be09968"
+  },
+  {
+    "period": "2017-02",
+    "file": "2017-02.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201703/t20170315_2557696.htm",
+    "sha256": "67fc45747bfe3077d76b3ad72dbbe69f97796aeb28c20b7219a96e23016d3424"
+  },
+  {
+    "period": "2017-12",
+    "file": "2017-12.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201801/t20180125_2800116.htm",
+    "sha256": "53924394b839220db593a774c418ed98258e79158cb670b6a977df5eaa8b0fa2"
+  },
+  {
+    "period": "2018-02",
+    "file": "2018-02.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201803/t20180321_2846272.htm",
+    "sha256": "cdde2cf9cc01e6c1422c18fb2a4e860ef0114b8fdf9cdbd5d88114d1d2bf747f"
+  },
+  {
+    "period": "2018-03",
+    "file": "2018-03.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201804/t20180418_2872296.htm",
+    "sha256": "151d9a401b495239b3a289246e9a5ea971e102d511498606bad58a44558a1ab3"
+  },
+  {
+    "period": "2018-04",
+    "file": "2018-04.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201805/t20180514_2894051.htm",
+    "sha256": "336196c4ddf0a4e44d889f3f6015e7a016588cf07477e8be945e11292787ebcf"
+  },
+  {
+    "period": "2018-05",
+    "file": "2018-05.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201806/t20180614_2929000.htm",
+    "sha256": "0b12930ac900901e77019d3351d11486aa88de1bab1b8c7bcff9dba2dc2f5fca"
+  },
+  {
+    "period": "2018-06",
+    "file": "2018-06.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201807/t20180717_2962605.htm",
+    "sha256": "e9e546b55ec3c3886c02bd3e8fa994d622d3e136b3086512b84b1de326e5bf46"
+  },
+  {
+    "period": "2018-07",
+    "file": "2018-07.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201808/t20180813_2986604.htm",
+    "sha256": "6b3dc83b58545c2f78f414586d1e0c8fa9fbfb9e9764de57b6e388f7362cc2c3"
+  },
+  {
+    "period": "2018-08",
+    "file": "2018-08.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201809/t20180912_3018274.htm",
+    "sha256": "28ae357c78e576c667b88be4adfb5d193a0ba1b1d0f6e7a789d37d1ce6a867fd"
+  },
+  {
+    "period": "2018-09",
+    "file": "2018-09.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201810/t20181018_3049941.htm",
+    "sha256": "6970725d72d0abca0ab587b89f2021bd7cdb661b77bb152526851f479698edf6"
+  },
+  {
+    "period": "2018-10",
+    "file": "2018-10.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201811/t20181113_3066040.htm",
+    "sha256": "097fbb237638ab1ca7fc9c983d3bceac569cc23ec13b32f244d4dabd912662db"
+  },
+  {
+    "period": "2018-11",
+    "file": "2018-11.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201812/t20181213_3092474.htm",
+    "sha256": "1b6851e266daa6068b26fedb2b9dac051ef3b9c83d9cf7de99d55d4c607f815f"
+  },
+  {
+    "period": "2018-12",
+    "file": "2018-12.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201901/t20190123_3131221.htm",
+    "sha256": "b578ad92fe38ec6ca41d1c9988b4b6b0eed307d41a8d2328d72c1aa218f12ffc"
+  },
+  {
+    "period": "2019-02",
+    "file": "2019-02.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201903/t20190318_3195073.htm",
+    "sha256": "710b1a25ffc8793003f4e8a3bc92367f18e67f01af3020b77d98b925590d28bd"
+  },
+  {
+    "period": "2019-03",
+    "file": "2019-03.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201904/t20190416_3226133.htm",
+    "sha256": "578dd5b85a0ee1867753a56911ad663ed8c2340c3c6b1bccc33b8ec22c890143"
+  },
+  {
+    "period": "2019-04",
+    "file": "2019-04.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201905/t20190513_3256526.htm",
+    "sha256": "c0d41ea1df6bc2fa078b558834e2b089be93120c12649b71bb6f2d0e9c7e2574"
+  },
+  {
+    "period": "2019-05",
+    "file": "2019-05.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201906/t20190614_3277502.htm",
+    "sha256": "726522526544e5170e96e52dbd9343e76ba977d61cc8ffb1d7a9be4bd29ed79a"
+  },
+  {
+    "period": "2019-06",
+    "file": "2019-06.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201907/t20190716_3301309.htm",
+    "sha256": "409ca9cdc92b9af893f578ed86eb1b36ec6cfb797b51bd5404f17a219ed8afbf"
+  },
+  {
+    "period": "2019-07",
+    "file": "2019-07.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201908/t20190816_3365669.htm",
+    "sha256": "b9d1e7b763586b0d939cccc3ce2bcc1a44f2e9d07e88be6a2430490646b399a3"
+  },
+  {
+    "period": "2019-08",
+    "file": "2019-08.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201909/t20190917_3387489.htm",
+    "sha256": "1e8ae73e515067739519c2f652f4ee757d9314d3bf95029e4a52985d6f0bca62"
+  },
+  {
+    "period": "2019-09",
+    "file": "2019-09.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201910/t20191017_3404670.htm",
+    "sha256": "115ddd44347e668899b1141a892c1fdf4655ed34735cb2f617b8394109474eaa"
+  },
+  {
+    "period": "2019-10",
+    "file": "2019-10.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201911/t20191119_3425243.htm",
+    "sha256": "193825c270458ac546de4b1b910183bf494c026cdff06f2c61260b8badbddb60"
+  },
+  {
+    "period": "2019-11",
+    "file": "2019-11.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/201912/t20191217_3443437.htm",
+    "sha256": "029be19411f98250c8b596830a93318d62971f30258dda7d6f2f179ca345b758"
+  },
+  {
+    "period": "2019-12",
+    "file": "2019-12.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202002/t20200210_3467695.htm",
+    "sha256": "15c11ef329411ea23035c1498f58ab544ec095f54e6e52bb3868760d5928ce51"
+  },
+  {
+    "period": "2020-02",
+    "file": "2020-02.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202003/t20200324_3487618.htm",
+    "sha256": "86affa14d60b17a1b2a54f2197abf95e63fc32efd7fdf110b41db8cdaf6baac9"
+  },
+  {
+    "period": "2020-03",
+    "file": "2020-03.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202004/t20200420_3501077.htm",
+    "sha256": "40ec9790a277f6006f79045a4cc4e20906bd6539977562cb33fc188ed1e2d9f3"
+  },
+  {
+    "period": "2020-04",
+    "file": "2020-04.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202005/t20200518_3515422.htm",
+    "sha256": "ff720e4150f28c687fd3815351f521a10f0474f04da66bca0d8d7e0481684e2b"
+  },
+  {
+    "period": "2020-05",
+    "file": "2020-05.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202006/t20200618_3534764.htm",
+    "sha256": "54f086fdc49fba6beafe646d3236e7651f303f7d69029a0a3c4014821ef54690"
+  },
+  {
+    "period": "2020-06",
+    "file": "2020-06.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202007/t20200717_3551313.htm",
+    "sha256": "1607a33d8cdd17293a19a481a833c9b287834d603097081051d58a276ba0c198"
+  },
+  {
+    "period": "2020-07",
+    "file": "2020-07.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202008/t20200819_3571405.htm",
+    "sha256": "0e86ffc45e0759705c993898dd4495712953c23545722b4e43c99775ae7e8804"
+  },
+  {
+    "period": "2020-08",
+    "file": "2020-08.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202009/t20200918_3591124.htm",
+    "sha256": "5c57e10f5381f5d993ce40c4c180c9ff64b5c29f04b4499968cb8ecc8e7ca348"
+  },
+  {
+    "period": "2020-09",
+    "file": "2020-09.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202010/t20201021_3608237.htm",
+    "sha256": "317da7a9cb3cc85edfcf3c60762c79eb51f505257e04da3e6c4f967e96e3f5d6"
+  },
+  {
+    "period": "2020-10",
+    "file": "2020-10.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202011/t20201118_3625212.htm",
+    "sha256": "e6b65ec5836a07ed0d922330b7ccaf992e579664051fb6ca8b054b6737745c1c"
+  },
+  {
+    "period": "2020-11",
+    "file": "2020-11.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202012/t20201215_3634732.htm",
+    "sha256": "8d24fc73965b3e31341be6d7cd45fd495f709c56f9aaf25f9cd0f25c645d3623"
+  },
+  {
+    "period": "2020-12",
+    "file": "2020-12.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202101/t20210128_3650522.htm",
+    "sha256": "1632363bc4d1417dff3a2ad0322088f8bdc40a9c4f716bdfbc1ea421718332f5"
+  },
+  {
+    "period": "2021-02",
+    "file": "2021-02.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202103/t20210318_3672268.htm",
+    "sha256": "f01283e2201f04f6cde62e6e71c91f3daa0f8b040c78ccd284e28026b2e08d18"
+  },
+  {
+    "period": "2021-03",
+    "file": "2021-03.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202104/t20210421_3689433.htm",
+    "sha256": "46bf642718f01ddb7b874a87171dfbb0de914298c24b06b088559e73c96d6137"
+  },
+  {
+    "period": "2021-04",
+    "file": "2021-04.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202105/t20210521_3706159.htm",
+    "sha256": "f108429d112124b6f1a92ed8f52ecc5f6edf6dc9fa780ffee9da60c316cb01f2"
+  },
+  {
+    "period": "2021-05",
+    "file": "2021-05.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202106/t20210617_3720863.htm",
+    "sha256": "9cfe2b50932fd6a0bae4e9f827bd6229249a8074a1982a8f66b7a9fc7634a943"
+  },
+  {
+    "period": "2021-06",
+    "file": "2021-06.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202107/t20210720_3739108.htm",
+    "sha256": "eda52c8b40fbc72ae930234c3f96aedd3dd30664d801ce7e2b22ef60c0fa6c87"
+  },
+  {
+    "period": "2021-07",
+    "file": "2021-07.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202108/t20210819_3746445.htm",
+    "sha256": "fcc5b9c969d6e14535901d3008fb72069811abbff68811bd6c0ba1965e4ecb66"
+  },
+  {
+    "period": "2021-08",
+    "file": "2021-08.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202109/t20210917_3753521.htm",
+    "sha256": "f27dea68e737c976ece30bee0673781f9fecf6b555aad3055d120b26760ff51a"
+  },
+  {
+    "period": "2021-09",
+    "file": "2021-09.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202110/t20211022_3760014.htm",
+    "sha256": "53a3da5700985a8c87b183dc91859531702896d3ff0827136132d8ef422bdc86"
+  },
+  {
+    "period": "2021-10",
+    "file": "2021-10.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202111/t20211119_3767219.htm",
+    "sha256": "ff9828a0c4e1f0329c61456479f4c4c628867657cc11661f007d84552ef786f2"
+  },
+  {
+    "period": "2021-11",
+    "file": "2021-11.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202112/t20211217_3775786.htm",
+    "sha256": "d34618f9229e0e6a407495e0c80eac59f52af515c8680a2ada9a507bd7327dff"
+  },
+  {
+    "period": "2021-12",
+    "file": "2021-12.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202201/t20220128_3785692.htm",
+    "sha256": "0f4921f527a956dcc4fca966252d17ddf85313c2716793934cec5b5bb820c27c"
+  },
+  {
+    "period": "2022-02",
+    "file": "2022-02.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202203/t20220318_3796233.htm",
+    "sha256": "d7d2734f48c74ff7089f78a6f5314ed463ca32dd518dfa21c4f3e3b27e028377"
+  },
+  {
+    "period": "2022-03",
+    "file": "2022-03.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202204/t20220420_3804357.htm",
+    "sha256": "81a24b473ba4adf3369849378e153e9a43012697e4fe567da97f0f91b7ff33f8"
+  },
+  {
+    "period": "2022-04",
+    "file": "2022-04.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202205/t20220517_3810958.htm",
+    "sha256": "6fd22d038128774171b3fe4121a45c0b39fe0fa71d2e59b10a5c6dd62872de90"
+  },
+  {
+    "period": "2022-05",
+    "file": "2022-05.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202206/t20220616_3818568.htm",
+    "sha256": "eafb3c11e146e5128fd202ba129e80da76fc429c7ad97b0994d20bfeb6d6355b"
+  },
+  {
+    "period": "2022-06",
+    "file": "2022-06.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202207/t20220714_3827010.htm",
+    "sha256": "3e62b97171e1a427a1bdef1e05cb40382792918bee3d59ef7c5a734e8de72b8d"
+  },
+  {
+    "period": "2022-07",
+    "file": "2022-07.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202208/t20220817_3834300.htm",
+    "sha256": "54a35b78dd234ac51bd07084ba828f091642738c41302bbdbe70e89650f2b573"
+  },
+  {
+    "period": "2022-08",
+    "file": "2022-08.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202209/t20220916_3840932.htm",
+    "sha256": "5fa1917a8255800e656e121ea17650bf733b8f3014b1572ae7a53d7bad4e1396"
+  },
+  {
+    "period": "2022-09",
+    "file": "2022-09.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202210/t20221025_3847842.htm",
+    "sha256": "5c2abcb64f55c99537499fbfc0bab2fe2dee6a67afa75490a12761e8d65c289d"
+  },
+  {
+    "period": "2022-10",
+    "file": "2022-10.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202211/t20221116_3851724.htm",
+    "sha256": "5218db78d3f405c89af3feca13f1d4d99493fa86210170c32897505a4af19318"
+  },
+  {
+    "period": "2022-11",
+    "file": "2022-11.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202212/t20221220_3858837.htm",
+    "sha256": "b34260cd14236c31769d11a172ed6a45b9a726d0f5475971f9c498361255bc93"
+  },
+  {
+    "period": "2022-12",
+    "file": "2022-12.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202301/t20230130_3864368.htm",
+    "sha256": "fcdb81f8ad4d21dd45f677abe443ded51d35685458d36e6ef043f8f5f4fd42fe"
+  },
+  {
+    "period": "2023-02",
+    "file": "2023-02.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202303/t20230317_3873328.htm",
+    "sha256": "1c09f915d4d0e383d3b949e30b91d7ea3dd0c05fc526ade5897047803fee853e"
+  },
+  {
+    "period": "2023-03",
+    "file": "2023-03.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202304/t20230417_3879297.htm",
+    "sha256": "065a2ce27f5d1f4a30efb505ccf23711ea6cd73fb25664c5f292be07d4ab08d1"
+  },
+  {
+    "period": "2023-04",
+    "file": "2023-04.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202305/t20230518_3885232.htm",
+    "sha256": "2a9a9d7d6abcde2d0231cf5d9106a742745262283684780b03fda4cfe1deba12"
+  },
+  {
+    "period": "2023-05",
+    "file": "2023-05.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202306/t20230616_3891062.htm",
+    "sha256": "4fe77a663dd1674dddc7fea59278dafc5dbb7846fcd9e70199653cf67a000d4b"
+  },
+  {
+    "period": "2023-06",
+    "file": "2023-06.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202307/t20230719_3897130.htm",
+    "sha256": "bebe179d6ecac8985fa86939ce1dca46bbcf04039519dd562559fa97a640c4d9"
+  },
+  {
+    "period": "2023-07",
+    "file": "2023-07.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202308/t20230821_3903162.htm",
+    "sha256": "74e05518001bb970efe56bad0d823d884ef3a5e29df802d9ec1ede4ed5bf9767"
+  },
+  {
+    "period": "2023-08",
+    "file": "2023-08.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202309/t20230915_3907507.htm",
+    "sha256": "e3c6a66ddff959b9cd4fa9de8264da359840bc7b5cd4dd22e337d6c69c5eb0f4"
+  },
+  {
+    "period": "2023-10",
+    "file": "2023-10.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202311/t20231115_3916710.htm",
+    "sha256": "f10ede40905341c2cfc15ba40e0968e37b648e2e480c8aa2154ff07aabd32b01"
+  },
+  {
+    "period": "2023-11",
+    "file": "2023-11.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202312/t20231215_3922522.htm",
+    "sha256": "1e6201ece3bde97b6a7db7f9d0ede2d473355a47042294fd0d3d1ce8597b405b"
+  },
+  {
+    "period": "2023-12",
+    "file": "2023-12.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202402/t20240201_3928009.htm",
+    "sha256": "5b003151d788da18bcdcb73f8bc93cf01efdbb53ae492894df5a6e2a9f63c9c6"
+  },
+  {
+    "period": "2024-02",
+    "file": "2024-02.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202403/t20240321_3931078.htm",
+    "sha256": "afdb13273a20284c4efcc60fe04de0d35513f4720dc099ca4c99356825cfd63e"
+  },
+  {
+    "period": "2024-03",
+    "file": "2024-03.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202404/t20240422_3933193.htm",
+    "sha256": "2cefe0ab50612ee7359d14c464ee2157d54f92e7b35d959d24ea39f18140b501"
+  },
+  {
+    "period": "2024-04",
+    "file": "2024-04.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202405/t20240517_3935136.htm",
+    "sha256": "18bf5ea6a74fb4525454076cca1032a08077445ccbd024f8b14c07f499997391"
+  },
+  {
+    "period": "2024-05",
+    "file": "2024-05.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202406/t20240624_3937803.htm",
+    "sha256": "5d38906c4e13a18dfd7e82c59b4a4d3f23d61555b49e36c6652403881439118c"
+  },
+  {
+    "period": "2024-06",
+    "file": "2024-06.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202407/t20240722_3939942.htm",
+    "sha256": "799590d7c8c9754fb760be7e7b35ee68d3e6f2a29a200c76fca88edf36f3b712"
+  },
+  {
+    "period": "2024-09",
+    "file": "2024-09.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202410/t20241025_3946291.htm",
+    "sha256": "cfad920c16abd90808f1f2bd8db9ca0ebb1814527c0214242ecc10edfc51fc10"
+  },
+  {
+    "period": "2024-10",
+    "file": "2024-10.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202411/t20241118_3947753.htm",
+    "sha256": "04d6f7d293044be74788a33aeb7f3e7db07d9b55cd21e7b23c0efe5a631f4a26"
+  },
+  {
+    "period": "2024-11",
+    "file": "2024-11.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202412/t20241216_3949757.htm",
+    "sha256": "8ae6980c5105c86eb73b8b2706725c4c09ca09ba72700e972753a7fe37f89ea1"
+  },
+  {
+    "period": "2024-12",
+    "file": "2024-12.html",
+    "url": "https://gks.mof.gov.cn/tongjishuju/202501/t20250124_3955083.htm",
+    "sha256": "1e108a6ec893fc0e694938381df2afdc58a518933563fb3f3a62599b26931c99"
+  }
+]

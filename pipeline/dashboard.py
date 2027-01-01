@@ -8,7 +8,8 @@ import re
 from pathlib import Path
 
 from pipeline.reconcile import ARCHIVE, DATA, ONLINE, SHARE, read, reconcile
-from pipeline.archive import compile_archive
+from pipeline.archive import compile_archive, retail_review
+from pipeline.retail_history import releases
 from pipeline.edition import write_edition
 
 ROOT = DATA.parent
@@ -45,6 +46,14 @@ def release_urls():
             links['retail'].update(read(f))
     for p, r in read(ARCHIVE / 'retail-combined/sources.json').items():
         links['retail'][p] = r['url']
+    for period, _, url in releases(ARCHIVE):
+        if period != '2018-04':  # The archived English page has conflicting month headers.
+            links['retail'][period] = url
+    for record in read(ARCHIVE / 'fiscal-history/manifest.json'):
+        links['fiscal'][record['period']] = record['url']
+    for period, url in read(ARCHIVE / 'historical-checks/sources.json').items():
+        if url.startswith('https://gks.mof.gov.cn/'):
+            links['fiscal'][period] = url
     for folder, key in [('nbs-retail','retail'),('nbs-cpi','prices')]:
         for f in sorted((ARCHIVE / folder).glob('*.html')):
             page = f.read_text()
@@ -53,12 +62,12 @@ def release_urls():
                 y,m = map(int,match.groups())
                 links[key][f'{y-int(m==1)}-{(m-2)%12+1:02}'] = match[0]
     for folder in ['households','housing','fiscal']:
-        for path in (ARCHIVE / folder).glob('*manifest.json'):
+        for path in sorted((ARCHIVE / folder).glob('*manifest.json')):
             data = read(path)
             for r in (data['releases'] if isinstance(data,dict) else data):
                 links[folder][r['period']] = r['url']
     links['loans'] = read(ARCHIVE / 'loans/urls.json')
-    for f in (ARCHIVE / 'pbc-money').glob('*.html'):
+    for f in sorted((ARCHIVE / 'pbc-money').glob('*.html')):
         match = re.search(r'https?://www.pbc.gov.cn/goutongjiaoliu/113456/113469/(\d{4})(\d\d)\d+/index.html',f.read_text())
         if match:
             y,m = map(int,match.groups())
@@ -128,6 +137,10 @@ def prepare(entry, s):
         notes.append('按有数据的城市计算。各城市权重相同，上涨城市数按环比大于 0 统计。')
     if sid == 'mof-real-estate-tax-total':
         notes.append('契税、房产税、城镇土地使用税、土地增值税和耕地占用税之和。')
+    if sid == 'nbs-retail-rural':
+        notes.append('2013 年 5 月按发布稿列示 2502 亿元。原库记录为 2502.6 亿元，差异原因待核。')
+    if sid == 'nbs-retail-auto':
+        notes.append('按限额以上单位汽车类原表核对。旧库的 13 条当月同比和 1 条金额已更正，旧值见发布档案。')
     if sid.startswith('nbs-gdp-contribution'):
         notes.append('该项对 GDP 增长的拉动幅度除以同期 GDP 增速。')
     if sid.startswith('cflp-'):
@@ -141,8 +154,7 @@ def prepare(entry, s):
     spec = measures(sid,s)
     for r in s['observations']:
         p = r['period']
-        if ((sid.startswith('mof-') and sid != 'mof-land-transfer-revenue' and p in TAX_MIX)
-            or (sid == 'nbs-retail-auto' and p < '2023-02' and r.get('span') != 2)):
+        if sid.startswith('mof-') and sid != 'mof-land-transfer-revenue' and p in TAX_MIX:
             held.append(p)
             continue
         point = {'p':p}
@@ -205,6 +217,8 @@ def dataset():
                     raise ValueError((city,kind,field))
     links = release_urls()
     archive = compile_archive(ROOT, metrics, links, series)
+    archive['backfill'] = read(ARCHIVE / 'backfill.json')
+    archive['review'] = retail_review(ARCHIVE, links, series)
     return dict(groups=GROUPS, metrics=metrics, periods=periods, cities=cells, links=links, archive=archive)
 
 

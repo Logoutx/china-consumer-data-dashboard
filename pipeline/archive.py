@@ -165,3 +165,48 @@ def compile_archive(root: Path, metrics, links, series):
     edits = [dict(series=sid, **edit) for sid, item in series.items() for edit in item.get('revisions', [])]
     return dict(**catalog, vintages=vintages, edits=edits, coverage=coverage(metrics, links),
                 filings=issuer_reports(directory))
+
+
+def retail_review(directory, links, series):
+    """Recheck the frozen queue and reviewed edits against their archived cells."""
+    from pipeline.audit.html_archive import load_archived_pages, pages_for_src
+    from pipeline.audit.labels import label_candidates, load_labels
+    from pipeline.audit.retail import compare, exact_cell
+
+    pages = load_archived_pages(directory)
+    labels = load_labels()
+    data = {sid: {o['period']: o for o in s['observations']} for sid, s in series.items()}
+    results = []
+    checks = _read(directory / 'retail-review.json') + _read(directory / 'retail-edits.json')
+    for item in checks:
+        sid, period, field = item['series'], item['period'], item['field']
+        obs = data[sid][period]
+        matched = pages_for_src(pages, obs.get('src'), period, series_id=sid)
+        hit = exact_cell(matched, sid, label_candidates(labels[sid]), field)
+        if not hit or (period.endswith('-02') and obs.get('span') != 2):
+            raise ValueError(f'{sid} {period} missing review evidence')
+        page, cell = hit
+        status = compare(cell, item['observed'], field)
+        if 'status' in item:
+            if status != 'different' or Decimal(cell.printed) != Decimal(str(item['printed'])):
+                raise ValueError(f'{sid} {period} inconsistent change record')
+            status = item['status']
+        elif status == 'different':
+            raise ValueError(f'{sid} {period} unreviewed discrepancy')
+        if compare(cell, obs[field], field) == 'different':
+            raise ValueError(f'{sid} {period} unexpected current value')
+        results.append(dict(series=sid, period=period, field=field, observed=item['observed'],
+                            printed=cell.printed, status=status, url=links['retail'][period],
+                            table=cell.table, row=cell.row, column=cell.column,
+                            sha256=hashlib.sha256(page.path.read_bytes()).hexdigest()))
+    # Only release previously withheld auto rows after checking all four cells.
+    sid = 'nbs-retail-auto'
+    for period, obs in data[sid].items():
+        if period >= '2023-02' or obs.get('span') == 2:
+            continue
+        matches = pages_for_src(pages, obs.get('src'), period, series_id=sid)
+        for field in ('m', 'm_yoy', 'ytd', 'ytd_yoy'):
+            hit = exact_cell(matches, sid, label_candidates(labels[sid]), field)
+            if not hit or compare(hit[1], obs[field], field) == 'different':
+                raise ValueError(f'{period}: unverified historical automobile row')
+    return results

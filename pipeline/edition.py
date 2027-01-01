@@ -66,6 +66,13 @@ def write_edition(root: Path, out: Path, dataset: dict) -> dict:
                 CREATE TABLE auto (id TEXT NOT NULL, date TEXT NOT NULL, record_json TEXT NOT NULL);
                 CREATE TABLE filings (issuer TEXT, quarter TEXT, venue TEXT, basis TEXT,
                     amount INTEGER, record_json TEXT NOT NULL, PRIMARY KEY(issuer,quarter,venue));
+                CREATE TABLE backfill (
+                    series_id TEXT, period TEXT, field TEXT, archive_path TEXT, url TEXT,
+                    PRIMARY KEY(series_id, period, field));
+                CREATE TABLE retail_review (
+                    series_id TEXT, period TEXT, field TEXT, observed REAL, printed TEXT,
+                    status TEXT, url TEXT, table_no INTEGER, row_no INTEGER, column_no INTEGER, sha256 TEXT,
+                    PRIMARY KEY(series_id, period, field));
                 CREATE TABLE edits (series_id TEXT, period TEXT, record_json TEXT NOT NULL);
                 CREATE TABLE coverage (series_id TEXT, year TEXT, rows INTEGER, linked INTEGER,
                     held INTEGER, PRIMARY KEY(series_id,year));
@@ -84,6 +91,15 @@ def write_edition(root: Path, out: Path, dataset: dict) -> dict:
             for r in archive.get("filings", []):
                 db.execute("INSERT INTO filings VALUES (?, ?, ?, ?, ?, ?)",
                            (r["issuer"], r["quarter"], r["venue"], r["basis"], r["amount"], _json(r)))
+            for path, additions in archive.get("backfill", {}).items():
+                period = Path(path).stem
+                for sid, fields in additions.items():
+                    url = dataset["links"]["fiscal" if sid.startswith("mof-") else "retail"][period]
+                    db.executemany("INSERT INTO backfill VALUES (?, ?, ?, ?, ?)",
+                                   [(sid, period, field, path, url) for field in fields])
+            for r in archive.get("review", []):
+                db.execute("INSERT INTO retail_review VALUES (:series, :period, :field, :observed, :printed, "
+                           ":status, :url, :table, :row, :column, :sha256)", r)
             for r in archive.get("edits", []):
                 db.execute("INSERT INTO edits VALUES (?, ?, ?)", (r["series"], r["period"], _json(r)))
             for r in archive.get("coverage", []):
