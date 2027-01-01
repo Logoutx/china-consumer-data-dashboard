@@ -193,7 +193,9 @@ def retail_review(directory, links, series):
             status = item['status']
         elif status == 'different':
             raise ValueError(f'{sid} {period} unreviewed discrepancy')
-        if compare(cell, obs[field], field) == 'different':
+        # Whole-unit precision applies to the publisher comparison only.
+        approved = Decimal(cell.printed) if 'status' in item else Decimal(str(item['observed']))
+        if obs.get(field) is None or Decimal(str(obs[field])) != approved:
             raise ValueError(f'{sid} {period} unexpected current value')
         results.append(dict(series=sid, period=period, field=field, observed=item['observed'],
                             printed=cell.printed, status=status, url=links['retail'][period],

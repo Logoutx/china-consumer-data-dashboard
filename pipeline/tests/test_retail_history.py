@@ -77,3 +77,18 @@ def test_replay_and_refuse_unreviewed_changes(tmp_path):
     with pytest.raises(ValueError, match='checksum'):
         backfill(tmp_path, apply=True)
     assert p.read_bytes() == original
+
+
+@pytest.mark.parametrize('sid,period,changed', [
+    ('nbs-retail-rural', '2013-05', 2502.5),
+    ('nbs-retail-above-quota-catering', '2020-03', 390),
+])
+def test_review_rejects_drift_even_within_published_precision(sid, period, changed):
+    from pipeline.archive import retail_review
+    from pipeline.dashboard import release_urls
+
+    series = {p.stem: read(p) for p in (ROOT / 'data/series').glob('nbs-retail-*.json')}
+    row = next(r for r in series[sid]['observations'] if r['period'] == period)
+    row['m'] = changed
+    with pytest.raises(ValueError, match='unexpected current value'):
+        retail_review(ARCHIVE, release_urls(), series)
